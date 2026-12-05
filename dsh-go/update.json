@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "version": "1.6.1+12011534",
+  "tag": "v1.6.1",
+  "title": "问问Ai 1.6.1",
+  "publishedAt": "2026-12-01T07:44:56Z",
+  "notes": "### 问问Ai v1.6.1 更新内容（官方网站 https://wenwenai.cn）\n\n### 中文\n\n#### 修复\n\n- **启动动画播完自己进入 App。** 1.6.0 的启动动画播完后会停在最后一帧，要点一下屏幕才进去，现在播完就自动进入。设了视频壁纸也一样，开屏期间壁纸视频不播放、不出声，进入 App 后再开始播。\n### English\n\n#### Fixes\n\n- **The launch animation goes on into the app by itself.** In 1.6.0 it stopped on its last frame until the screen was tapped; now the app opens when it ends. A video wallpaper doesn't play or sound behind it and starts once the app is open.",
+  "page": "https://github.com/tongwei0715/wenwenai-plus/releases/tag/v1.6.1",
+  "assets": {
+    "arm64": {
+      "name": "dsh-go-1.6.1-arm64.apk",
+      "size": 265455390,
+      "sha256": "6b8540126a0ee92186f52385e021f7a76c83e18c7e910fe4c3dd1a96f91623f1",
+      "url": "https://github.com/tongwei0715/wenwenai-plus/releases/download/v1.6.1/dsh-go-1.6.1-arm64.apk"
+    }
+  }
+}
