@@ -1,6 +1,32 @@
 window.__ModuleLoader__.load({
 	id: "dsh-go-bridge",
 	factory: (require) => {
+		// Boot awaits this factory before mounting Markdown, whose file-link parser
+		// calls URL.canParse. Older WebViews have URL but lack that static method.
+		const URLConstructor = URL;
+		if (typeof URLConstructor.canParse !== "function") {
+			Object.defineProperty(URLConstructor, "canParse", {
+				configurable: true,
+				enumerable: true,
+				writable: true,
+				value: {
+					canParse(url) {
+						if (arguments.length === 0) throw new TypeError("URL.canParse requires a URL argument");
+						// WebIDL converts both arguments before parsing; conversion errors
+						// must escape rather than becoming an invalid-URL result.
+						const urlString = `${url}`;
+						const base = arguments[1];
+						const baseString = base === undefined ? undefined : `${base}`;
+						try {
+							new URLConstructor(urlString, baseString);
+							return true;
+						} catch {
+							return false;
+						}
+					},
+				}.canParse,
+			});
+		}
 		var module = { exports: {} };
 		// dsh-go-bridge, browser half (docs/design/plugin-seams.md §5.2, §6.1).
 		//
@@ -242,6 +268,10 @@ window.__ModuleLoader__.load({
 				timer = setTimeout(report, REPORT_DELAY_MS);
 			};
 			ctx.on("slots/changed", schedule);
+			ctx.on("connection/reset", () => {
+				lastSent = "";
+				schedule();
+			});
 			// Tab names live in their own registry; a rename or a new type reports too.
 			let tabsWatched;
 			const watchTabs = (registry) => {

@@ -18,8 +18,12 @@ class BackgroundPostActionInvalidationTest : AndroidTestCase() {
     ) {
         var beforeReply: () -> Unit = {}
         var wrongOwner = false
-        var replyPackage = "example.app"
+        var replyPackage: String? = "example.app"
         var replyUid = 10123
+        var replyError: String? = null
+        var replyAttempted: Boolean? = null
+        var replyAccepted: Boolean? = null
+        var replyNote: String? = null
         val sends = AtomicInteger()
         val peer = object : PrivilegedChannel {
             override val backgroundLimit = 1
@@ -32,9 +36,17 @@ class BackgroundPostActionInvalidationTest : AndroidTestCase() {
                 return Bundle().apply {
                     putInt(Proto.OWNER_SCOPE_VERSION, 1)
                     putString(Proto.OWNER, if (wrongOwner) "other-owner" else request.getString(Proto.OWNER))
-                    putBoolean(Proto.OK, true)
+                    val error = replyError
+                    putBoolean(Proto.OK, error == null)
+                    if (error != null) {
+                        replyAttempted?.let { putBoolean(Proto.ACTION_ATTEMPTED, it) }
+                        replyAccepted?.let { putBoolean(Proto.ACCEPTED, it) }
+                        putString(Proto.ERROR, error); replyPackage?.let { putString(Proto.FG_PKG, it) }
+                        return@apply
+                    }
                     putInt(Proto.TARGET_IDENTITY_VERSION, 1)
-                    putString(Proto.PKG, replyPackage); putInt(Proto.TARGET_UID, replyUid)
+                    replyPackage?.let { putString(Proto.PKG, it); putInt(Proto.TARGET_UID, replyUid) }
+                    replyNote?.let { putString(Proto.SHOWN_NOTE, it) }
                     if (request.getString(Proto.OP) == Proto.OP_RELEASE) {
                         putInt(Proto.RELEASE_RECEIPT, 1)
                         putBoolean("released", true); putBoolean(Proto.TASK_SCOPE_EMPTY, true)
@@ -49,7 +61,6 @@ class BackgroundPostActionInvalidationTest : AndroidTestCase() {
             }
         }
         val driver = BackgroundDisplay(channelProvider = { peer },
-            journal = BackgroundResourceJournal({ null }, { true }).apply { load() },
             mayUse = { true }, admitUse = { action -> action(); true },
             localOcrAllowed = { localAllowed() })
         fun field(name: String) = BackgroundDisplay::class.java.getDeclaredField(name).apply { isAccessible = true }
@@ -59,13 +70,30 @@ class BackgroundPostActionInvalidationTest : AndroidTestCase() {
         val original = BackgroundCoordinateImage.Receipt("old-receipt", 48, 48)
         init {
             field("currentTarget").set(driver, PhoneAppIdentity("example.app", 10123))
-            field("targetReady").setBoolean(driver, true)
             field("coordinateSupported").setBoolean(driver, true)
             io.call { io.startResource(peer, { beforeSend -> beforeSend(); Unit }) { true } }
             coordinates.candidate("b-old", original)
             driver.acceptVisualObservation("b-old")
         }
         fun finish() { check(io.release { true }) }
+    }
+
+    fun testParkedDisplayDiscardsOldObservationAndNeverContactsPeerUntilCleanup() {
+        val f = Fixture()
+        try {
+            assertFalse(f.driver.parkSealed())
+            f.driver.seal()
+            assertTrue(f.driver.parkSealed())
+            assertNull(f.driver.foregroundPackage())
+            assertNull(f.driver.runtimeFrame("b-old"))
+            assertNull(f.driver.observe(false, false).packageName)
+            assertFalse(f.driver.perform(PhoneAction.Key("b-old", PhoneAction.GlobalKey.BACK)).ok)
+            f.driver.acceptVisualObservation("b-old")
+            assertNull(f.coordinates.take("b-old"))
+            assertEquals(0, f.sends.get())
+            assertTrue(f.driver.release())
+            assertEquals(1, f.sends.get())
+        } finally { f.finish() }
     }
 
     fun testSuccessfulBackWithNoPostSnapshotRevokesTheOldAcceptedReceipt() {
@@ -110,7 +138,7 @@ class BackgroundPostActionInvalidationTest : AndroidTestCase() {
         try {
             assertTrue(entered.await(5, TimeUnit.SECONDS))
             // localOcr is null: this existing policy callback is first reached after
-            // requireIdentity, not by request preparation. No SDK is substituted.
+            // the reply has named the app read, not by request preparation. No SDK is substituted.
             f.driver.seal()
             assertTrue(f.driver.release())
             assertNull(f.field("currentTarget").get(f.driver))
@@ -118,7 +146,7 @@ class BackgroundPostActionInvalidationTest : AndroidTestCase() {
             assertFalse(reader.isAlive)
             assertNull(result.get())
             assertTrue(failure.get() is IllegalStateException)
-            assertNull(f.field("lastScreenId").get(f.driver))
+            assertNull(f.field("latest").get(f.driver))
             assertNull(f.coordinates.take("b-old"))
         } finally { answer.countDown(); reader.join(5_000); f.finish() }
     }
@@ -140,7 +168,7 @@ class BackgroundPostActionInvalidationTest : AndroidTestCase() {
             val result = f.driver.perform(PhoneAction.Key("b-old", PhoneAction.GlobalKey.BACK))
             assertTrue(result.ok)
             assertNull(result.screen)
-            assertNull(f.field("lastScreenId").get(f.driver))
+            assertNull(f.field("latest").get(f.driver))
             assertNull(f.coordinates.take("b-old"))
             assertEquals(1, f.sends.get())
         } finally { f.beforeReply = {}; f.finish() }
@@ -153,39 +181,118 @@ class BackgroundPostActionInvalidationTest : AndroidTestCase() {
             var failure: Throwable? = null
             try { f.driver.observe(false, false) } catch (e: Throwable) { failure = e }
             assertTrue(failure is IllegalStateException)
-            assertNull(f.field("lastScreenId").get(f.driver))
+            assertNull(f.field("latest").get(f.driver))
         } finally { f.finish() }
     }
 
-    fun testSuccessfulLaunchWithoutScreenCannotReviveReadyAfterSeal() {
-        for (sealAfterDispatch in listOf(false, true)) {
-            val f = Fixture()
-            try {
-                // Seed only the already-allocated scope, matching this fixture's existing pin.
-                // This exercises LAUNCH, not PROBE/ALLOCATE or journal persistence.
-                val scope = f.field("resourceScope").get(f.driver)
-                scope.javaClass.getDeclaredField("allocationReady").apply {
-                    isAccessible = true; setBoolean(scope, true)
-                }
-                f.field("targetReady").setBoolean(f.driver, false)
-                if (sealAfterDispatch) f.beforeReply = { f.driver.seal() }
-                val result = f.driver.open(PhoneAppIdentity("example.app", 10123))
-                assertTrue(result.ok)
-                assertNull(result.screen)
-                assertEquals(!sealAfterDispatch, f.field("targetReady").getBoolean(f.driver))
-                assertEquals(1, f.sends.get())
-            } finally { f.beforeReply = {}; f.finish() }
-        }
-    }
-
-    fun testActionAcknowledgementStillRequiresTheExactPackageAndUid() {
+    fun testAnActionAckStandsWhicheverAppIsOnTopAfterwards() {
+        // The screen may have moved on (a share sheet, a login app): the action still happened, and
+        // the next read follows the screen. Nothing is refused over the reply naming another app.
         for ((pkg, uid) in listOf("example.app" to 10123, "other.app" to 10123, "example.app" to 10124)) {
             val f = Fixture()
             try {
                 f.replyPackage = pkg; f.replyUid = uid
                 val result = f.driver.perform(PhoneAction.Key("b-old", PhoneAction.GlobalKey.BACK))
-                assertEquals(pkg == "example.app" && uid == 10123, result.ok)
+                assertTrue(result.ok)
                 assertNull(result.screen)
+                assertEquals(1, f.sends.get())
+            } finally { f.finish() }
+        }
+    }
+
+    fun testAReadFollowsTheAppOnTopAndRecoversWhenTheOpenedAppComesBack() {
+        val f = Fixture(withText = true)
+        try {
+            f.field("openedTarget").set(f.driver, PhoneAppIdentity("example.app", 10123))
+            // A launched B (a login or share app): the read shows B, says so, and actions now go to B,
+            // so B's own read/write rules apply instead of anything granted for A.
+            f.replyPackage = "other.app"; f.replyUid = 10200
+            val other = f.driver.observe(false, false)
+            assertEquals("other.app", other.packageName)
+            assertEquals(setOf("other.app"), other.readPackages)
+            assertTrue(other.text, other.text.contains("不是当初打开的 example.app"))
+            assertEquals("other.app", f.driver.foregroundPackage())
+            // A is back on top: no refusal, no reopen, no note.
+            f.replyPackage = "example.app"; f.replyUid = 10123
+            val back = f.driver.observe(false, false)
+            assertEquals("example.app", back.packageName)
+            assertFalse(back.text, back.text.contains("不是当初打开的"))
+            assertEquals("example.app", f.driver.foregroundPackage())
+        } finally { f.finish() }
+    }
+
+    fun testCollectingPagesChecksTheReadRuleOfTheAppEachPageShows() {
+        val f = Fixture(withText = true)
+        try {
+            val first = f.driver.observe(false, false)
+            // The list is collected from A, but the first page read now shows B, which may not be read.
+            f.replyPackage = "other.app"; f.replyUid = 10200
+            val asked = mutableListOf<String?>()
+            val result = f.driver.collect(first.id, 1, 3, null, { true }) { pkg -> asked.add(pkg); pkg != "other.app" }
+            assertEquals("本页内容不允许读取", result.stopReason)
+            assertTrue(result.items.isEmpty()) // B's text is not among what is handed back
+            assertTrue(asked.toString(), "other.app" in asked)
+            assertFalse(result.readPackages.toString(), "other.app" in result.readPackages)
+        } finally { f.finish() }
+    }
+
+    fun testAnEmptyScreenIsReportedAsItIsWithWhereTheOpenedAppWent() {
+        val f = Fixture()
+        try {
+            f.field("openedTarget").set(f.driver, PhoneAppIdentity("example.app", 10123))
+            f.replyPackage = null; f.replyNote = "leftDisplay"
+            val empty = f.driver.observe(false, false)
+            assertNull(empty.packageName)
+            assertTrue(empty.text, empty.text.contains("现在没有应用界面"))
+            assertTrue(empty.text, empty.text.contains("现在在主屏上"))
+        } finally { f.finish() }
+    }
+
+    fun testAnActionForAnAppNoLongerOnTopIsRefusedOnceAsStale() {
+        val f = Fixture()
+        try {
+            f.replyError = "foregroundChanged"; f.replyPackage = "other.app"; f.replyAttempted = false
+            val result = f.driver.perform(PhoneAction.Key("b-old", PhoneAction.GlobalKey.BACK))
+            assertFalse(result.ok)
+            assertTrue(result.staleSnapshot) // The caller re-reads the screen and shows it.
+            assertTrue(result.message, result.message.contains("后台屏上现在是 other.app"))
+            // Nothing latched: the next action is sent as usual.
+            f.replyError = null; f.replyPackage = "example.app"
+            assertTrue(f.driver.perform(PhoneAction.Key("b-old", PhoneAction.GlobalKey.BACK)).ok)
+            assertEquals(2, f.sends.get())
+        } finally { f.finish() }
+    }
+
+    fun testNoTaskAtKeyPreflightProducesAnExplicitNoInputReceipt() {
+        // No display or task. No Context service is needed to execute the real foreground check.
+        val core = PrivilegedDisplayCore(context, PrivilegedTreeAccess(context))
+        val check = PrivilegedDisplayCore::class.java.getDeclaredMethod("requireShown",
+            String::class.java, Int::class.javaObjectType, Boolean::class.javaPrimitiveType, Bundle::class.java)
+            .apply { isAccessible = true }
+        val reply = Bundle()
+        try {
+            check.invoke(core, "example.app", 10123, false, reply)
+            fail("An empty display must reject the foreground check")
+        } catch (error: java.lang.reflect.InvocationTargetException) {
+            assertEquals("foregroundChanged", error.targetException.javaClass.getDeclaredMethod("getCode")
+                .apply { isAccessible = true }.invoke(error.targetException))
+        }
+        assertEquals(false, reply.get(Proto.ACTION_ATTEMPTED))
+    }
+
+    fun testForegroundChangeWithoutProofOfNoInputDoesNotInviteRepeatingTheKey() {
+        for ((attempted, accepted) in listOf(null to null, true to null, false to true)) {
+            val f = Fixture()
+            try {
+                f.replyError = "foregroundChanged"
+                f.replyPackage = "other.app"
+                f.replyAttempted = attempted
+                f.replyAccepted = accepted
+                val result = f.driver.perform(PhoneAction.Key("b-old", PhoneAction.GlobalKey.BACK))
+                assertFalse(result.ok)
+                assertFalse(result.staleSnapshot)
+                assertTrue(result.message, result.message.contains("不要重复动作"))
+                assertTrue(result.message, result.message.contains("other.app"))
                 assertEquals(1, f.sends.get())
             } finally { f.finish() }
         }

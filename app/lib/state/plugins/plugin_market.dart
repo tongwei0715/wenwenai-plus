@@ -190,11 +190,11 @@ final marketCatalogProvider = FutureProvider<MarketCatalog>((ref) async {
 /// one pinned version per plugin, and the DSH Go sidecar (`dsh-go.json`)
 /// beside it, read from [officialMarketBases]. Wherever it was read, the
 /// index is the Worker's (this URL resolves its links).
-const officialIndexUrl = 'https://go.dshtui.com/market/index.json';
+const officialIndexUrl = 'https://go.chimneys.ai/market/index.json';
 
 /// Where both files are read, in turn: the public bucket the Worker's cron
 /// writes (no Worker request), then the Worker.
-const officialMarketBases = ['https://dl.dshtui.com/market/', 'https://go.dshtui.com/market/'];
+const officialMarketBases = ['https://dl.chimneys.ai/market/', 'https://go.chimneys.ai/market/'];
 
 /// How long the copy on the phone is used without asking the server.
 const officialMarketFresh = Duration(hours: 6);
@@ -210,7 +210,8 @@ typedef _OfficialCopy = ({String index, String? indexTag, String sidecar, String
 
 Future<_OfficialCopy?> _readOfficialCopy() async {
   try {
-    final json = jsonDecode((await SharedPreferences.getInstance()).getString(_officialCopyKey)!) as Map<String, Object?>;
+    final json =
+        jsonDecode((await SharedPreferences.getInstance()).getString(_officialCopyKey)!) as Map<String, Object?>;
     return (
       index: json['index']! as String,
       indexTag: json['indexTag'] as String?,
@@ -301,7 +302,7 @@ Future<MarketCatalog> fetchOfficialMarket({MarketFileFetcher get = fetchMarketFi
   }
   if (copy != null) return _officialCatalog(copy.index, parseMarketSidecarText(copy.sidecar));
   if (_notPublished(failure)) {
-    return MarketCatalog(MarketIndex(url: Uri.parse(officialIndexUrl), title: LocalizedText.plain('go.dshtui.com')));
+    return MarketCatalog(MarketIndex(url: Uri.parse(officialIndexUrl), title: LocalizedText.plain('wenwenai.cn')));
   }
   throw failure!;
 }

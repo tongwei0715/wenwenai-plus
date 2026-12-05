@@ -40,7 +40,11 @@ Future<bool> openShareLink(BuildContext context, ShareLink link) async {
   try {
     final text = await fetchShareLinkText(link, container.read(shareNetProvider));
     if (!context.mounted) return true;
-    final decoded = await compute(_decodeText, (text, context.l10n.pluginsChat));
+    // A short inline code is already on the device. Starting an isolate for a
+    // few hundred bytes delays the share sheet (and can outlive a quick route
+    // change); keep Gists and larger imports off the UI isolate.
+    final input = (text, context.l10n.pluginsChat);
+    final decoded = !link.isGist && text.length <= 512 ? _decodeText(input) : await compute(_decodeText, input);
     if (!context.mounted) return true;
     await _open(context, decoded, origin: link.isGist ? ShareOrigin.gist : ShareOrigin.link);
   } catch (e) {
@@ -115,9 +119,11 @@ class _ShareCodeHostState extends ConsumerState<ShareCodeHost> {
     final router = ref.read(linkRouterProvider);
     _off
       ..add(router.registerLinkHandler(shareLinkHost, _link))
-      ..add(router.registerLinkHandler(shareLandingRoute, _link))
       ..add(router.registerFileHandler(shareFileExtension, _file))
       ..add(router.registerFileHandler('dshgo', _file));
+    for (final route in shareLandingRoutes) {
+      _off.add(router.registerLinkHandler(route, _link));
+    }
   }
 
   BuildContext? get _ui {

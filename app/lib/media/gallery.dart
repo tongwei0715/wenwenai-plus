@@ -21,16 +21,16 @@ class MediaChannel {
   final MethodChannel channel;
 
   /// Saves [bytes] (PNG, JPEG, GIF or WebP, of type [mime]) into the
-  /// gallery's DSH Go album as [name]; returns where it landed
-  /// (`Pictures/DSH Go/chart.png`).
+  /// gallery's 问问Ai album as [name]; returns where it landed
+  /// (`Pictures/问问Ai/chart.png`).
   Future<String> saveImage(Uint8List bytes, {required String name, required String mime}) async =>
       await channel.invokeMethod<String>('saveImage', {'bytes': bytes, 'name': name, 'mime': mime}) ??
-      'Pictures/DSH Go/$name';
+      'Pictures/问问Ai/$name';
 
   /// Streams an already materialized local video into the gallery.
   Future<String> saveVideoFile(String path, {required String name}) async =>
       await channel.invokeMethod<String>('saveVideoFile', {'path': path, 'name': name}) ??
-      'Movies/DSH Go/$name';
+      'Movies/问问Ai/$name';
 
   /// The app's page in system settings (storage was refused for good).
   Future<bool> openSettings() async => await channel.invokeMethod<bool>('openSettings') ?? false;
@@ -43,7 +43,8 @@ class GallerySaveException implements Exception {
   const GallerySaveException(this.code);
 
   /// `permission` (storage refused), `unsupported` (not a picture Flutter
-  /// can read), `download` (a web image did not come), `failed`.
+  /// can read), `download` (a web image did not come), `failed`, `cancelled`
+  /// (the person backed out of HarmonyOS's album window: nothing to say).
   final String code;
 
   @override
@@ -191,6 +192,7 @@ Future<String> saveToGallery(MediaChannel channel, Uint8List raw, {String? name}
     throw GallerySaveException(switch (e.code) {
       'permission' => 'permission',
       'invalid' => 'unsupported',
+      'cancelled' => 'cancelled',
       _ => 'failed',
     });
   } on MissingPluginException {

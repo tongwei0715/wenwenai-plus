@@ -1,9 +1,12 @@
 {
   "usageStatsTitle": "Send anonymous usage stats",
   "usageStatsSection": "Improve Wenwen.ai",
-  "usageStatsFooter": "This switch controls dsh-go’s own usage counts, versions, phone maker and model, and system version statistics. It includes no chats, files or accounts, and does not control Google ML Kit SDK statistics.",
+  "usageStatsFooter": "Covers only Wenwen.ai feature counts, token usage, and device/version info—no chats, cards, files, or accounts. Does not control Google ML Kit SDK.",
   "usageNoticeBody": "No chats or personal info.\nTurn off anytime.",
-  "usageUpgradeNotice": "New: anonymous usage stats, to help improve Wenwen.ai.\nNo chats or personal info.",
+  "usageUpgradeNotice": "New: anonymous usage stats to help improve Wenwen.ai.\nNo chats or personal info.",
+  "usageV4Welcome": "Daily feature and token summaries. No chats. Turn off anytime.",
+  "usageV4Notice": "Daily summaries of feature usage, token counts, and crashes. No chats.",
   "usageUpgradeLearn": "Learn more",
-  "usageUpgradeOff": "Turn off"
+  "usageUpgradeOff": "Turn off",
+  "usageStatsAndroidFooter": "Sends anonymous feature stats (no chats, files, or accounts). When off, Android collects daily active counts only."
 }

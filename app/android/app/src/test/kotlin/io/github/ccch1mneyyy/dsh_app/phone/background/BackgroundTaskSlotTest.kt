@@ -12,6 +12,29 @@ class BackgroundTaskSlotTest {
     private fun begin(tasks: PhoneTasks) = (tasks.begin() as PhoneTasks.Begin.Go).owner
     private fun task(id: Long) = PhoneTasks(clock = { 100L }, idSource = { id })
 
+    @Test fun unconfirmedReleaseKeepsOnlyTheOriginalSealedSlotUntilItsReceiptArrives() {
+        val slot = BackgroundTaskSlot<String, Any>(Any())
+        val peer = Any()
+        val first = begin(task(1))
+        val second = begin(task(2))
+        val later = begin(task(3))
+        val retained = checkNotNull(slot.acquire(first, peer, 2, { true }) { "first" })
+        checkNotNull(slot.acquire(second, peer, 2, { true }) { "second" })
+        val attempts = mutableListOf<String>()
+        assertFalse(slot.releaseSealed(slot.seal()) { attempts += it; it == "second" })
+        assertEquals(listOf("first", "second"), attempts)
+        assertNull(slot.find(first))
+        assertNull(slot.find(second))
+        assertSame(peer, slot.boundPeer)
+        assertEquals(listOf(retained), slot.cleanupCandidates())
+        assertNull(slot.acquire(later, Any(), 2, { true }) { "wrong peer" })
+        assertNull(slot.acquire(later, peer, 1, { true }) { "over capacity" })
+        val new = checkNotNull(slot.acquire(later, peer, 2, { true }) { "new" })
+        assertTrue(slot.releaseSealed(slot.seal(first.taskId)) { attempts += it; true })
+        assertEquals(listOf("first", "second", "first"), attempts)
+        assertSame(new, slot.find(later))
+    }
+
     @Test fun repeatedOwnerValuesAndOrdinaryPauseKeepTheOriginalDriver() {
         val tasks = task(1L)
         val slot = BackgroundTaskSlot<Any, Any>(Any())
@@ -170,6 +193,31 @@ class BackgroundTaskSlotTest {
         assertFalse(slot.current(original))
         assertTrue(slot.complete(original))
         assertNotNull(slot.acquire(current, peer, 3, { tasks.isCurrent(current) }) { Any() })
+    }
+
+    @Test fun aDiscardedPeerTakesItsOtherRecordsOutSoANewTaskGetsTheNewChannel() {
+        val slot = BackgroundTaskSlot<BackgroundDisplayIo<Any>, Any>(Any()); val peer = Any(); val nextPeer = Any()
+        val a = begin(task(1L)); val b = begin(task(2L)); val c = begin(task(3L))
+        val first = slot.acquire(a, peer, 3, { true }) { BackgroundDisplayIo() }!!
+        val second = slot.acquire(b, peer, 3, { true }) { BackgroundDisplayIo() }!!
+        first.driver.call { first.driver.startResource(peer, { commit -> commit(); true }) { it } }
+        second.driver.call { second.driver.startResource(peer, { commit -> commit(); true }) { it } }
+        // A ends and its release is not confirmed: BackgroundControl.endTask discards the peer.
+        assertSame(first, slot.seal(a.taskId).singleOrNull())
+        first.driver.seal()
+        assertFalse(first.driver.release { false })
+        val evicted = slot.evict(peer)
+        evicted.forEach { it.driver.seal() }
+        assertEquals(listOf(first, second), evicted)
+        assertFalse(slot.complete(first)) // Already out; endTask's own complete is a no-op.
+        assertFalse(slot.occupied)
+        assertNull(slot.boundPeer)
+        assertNull(slot.find(b))
+        // B's worker fails its next call with the usual stop error instead of using the dead screen.
+        assertEquals("Background resource admission was stopped",
+            assertThrows(IllegalStateException::class.java) { second.driver.call { } }.message)
+        assertNotNull(slot.acquire(c, nextPeer, 3, { true }) { BackgroundDisplayIo() })
+        assertSame(nextPeer, slot.boundPeer)
     }
 
     @Test fun batchSealRetainsEachFailedOriginalWithoutRetainingACompletedSibling() {

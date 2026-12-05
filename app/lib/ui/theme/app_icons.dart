@@ -102,6 +102,11 @@ abstract final class AppIcons {
   static const save = DshGlyphs.downloadSimple;
   static const preview = DshGlyphs.eye;
 
+  /// An SVG preview's backdrop: light, dark, checkered.
+  static const previewBackdrop = DshGlyphs.circleHalf;
+  static const skipBack = DshGlyphs.arrowCounterClockwise;
+  static const skipForward = DshGlyphs.arrowClockwise;
+
   /// 操作完成的回执:已复制、已保存。
   static const done = DshGlyphs.check;
 
@@ -284,6 +289,11 @@ abstract final class AppIcons {
   static const file = DshGlyphs.file;
   static const fileNew = DshGlyphs.filePlus;
   static const diff = DshGlyphs.gitDiff;
+
+  /// 工作区分支的 PR（侧栏信息）：开着、草稿、已关闭用它，靠颜色分；已合并用
+  /// [pullRequestMerged]。
+  static const pullRequest = DshGlyphs.gitPullRequest;
+  static const pullRequestMerged = DshGlyphs.gitMerge;
   static const pdf = DshGlyphs.filePdf;
   static const image = DshGlyphs.image;
   static const videoFile = DshGlyphs.fileVideo;
@@ -339,6 +349,10 @@ abstract final class AppIcons {
   static const workflow = DshGlyphs.flowArrow;
   static const todo = DshGlyphs.listChecks;
   static const goal = DshGlyphs.flag;
+
+  /// 创意工坊: the place itself, and reporting an item there (ui/workshop).
+  static const workshop = DshGlyphs.package;
+  static const report = DshGlyphs.flag;
   static const plan = DshGlyphs.mapTrifold;
   static const planMode = DshGlyphs.mapTrifold;
   static const jobs = DshGlyphs.clipboardText;
@@ -351,6 +365,9 @@ abstract final class AppIcons {
   static const agentLoop = DshGlyphs.arrowsClockwise;
   static const webSearch = DshGlyphs.globeHemisphereWest;
   static const webApp = DshGlyphs.globe;
+
+  /// 酒馆设置 › 省电渲染.
+  static const lowPower = DshGlyphs.batteryPlus;
   static const mention = DshGlyphs.at;
   static const translate = DshGlyphs.translate;
   static const history = DshGlyphs.clockCounterClockwise;
@@ -371,6 +388,24 @@ abstract final class AppIcons {
   /// 伙伴小屋: her words read aloud (companion_voice.dart). Not the microphone: that is the person's voice.
   static const companionVoice = DshGlyphs.musicNote;
 
+  /// 朗读: a reply read aloud (speech/read_aloud.dart); also the loudspeaker during a call.
+  static const readAloud = DshGlyphs.speakerHigh;
+
+  /// 语音通话: start a call with the conversation (speech/call/).
+  static const call = DshGlyphs.phone;
+
+  /// 语音通话: hang up.
+  static const hangUp = DshGlyphs.phoneDisconnect;
+
+  /// 语音通话: the call's captions in full (as 回放's 全文).
+  static const callTranscript = DshGlyphs.article;
+
+  /// 语音通话: the microphone is muted.
+  static const micMuted = DshGlyphs.microphoneSlash;
+
+  /// 语音通话: the voice plays at the ear (earpiece), not on the loudspeaker.
+  static const earpiece = DshGlyphs.ear;
+
   /// 「问 AI」: a question about the app for the agent (ui/common/ask_ai.dart).
   static const askAi = DshGlyphs.sparkle;
 
@@ -390,6 +425,17 @@ abstract final class AppIcons {
   /// 设置 › 宠物.
   static const pet = DshGlyphs.smiley;
 
+  /// 模式 › 酒馆 (role play).
+  static const tavern = DshGlyphs.bookOpen;
+  static const lorebook = DshGlyphs.globe;
+  static const textSpeed = DshGlyphs.cursorText;
+  static const tavernContext = DshGlyphs.clockCounterClockwise;
+  static const tavernReplyLength = DshGlyphs.textAlignLeft;
+  static const tavernTemperature = DshGlyphs.slidersHorizontal;
+
+  /// The drawer's key to 模式.
+  static const modes = DshGlyphs.stack;
+
   /// 设置 › 隐私与分享.
   static const privacy = DshGlyphs.lockKey;
 
@@ -408,6 +454,10 @@ abstract final class AppIcons {
   static const backgroundPrompt = DshGlyphs.bell;
   static const overlayOpacity = DshGlyphs.slidersHorizontal;
   static const overlayBall = DshGlyphs.radioButton;
+  static const edgeGlow = DshGlyphs.sparkle;
+
+  /// 用系统灵动岛显示: the island at the top of the screen.
+  static const systemIsland = DshGlyphs.deviceMobile;
 
   /// 解除限制, its 「已解除限制」 tag, and its three rules.
   static const unlocks = DshGlyphs.lockSimpleOpen;
@@ -464,6 +514,9 @@ abstract final class AppIcons {
   static const playVideo = DshGlyphs.playCircle;
   static const mail = DshGlyphs.envelopeSimple;
   static const write = DshGlyphs.notePencil;
+
+  /// 接着写: the reply keeps talking (not an arrow, which reads as send).
+  static const continueReply = DshGlyphs.chatCenteredDots;
   static const featured = DshGlyphs.sparkle;
   static const bug = DshGlyphs.bug;
   static const school = DshGlyphs.graduationCap;

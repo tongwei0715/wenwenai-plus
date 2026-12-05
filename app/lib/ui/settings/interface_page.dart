@@ -9,19 +9,23 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
+import '../../state/android_features.dart';
+import '../../state/app_mode_state.dart';
 import '../../state/engine_settings_state.dart';
 import '../../state/quick_panel_state.dart';
 import '../../state/settings_state.dart';
 import '../../state/table_tint_state.dart';
 import '../../state/ui_mode_state.dart';
 import '../engine_settings/namespace_copy.dart';
+import '../modes/mode_switch.dart';
 import '../engine_settings/schema_form.dart';
 import '../shell/page_frame.dart';
 import '../shell/quick_panel.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
-import '../web/local_web_screen.dart';
+import '../web/dsh_web_launcher.dart';
 import 'quick_panel_items_sheet.dart';
 import 'settings_widgets.dart';
 
@@ -49,9 +53,24 @@ class InterfacePage extends ConsumerWidget {
     final tableTint = ref.watch(tableTintProvider);
     final engine = ref.watch(engineSettingsProvider).value;
     final quickPanel = ref.watch(quickPanelProvider);
+    final startup = ref.watch(appModeProvider.select((s) => s.startup));
+    final os = ref.watch(operatingSystemProvider);
+    final sounds = os != 'ohos';
     return AppPage.list(
       title: l10n.hubSettingsInterface,
       children: [
+        SettingsSection(
+          title: l10n.modeSheetTitle,
+          children: [
+            SettingsSegmentTile<AppMode>(
+              key: const ValueKey('interface-startup-mode'),
+              title: l10n.modeStartup,
+              segments: [for (final m in AppMode.values) PillSegment(m, appModeShortLabel(l10n, m))],
+              selected: startup,
+              onChanged: (m) => unawaited(ref.read(appModeProvider.notifier).setStartup(m)),
+            ),
+          ],
+        ),
         SettingsSection(
           title: l10n.hubInterfaceHome,
           spot: Spots.uiMode,
@@ -90,10 +109,10 @@ class InterfacePage extends ConsumerWidget {
           children: [
             SettingsTile(
               spot: Spots.openWeb,
-              // In 网页模式 the web app is the home underneath.
+              // The active host's DSH Web; in 网页模式 it is the home underneath.
               onTap: () => mode == UiMode.web
                   ? Navigator.of(context, rootNavigator: true).popUntil((route) => route.isFirst)
-                  : Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const LocalWebScreen())),
+                  : openDshWeb(context, ref),
             ),
             SettingsSwitchTile(
               spot: Spots.webPhoneLayout,
@@ -113,6 +132,50 @@ class InterfacePage extends ConsumerWidget {
               onChanged: (v) => unawaited(ref.read(settingsProvider.notifier).setHardwareEnterSends(v)),
             ),
           ],
+        ),
+        ValueListenableBuilder(
+          valueListenable: Feel.prefs,
+          builder: (context, feel, _) => SettingsSection(
+            title: l10n.feelSection,
+            children: [
+              SettingsSwitchTile(
+                spot: Spots.feelHaptics,
+                subtitle: l10n.feelHapticsHint,
+                value: feel.haptics,
+                onChanged: (v) {
+                  unawaited(Feel.set(feel.copyWith(haptics: v)));
+                  // The tile's own tick came while they were still off (its sound was heard).
+                  if (v) Feel.haptic(Haptic.on);
+                },
+              ),
+              SettingsSwitchTile(
+                spot: Spots.feelStreamHaptics,
+                subtitle: l10n.feelStreamHapticsHint,
+                value: feel.haptics && feel.streamHaptics,
+                onChanged: feel.haptics ? (v) => unawaited(Feel.set(feel.copyWith(streamHaptics: v))) : null,
+              ),
+              // HarmonyOS has no player for them yet.
+              if (sounds) ...[
+                SettingsSwitchTile(
+                  spot: Spots.feelSounds,
+                  // Android's play on the media stream, iOS's are system sounds (lib/feel/feel.dart).
+                  subtitle: os == 'ios' ? l10n.feelSoundsHintIos : l10n.feelSoundsHint,
+                  value: feel.sounds,
+                  onChanged: (v) {
+                    unawaited(Feel.set(feel.copyWith(sounds: v)));
+                    // The tile's own sound came while they were still off (heard if they are loaded).
+                    if (v) Feel.cue(Cue.on);
+                  },
+                ),
+                SettingsSwitchTile(
+                  spot: Spots.feelLaunchSound,
+                  subtitle: l10n.feelLaunchSoundHint,
+                  value: feel.sounds && feel.launchSound,
+                  onChanged: feel.sounds ? (v) => unawaited(Feel.set(feel.copyWith(launchSound: v))) : null,
+                ),
+              ],
+            ],
+          ),
         ),
         SettingsSection(
           title: l10n.hubQuickPanel,

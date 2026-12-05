@@ -1,6 +1,10 @@
-// Portions derived from DeepSeek Harness (https://github.com/deepseek-ai/deepseek-harness), MIT, Copyright (c) 2026 DeepSeek. See THIRD_PARTY_NOTICES.md.
+// SPDX-FileCopyrightText: 2026 DeepSeek
+// SPDX-License-Identifier: MIT
+// See THIRD_PARTY_NOTICES.md.
 
 import 'package:flutter/material.dart';
+
+import '../theme/motion.dart';
 
 /// 思考的图标:官方 Web 的"原子"(两道交叉轨道 + 中心点),与官方界面一致。
 ///
@@ -25,26 +29,28 @@ class ThinkGlyph extends StatefulWidget {
 class _ThinkGlyphState extends State<ThinkGlyph> with SingleTickerProviderStateMixin {
   AnimationController? _spin;
 
-  void _sync(bool animate) {
+  void _sync(bool animate, {required bool reduced}) {
     if (animate) {
       (_spin ??= AnimationController(vsync: this, duration: const Duration(milliseconds: 7200))).repeat();
     } else {
       _spin?.stop();
-      _spin?.value = 0;
+      if (reduced) _spin?.value = 0;
     }
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _sync(widget.spinning && !MediaQuery.disableAnimationsOf(context));
+    final reduced = AppMotion.reduced(context);
+    _sync(widget.spinning && !reduced, reduced: reduced);
   }
 
   @override
   void didUpdateWidget(ThinkGlyph oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.spinning != widget.spinning) {
-      _sync(widget.spinning && !MediaQuery.disableAnimationsOf(context));
+      final reduced = AppMotion.reduced(context);
+      _sync(widget.spinning && !reduced, reduced: reduced);
     }
   }
 

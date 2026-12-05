@@ -66,6 +66,10 @@ class _BrandPainter extends CustomPainter {
       );
     }
 
+    if (style == _Style.mono) {
+      canvas.saveLayer(const Rect.fromLTWH(0, 0, 120, 120), Paint());
+    }
+
     final Paint pLeft = style == _Style.mono
         ? (Paint()..color = color!)
         : (Paint()
@@ -75,7 +79,7 @@ class _BrandPainter extends CustomPainter {
             const [Color(0xFFFFD859), Color(0xFFF5B118)],
           ));
     final Paint pRight = Paint()
-      ..color = style == _Style.mono ? color!.withValues(alpha: 0.88) : const Color(0xFFFFFFFF);
+      ..color = style == _Style.mono ? color!.withValues(alpha: 0.92) : const Color(0xFFFFFFFF);
 
     // 1. 左上暖阳金提问气泡 + 圆润尾巴
     canvas.drawRRect(
@@ -89,15 +93,14 @@ class _BrandPainter extends CustomPainter {
       ..close();
     canvas.drawPath(tailLeft, pLeft);
 
-    if (style != _Style.mono) {
-      final linePaint = Paint()
-        ..color = const Color(0xFF14213D)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 4.5
-        ..strokeCap = StrokeCap.round;
-      canvas.drawLine(const Offset(36, 39), const Offset(60, 39), linePaint);
-      canvas.drawLine(const Offset(36, 48.5), const Offset(50, 48.5), linePaint);
-    }
+    final linePaint = Paint()
+      ..color = style == _Style.mono ? const Color(0xFFFFFFFF) : const Color(0xFF14213D)
+      ..blendMode = style == _Style.mono ? BlendMode.dstOut : BlendMode.srcOver
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 4.5
+      ..strokeCap = StrokeCap.round;
+    canvas.drawLine(const Offset(36, 39), const Offset(60, 39), linePaint);
+    canvas.drawLine(const Offset(36, 48.5), const Offset(50, 48.5), linePaint);
 
     // 2. 右下纯白解答气泡 + 圆润尾巴
     canvas.drawRRect(
@@ -111,21 +114,29 @@ class _BrandPainter extends CustomPainter {
       ..close();
     canvas.drawPath(tailRight, pRight);
 
-    // 3. 右下气泡内居中电光蓝问号
-    if (style != _Style.mono) {
-      final qPaint = Paint()
-        ..color = const Color(0xFF2F5BFF)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 5.0
-        ..strokeCap = StrokeCap.round;
-      final qPath = Path()
-        ..moveTo(64.5, 57.5)
-        ..cubicTo(64.5, 51.5, 77.5, 51.5, 77.5, 58.5)
-        ..cubicTo(77.5, 63.2, 71.0, 63.5, 71.0, 68.5);
-      canvas.drawPath(qPath, qPaint);
-      canvas.drawCircle(const Offset(71.0, 75.8), 3.1, Paint()..color = const Color(0xFF2F5BFF));
-    }
+    // 3. 右下气泡内居中电光蓝问号（单色模式下使用镂空负形）
+    final qPaint = Paint()
+      ..color = style == _Style.mono ? const Color(0xFFFFFFFF) : const Color(0xFF2F5BFF)
+      ..blendMode = style == _Style.mono ? BlendMode.dstOut : BlendMode.srcOver
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 5.0
+      ..strokeCap = StrokeCap.round;
+    final qPath = Path()
+      ..moveTo(64.5, 57.5)
+      ..cubicTo(64.5, 51.5, 77.5, 51.5, 77.5, 58.5)
+      ..cubicTo(77.5, 63.2, 71.0, 63.5, 71.0, 68.5);
+    canvas.drawPath(qPath, qPaint);
+    canvas.drawCircle(
+      const Offset(71.0, 75.8),
+      3.1,
+      Paint()
+        ..color = style == _Style.mono ? const Color(0xFFFFFFFF) : const Color(0xFF2F5BFF)
+        ..blendMode = style == _Style.mono ? BlendMode.dstOut : BlendMode.srcOver,
+    );
 
+    if (style == _Style.mono) {
+      canvas.restore();
+    }
     canvas.restore();
   }
 

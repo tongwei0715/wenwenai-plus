@@ -68,7 +68,7 @@ class WebMarkButton extends StatelessWidget {
             child: Center(
               child: Transform.translate(
                 offset: BrandMark.opticalShift(mark),
-                child: BrandMark(size: mark, color: scheme.onSurface),
+                child: BrandMark(size: mark * 1.18, tile: true),
               ),
             ),
           ),

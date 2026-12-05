@@ -12,16 +12,16 @@ import 'workshop_http.dart';
 import 'workshop_models.dart';
 
 /// This does not obtain consent. The UI constructs it only after explaining
-/// which Worker will receive this account's key and obtaining confirmation.
-/// Neither this class nor WorkshopClient serializes or stores the credential.
+/// which Worker will receive this account's GitHub token and obtaining
+/// confirmation. Neither this class nor WorkshopClient serializes or stores it.
 class WorkshopCredential {
-  WorkshopCredential.forConsentedWorker({required Uri worker, required Uri forum, required String userApiKey, required bool disclosureAccepted})
-    : worker = workshopOrigin(worker), forum = workshopOrigin(forum), _key = userApiKey {
+  WorkshopCredential.forConsentedWorker({required Uri worker, required Uri account, required String token, required bool disclosureAccepted})
+    : worker = workshopOrigin(worker), account = workshopOrigin(account), _token = token {
     if (!disclosureAccepted) workshopInvalid('workshop_consent_required');
-    if (!RegExp(r'^[!-~]{1,512}$').hasMatch(userApiKey)) workshopInvalid('workshop_forum_auth_required');
+    if (!RegExp(r'^[A-Za-z0-9_]{1,255}$').hasMatch(token)) workshopInvalid('workshop_account_auth_required');
   }
-  final Uri worker, forum;
-  final String _key;
+  final Uri worker, account;
+  final String _token;
   @override
   String toString() => 'WorkshopCredential(redacted)';
 }
@@ -57,6 +57,9 @@ class WorkshopClient {
     : origin = workshopOrigin(origin), http = http ?? IoWorkshopHttp(origin), _clock = clock ?? DateTime.now;
   final Uri origin;
   final File cacheFile;
+  /// No request or credential is involved. Entry parsing already checked the
+  /// exact path; the same normalized origin is used for package downloads.
+  Uri? publicPreviewUri(WorkshopEntry entry) => entry.preview == null ? null : origin.resolve(entry.preview!.path);
   final WorkshopHttp http;
   final DateTime Function() _clock;
   // Provider replacement does not make the previous client's pending disk
@@ -83,6 +86,33 @@ class WorkshopClient {
     return run;
   }
 
+  /// Returns a usable cached view without contacting the Worker. A caller must
+  /// still refresh before treating it as current or allowing an installation.
+  Future<WorkshopCatalogSnapshot?> cachedCatalog() {
+    final state = _state;
+    final run = state.queue.then<WorkshopCatalogSnapshot?>((_) async {
+      _selectOrigin(state);
+      await _loadCache(state);
+      final copy = state.copy;
+      if (copy == null) {
+        return null;
+      }
+      return WorkshopCatalogSnapshot(catalog: copy.catalog, fetchedAt: copy.fetchedAt,
+        stale: true, cacheIssue: state.issue);
+    });
+    state.queue = run.then<void>((_) {}, onError: (_) {});
+    return run;
+  }
+
+  void _selectOrigin(_CatalogState state) {
+    if (state.origin != origin) {
+      state.origin = origin;
+      state.copy = null;
+      state.loaded = false;
+      state.issue = null;
+    }
+  }
+
   Future<void> _loadCache(_CatalogState state) async {
     // A failed first disk read may retry, but a newer accepted memory copy
     // must not be replaced by old disk bytes after its own save failed.
@@ -96,7 +126,10 @@ class WorkshopClient {
           (map['etag'] is! String || (map['etag'] as String).length > 512 || RegExp(r'[\r\n]').hasMatch(map['etag'] as String))) {
         workshopInvalid('workshop_cache_invalid');
       }
-      state.copy = _CatalogCopy(WorkshopCatalog.fromJson(map['catalog']), workshopTime(map['fetchedAt']), map['etag'] as String?);
+      // Older writers dropped unknown preview fields but kept the new ETag.
+      // Retain their text for offline browsing, then require a complete 200.
+      final etag = map['previewSchema'] == 1 ? map['etag'] as String? : null;
+      state.copy = _CatalogCopy(WorkshopCatalog.fromJson(map['catalog']), workshopTime(map['fetchedAt']), etag);
       state.issue = null;
     } on FileSystemException {
       state.loaded = false;
@@ -110,7 +143,7 @@ class WorkshopClient {
     final temporary = File('${cacheFile.path}.part');
     try {
       await cacheFile.parent.create(recursive: true);
-      await temporary.writeAsString(jsonEncode({'schema': 1, 'origin': origin.toString(), 'etag': copy.etag,
+      await temporary.writeAsString(jsonEncode({'schema': 1, 'previewSchema': 1, 'origin': origin.toString(), 'etag': copy.etag,
         'fetchedAt': copy.fetchedAt.toUtc().toIso8601String(), 'catalog': copy.catalog.toJson()}), flush: true);
       await temporary.rename(cacheFile.path);
       state.issue = null;
@@ -121,12 +154,7 @@ class WorkshopClient {
   }
 
   Future<WorkshopCatalogSnapshot> _catalog(bool requireFresh, _CatalogState state) async {
-    if (state.origin != origin) {
-      state.origin = origin;
-      state.copy = null;
-      state.loaded = false;
-      state.issue = null;
-    }
+    _selectOrigin(state);
     await _loadCache(state);
     try {
       final response = await http.get(origin.resolve('/market/workshop.json'), headers: {
@@ -136,7 +164,7 @@ class WorkshopClient {
       String? etag;
       if (response.status == 304) {
         await response.discard();
-        if (state.copy == null) workshopInvalid('workshop_bad_catalog');
+        if (state.copy?.etag == null) workshopInvalid('workshop_bad_catalog');
         catalog = state.copy!.catalog;
         etag = state.copy!.etag;
       } else {
@@ -173,8 +201,8 @@ class WorkshopClient {
   Future<Map<String, String>> _identity(WorkshopCredential credential, {WorkshopCapabilities? capabilities}) async {
     if (credential.worker != origin) workshopInvalid('workshop_consent_required');
     final caps = capabilities ?? await this.capabilities();
-    if (caps.forumOrigin != credential.forum) workshopInvalid('workshop_forum_origin');
-    return {'User-Api-Key': credential._key};
+    if (caps.account.origin != credential.account) workshopInvalid('workshop_account_origin');
+    return {'Authorization': 'Bearer ${credential._token}', 'X-Workshop-Account-Origin': credential.account.toString()};
   }
 
   Future<Object?> _json(String method, String path, {Map<String, String> headers = const {}, Object? body,
@@ -196,7 +224,7 @@ class WorkshopClient {
 
   WorkshopSubmission _submission(Object? json, WorkshopCredential credential) {
     final result = WorkshopSubmission.fromJson(workshopMap(json)['submission']);
-    if (result.ownerOrigin != credential.forum) workshopInvalid();
+    if (result.ownerOrigin != credential.account) workshopInvalid();
     return result;
   }
 
@@ -207,16 +235,31 @@ class WorkshopClient {
   }
 
   Future<WorkshopSubmission> createSubmission(WorkshopMetadata metadata, {required String requestId, required bool rightsConfirmed, required WorkshopCredential credential}) async {
-    if (!rightsConfirmed) workshopInvalid('workshop_rights_required');
-    if (!RegExp(r'^[A-Za-z0-9_-]{16,128}$').hasMatch(requestId)) workshopInvalid('workshop_bad_request_id');
-    final caps = await capabilities();
-    if (!caps.features.uploads) workshopInvalid('workshop_upload_disabled');
-    if (metadata.kind == 'companion' && !caps.features.companion) workshopInvalid('workshop_companion_disabled');
-    if (!caps.kinds.contains(metadata.kind) || !metadata.supported) workshopInvalid('workshop_unsupported_kind');
-    if (!caps.licenses.contains(metadata.license) || metadata.size > caps.archiveBytes) workshopInvalid('workshop_bad_metadata');
-    final result = await _json('POST', '/api/workshop/v1/submissions', headers: await _identity(credential, capabilities: caps),
+    final Map<String, String> headers;
+    try {
+      if (!rightsConfirmed) workshopInvalid('workshop_rights_required');
+      if (!RegExp(r'^[A-Za-z0-9_-]{16,128}$').hasMatch(requestId)) workshopInvalid('workshop_bad_request_id');
+      final caps = await capabilities();
+      if (!caps.features.uploads) workshopInvalid('workshop_upload_disabled');
+      if (metadata.kind == 'companion' && !caps.features.companion) workshopInvalid('workshop_companion_disabled');
+      if (!caps.kinds.contains(metadata.kind) || !metadata.supported) workshopInvalid('workshop_unsupported_kind');
+      if (!caps.licenses.contains(metadata.license) || metadata.size > caps.archiveBytes) workshopInvalid('workshop_bad_metadata');
+      if (metadata.previewSource case final source?) {
+        if (!(caps.preview?.sources.contains(source) ?? false)) workshopInvalid('workshop_preview_unsupported');
+      }
+      headers = await _identity(credential, capabilities: caps);
+    } on Object catch (error) {
+      final failure = workshopTransportError(error);
+      throw WorkshopException(failure.code, status: failure.status, retryAfter: failure.retryAfter,
+        mutationNotSent: true);
+    }
+    final result = await _json('POST', '/api/workshop/v1/submissions', headers: headers,
       body: {'requestId': requestId, ...metadata.toJson()});
-    return _mutationResult(() => _submission(result, credential));
+    return _mutationResult(() {
+      final submission = _submission(result, credential);
+      if (submission.metadata.previewSource != metadata.previewSource) workshopInvalid();
+      return submission;
+    });
   }
 
   Future<WorkshopSubmission> submission(String id, {required WorkshopCredential credential}) async {
@@ -227,26 +270,40 @@ class WorkshopClient {
   Future<WorkshopSubmissionPage> submissions({required WorkshopCredential credential, int limit = 20, String? cursor, WorkshopSubmissionStatus? status}) async {
     if (limit < 1 || limit > 100) workshopInvalid('workshop_bad_query');
     if (cursor != null) _submissionId(cursor);
-    final map = workshopMap(await _json('GET', '/api/workshop/v1/submissions', headers: await _identity(credential),
+    final headers = {
+      ...await _identity(credential),
+      'X-Workshop-Supported-Kinds': 'pet,companion,theme',
+    };
+    final map = workshopMap(await _json('GET', '/api/workshop/v1/submissions', headers: headers,
       maxBytes: 8 * 1024 * 1024, query: {
       'limit': '$limit', 'cursor': ?cursor, if (status != null) 'status': status.name,
     }));
     final rows = map['submissions'], next = map['nextCursor'];
     if (rows is! List || rows.length > limit || next != null && (next is! String || !RegExp(r'^[a-f0-9]{32}$').hasMatch(next))) workshopInvalid();
     final parsed = rows.map(WorkshopSubmission.fromJson).toList();
-    if (parsed.any((s) => s.ownerOrigin != credential.forum)) workshopInvalid();
+    if (parsed.any((s) => s.ownerOrigin != credential.account)) workshopInvalid();
     return WorkshopSubmissionPage(List.unmodifiable(parsed), next as String?);
   }
 
   /// Verifies and holds the exact bounded byte snapshot that is sent. A file
   /// changing after export cannot substitute different bytes after hashing.
-  Future<WorkshopSubmission> upload(WorkshopSubmission draft, File archive, {required WorkshopCredential credential}) async {
+  Future<WorkshopSubmission> upload(WorkshopSubmission draft, File archive, {required WorkshopCredential credential,
+    void Function(int sent, int total)? onProgress}) async {
     _submissionId(draft.id);
     final bytes = await workshopArchiveSnapshot(archive, draft.metadata);
     final headers = await _identity(credential);
     try {
-      final response = await http.request('PUT', origin.resolve('/api/workshop/v1/submissions/${draft.id}/archive'),
-        headers: {...headers, 'content-type': 'application/zip'}, body: bytes);
+      final transport = http;
+      final url = origin.resolve('/api/workshop/v1/submissions/${draft.id}/archive');
+      final uploadHeaders = {...headers, 'content-type': 'application/zip'};
+      final UpdateHttpResponse response;
+      if (transport case final WorkshopUploadHttp uploader) {
+        response = await uploader.upload(url, headers: uploadHeaders, body: bytes, onProgress: onProgress);
+      } else {
+        onProgress?.call(0, bytes.length);
+        response = await transport.request('PUT', url, headers: uploadHeaders, body: bytes);
+        onProgress?.call(bytes.length, bytes.length);
+      }
       if (response.status != 200) throw await workshopResponseError(response, mutation: true);
       final result = await workshopResponseJson(response);
       return _mutationResult<WorkshopSubmission>(() => _submission(result, credential));
@@ -255,7 +312,8 @@ class WorkshopClient {
 
   /// The caller persists this non-secret requestId before beginning, and can
   /// repeat the call after a lost response without creating a second draft.
-  Future<WorkshopSubmission> submit(WorkshopMetadata metadata, File archive, {required String requestId, required bool rightsConfirmed, required WorkshopCredential credential}) async {
+  Future<WorkshopSubmission> submit(WorkshopMetadata metadata, File archive, {required String requestId, required bool rightsConfirmed,
+    required WorkshopCredential credential, void Function(int sent, int total)? onProgress}) async {
     if (!rightsConfirmed) workshopInvalid('workshop_rights_required');
     await workshopArchiveSnapshot(archive, metadata);
     final draft = await createSubmission(metadata, requestId: requestId, rightsConfirmed: rightsConfirmed, credential: credential);
@@ -263,7 +321,7 @@ class WorkshopClient {
       throw const WorkshopException('workshop_bad_response', resultUnknown: true);
     }
     if (draft.status != WorkshopSubmissionStatus.draft) return draft;
-    return upload(draft, archive, credential: credential);
+    return upload(draft, archive, credential: credential, onProgress: onProgress);
   }
 
   Future<WorkshopSubmission> withdraw(String id, String reason, {required WorkshopCredential credential}) async {
@@ -274,7 +332,7 @@ class WorkshopClient {
   }
 
   Future<String> report({required String kind, required String id, required String version, required String reason, required WorkshopCredential credential}) async {
-    if (!const {'pet', 'companion'}.contains(kind) || !workshopId(id) || WorkshopVersion.tryParse(version) == null) workshopInvalid('workshop_bad_request');
+    if (!const {'pet', 'companion', 'theme'}.contains(kind) || !workshopId(id) || WorkshopVersion.tryParse(version) == null) workshopInvalid('workshop_bad_request');
     if (!workshopText(reason, 2000)) workshopInvalid('workshop_bad_reason');
     final result = await _json('POST', '/api/workshop/v1/reports', headers: await _identity(credential),
       body: {'kind': kind, 'id': id, 'version': version, 'reason': reason});

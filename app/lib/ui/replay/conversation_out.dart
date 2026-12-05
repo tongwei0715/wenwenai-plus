@@ -1,5 +1,5 @@
 // Where a shared conversation goes — a `.dshgo` file, a self-contained `.html`
-// or Markdown (the Android share sheet, or Download/DSH-Go), plain text, or a
+// or Markdown (the Android share sheet, or Download/WenWenAi), plain text, or a
 // hosted link (the share host's client, app/lib/share_hosted/). Seams: tests
 // record instead.
 
@@ -94,7 +94,7 @@ class ConversationOut {
   /// The Android share sheet with a link.
   Future<void> shareText(String text) => _share(ShareParams(text: text));
 
-  /// Into `Download/DSH-Go`; returns where it landed.
+  /// Into `Download/WenWenAi`; returns where it landed.
   Future<String> save(String name, String content, ConversationFormat format) async {
     final dir = await Directory('${(await _cacheRoot()).path}/conversation').create(recursive: true);
     // A dismissed sheet can reopen before the native worker reads its source.
@@ -141,7 +141,10 @@ enum LinkExpiry {
 
 /// A hosted link: `https://<host>/c/<id>#k=<key>`.
 class ConversationLink {
-  const ConversationLink({required this.url, this.expiresAt, this.id});
+  const ConversationLink({required this.url, this.expiresAt, this.id, this.locallySaved = true});
+
+  /// False when upload succeeded but the local secure list could not be saved.
+  final bool locallySaved;
 
   final Uri url;
 
@@ -151,7 +154,7 @@ class ConversationLink {
   /// The share host's id, for [ConversationLinkMaker.revoke].
   final String? id;
 
-  /// `go.dshtui.com/c/a1B2c3D4e5`: the link without its scheme and key.
+  /// `go.chimneys.ai/c/a1B2c3D4e5`: the link without its scheme and key.
   String get display => '${url.host}${url.path}';
 }
 
@@ -160,6 +163,11 @@ class ConversationLink {
 /// (`app/lib/share_hosted/`, adapted in ui/share_hosted/hosted_link_maker.dart,
 /// which also keeps every link in 「我的分享链接」); null leaves 「链接」 out of
 /// the share sheet.
+/// The live delete was cancelled, but its persistent restart marker remains.
+class ConversationLinkRestoreUnsaved implements Exception {
+  const ConversationLinkRestoreUnsaved();
+}
+
 abstract class ConversationLinkMaker {
   /// [fileBytes] is the `.dshgo` file's UTF-8 text; [title] names it in
   /// 「我的分享链接」. Throws [HostedShareException] (its `message` is for the

@@ -5,6 +5,8 @@
 //
 //   flutter test --update-goldens test/agents/lineage_test.dart
 
+import 'dart:async';
+
 import 'package:dsh_app/state/agents_state.dart';
 import 'package:dsh_app/state/chat_state.dart';
 import 'package:dsh_app/state/sessions_state.dart';
@@ -129,6 +131,35 @@ void main() {
   });
 
   group('header', () {
+    testWidgets('the hidden busy dot stops ticking once no child runs (#1094)', (tester) async {
+      Finder mutedDot() => find.descendant(
+        of: find.byType(HeaderAgentsKey),
+        matching: find.byWidgetPredicate((w) => w is TickerMode && !w.enabled),
+      );
+      await _pumpChat(tester, parentId);
+      expect(mutedDot(), findsNothing);
+
+      final idle = {
+        for (final MapEntry(:key, :value) in sampleAgentSessions().entries)
+          key: key == testsId ? value.copyWith(running: false) : value,
+      };
+      usePhoneView(tester);
+      await tester.pumpWidget(
+        testApp(
+          const ChatScreen(),
+          overrides: [
+            ..._harness(parentId).overrides,
+            ...agentsOverrides(idle),
+            workspaceSourceProvider.overrideWith((ref, id) => null),
+            workspaceRootProvider.overrideWith((ref, id) => null),
+          ],
+        ),
+      );
+      await pumpFrames(tester, 6);
+      expect(find.byType(HeaderAgentsKey), findsOneWidget);
+      expect(mutedDot(), findsOneWidget);
+    });
+
     testWidgets('「N 个子代理」 opens the sheet; a row opens the child', (tester) async {
       final container = await _pumpChat(tester, parentId);
       final key = find.byType(HeaderAgentsKey);
@@ -158,6 +189,65 @@ void main() {
       await tester.tap(find.byType(HeaderBackKey));
       await pumpFrames(tester, 4);
       expect(container.read(currentSessionProvider), parentId);
+    });
+
+    testWidgets('a chat opened over another page goes back to it from 「‹」', (tester) async {
+      usePhoneView(tester);
+      await tester.pumpWidget(
+        testApp(
+          Builder(
+            builder: (context) => Center(
+              child: TextButton(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (context) => ChatScreen(back: (label: '伙伴小屋', onTap: Navigator.of(context).maybePop)),
+                  ),
+                ),
+                child: const Text('room'),
+              ),
+            ),
+          ),
+          overrides: [..._harness(parentId).overrides, hostSessionsProvider.overrideWithValue(const {})],
+        ),
+      );
+      await pumpFrames(tester, 4);
+      await tester.tap(find.text('room'));
+      await pumpFrames(tester, 8);
+      // 「‹ 伙伴小屋」 takes the menu key's place.
+      expect(find.widgetWithText(HeaderBackPill, '伙伴小屋'), findsOneWidget);
+      expect(find.byIcon(AppIcons.menu), findsNothing);
+      await tester.tap(find.byType(HeaderBackPill));
+      await pumpFrames(tester, 8);
+      expect(find.byType(ChatScreen), findsNothing);
+      expect(find.text('room'), findsOneWidget);
+    });
+
+    testWidgets('a draft typed in the same chat on top is there when the one below comes back', (tester) async {
+      usePhoneView(tester);
+      await tester.pumpWidget(
+        testApp(
+          const ChatScreen(),
+          overrides: [..._harness(parentId).overrides, hostSessionsProvider.overrideWithValue(const {})],
+        ),
+      );
+      await pumpFrames(tester, 6);
+      final below = tester.element(find.byType(ChatScreen));
+      unawaited(
+        Navigator.of(below).push(
+          MaterialPageRoute<void>(
+            builder: (context) => ChatScreen(back: (label: '伙伴小屋', onTap: Navigator.of(context).maybePop)),
+          ),
+        ),
+      );
+      await pumpFrames(tester, 8);
+      // The chat on top only goes back; it starts no new chat of its own.
+      expect(find.byKey(const ValueKey('chat-new-chat')), findsNothing);
+      await tester.enterText(find.byType(TextField).last, '回来还在');
+      await pumpFrames(tester, 2);
+      await tester.tap(find.byType(HeaderBackPill));
+      await pumpFrames(tester, 8);
+      expect(find.byType(ChatScreen), findsOneWidget);
+      expect(find.text('回来还在'), findsOneWidget);
     });
 
     testWidgets('nothing changes without subagents', (tester) async {
@@ -207,11 +297,11 @@ void main() {
       final arrow = tester.getRect(find.byIcon(AppIcons.back));
       final label = tester.getRect(find.text('修复登录重复提交'));
       expect(key.height, closeTo(44, 0.01));
-      expect(arrow.left - key.left, closeTo(HeaderBackKey.padding, 0.01));
-      expect(key.right - label.right, closeTo(HeaderBackKey.padding, 0.01));
+      expect(arrow.left - key.left, closeTo(HeaderBackPill.padding, 0.01));
+      expect(key.right - label.right, closeTo(HeaderBackPill.padding, 0.01));
       expect(arrow.center.dy, closeTo(key.center.dy, 0.5));
       expect(label.center.dy, closeTo(key.center.dy, 0.5));
-      expect(key.width, lessThanOrEqualTo(HeaderBackKey.maxWidth + 0.01));
+      expect(key.width, lessThanOrEqualTo(HeaderBackPill.maxWidth + 0.01));
       // 12 from the screen edge, like the drawer key it replaces.
       expect(key.left, closeTo(12, 0.01));
     });

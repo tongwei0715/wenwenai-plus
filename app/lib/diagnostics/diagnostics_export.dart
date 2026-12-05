@@ -9,7 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
-import '../state/artifacts.dart' show FilesChannel, filesChannelProvider;
+import '../state/artifacts.dart' show FilesChannel, filesChannelProvider, savedInChosenPlace;
 import '../l10n/l10n.dart';
 import 'diagnostics_bundle.dart';
 
@@ -75,7 +75,7 @@ class DiagnosticsExporter {
   }
 
   /// A fresh bundle in the phone's Downloads; returns where
-  /// (`Download/DSH-Go/dsh-go-diagnostics-….zip`).
+  /// (`Download/WenWenAi/dsh-go-diagnostics-….zip`).
   Future<String> saveToDownloads({void Function(DiagnosticsStep step)? onStep}) async {
     final dir = await Directory('${(await _cacheRoot()).path}/diagnostics').create(recursive: true);
     // Another widget may build a bundle while the native worker still reads ours.
@@ -102,9 +102,10 @@ String diagnosticsErrorText(Object error) => switch (error) {
   _ => appL10n.stateDiagnosticsExportFailed,
 };
 
-/// `已存到 下载/DSH-Go/…` for a saved bundle.
-String diagnosticsSavedText(String where) =>
-    appL10n.stateDiagnosticsSaved(where.replaceFirst(RegExp(r'^Download/'), appL10n.stateDownloadsPrefix));
+/// `已存到 下载/WenWenAi/…` for a saved bundle.
+String diagnosticsSavedText(String where) => savedInChosenPlace(where)
+    ? appL10n.harmonySaved
+    : appL10n.stateDiagnosticsSaved(where.replaceFirst(RegExp(r'^Download/'), appL10n.stateDownloadsPrefix));
 
 final diagnosticsExporterProvider = Provider<DiagnosticsExporter>(
   (ref) => DiagnosticsExporter(

@@ -35,7 +35,7 @@ internal object PetOverlayProbe {
                 when (intent.getStringExtra("cmd")) {
                     "push" -> PetOverlay.push(
                         mapOf(
-                            "packId" to (intent.getStringExtra("pet") ?: "whale-girl"),
+                            "packId" to (intent.getStringExtra("pet") ?: "wenwen-muse"),
                             "state" to (intent.getStringExtra("state") ?: "idle"),
                             "tier" to intent.getIntExtra("tier", 0),
                             "sessionId" to intent.getStringExtra("session"),

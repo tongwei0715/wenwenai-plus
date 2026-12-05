@@ -120,6 +120,13 @@ void main() {
       expect(forkPointAfterReply(events, 20), 22);
     });
 
+    test('a reply is looked up from its own event on', () {
+      final transcript = ChatTranscript();
+      _twoTurns().forEach(transcript.apply);
+      expect(transcript.eventsFrom(20).map((event) => event.seq), [20, 21, 22]);
+      expect(forkPointAfterReply(transcript.eventsFrom(20), 20), 22);
+    });
+
     test('an aborted turn still branches after its last reply', () {
       final events = [_prompt(1, 'go'), _reply(2, 'partial'), _turnEnd(3, 'aborted')];
       expect(forkPointAfterReply(events, 2), 3);
@@ -253,6 +260,21 @@ void main() {
       childProjections();
       final outcome = await client.forkAt('src', 2, sourceTitle: '测试标题');
       expect(outcome.title, isNull);
+      expect(carrier.endpoints, ['session/fork', 'session/projections']);
+    });
+
+    test('in-chat versions keep the current title even when the prefix lacks it', () async {
+      childProjections();
+      final outcome = await client.forkAt('src', 2, sourceTitle: '我改过的标题', bumpTitle: false);
+      expect(outcome.title, '我改过的标题');
+      expect(carrier.endpoints, ['session/fork', 'session/projections', 'session/rename']);
+      expect(carrier.calls.last.$2, {'sessionId': 'child', 'title': '我改过的标题'});
+    });
+
+    test('in-chat versions do not rename an already matching title', () async {
+      childProjections(title: 'T');
+      final outcome = await client.forkAt('src', 13, sourceTitle: 'T', bumpTitle: false);
+      expect(outcome.title, 'T');
       expect(carrier.endpoints, ['session/fork', 'session/projections']);
     });
 

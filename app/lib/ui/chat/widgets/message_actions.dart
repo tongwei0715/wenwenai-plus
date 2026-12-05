@@ -2,10 +2,14 @@
 // The menu every message opens (long-press, or ⋯ in a reply's row) is in
 // `message_menu.dart`.
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../feel/feel.dart';
 import '../../../l10n/l10n.dart';
+import '../../../speech/read_aloud.dart';
 import '../../common/bleed.dart';
 import '../../common/fluid_bits.dart';
 import '../../theme/app_icons.dart';
@@ -19,7 +23,7 @@ export 'message_menu.dart';
 Future<void> copyMessage(BuildContext context, String text, {bool toast = true}) async {
   final l10n = context.l10n;
   final messenger = ScaffoldMessenger.maybeOf(context);
-  HapticFeedback.lightImpact();
+  Feel.tap();
   await Clipboard.setData(ClipboardData(text: text));
   if (toast) {
     messenger?.showBriefNotice(l10n.commonCopied);
@@ -27,7 +31,7 @@ Future<void> copyMessage(BuildContext context, String text, {bool toast = true})
 }
 
 /// Quiet icons under the last reply of a turn: copy, share ([onShare], the
-/// share panel), branch ([onBranch]), 「重新回答」 ([onRegenerate], the
+/// share panel), 「朗读」 ([onReadAloud]), branch ([onBranch]), 「重新回答」 ([onRegenerate], the
 /// conversation's last reply only) and ⋯ ([onMore]), which opens the same
 /// menu as a long-press (select, quote…). [trailing] (the turn footnote)
 /// sits at the row's right end.
@@ -36,6 +40,8 @@ class ReplyActionRow extends StatefulWidget {
     super.key,
     required this.text,
     this.onShare,
+    this.onReadAloud,
+    this.reading = ReadAloudPhase.idle,
     this.onBranch,
     this.branching = false,
     this.onRegenerate,
@@ -49,6 +55,12 @@ class ReplyActionRow extends StatefulWidget {
 
   /// 「分享」: the share panel for this reply.
   final VoidCallback? onShare;
+
+  /// 「朗读」: reads this reply aloud, or stops it while [reading].
+  final VoidCallback? onReadAloud;
+
+  /// Where reading this reply aloud is: asking for the voice (转圈), or playing (停止键).
+  final ReadAloudPhase reading;
   final VoidCallback? onBranch;
 
   /// 正在分叉:分叉键转圈,不能再点。
@@ -70,11 +82,20 @@ class ReplyActionRow extends StatefulWidget {
 
 class _ReplyActionRowState extends State<ReplyActionRow> {
   bool _copied = false;
+  Timer? _copiedReset;
+
+  @override
+  void dispose() {
+    _copiedReset?.cancel();
+    super.dispose();
+  }
 
   void _copy() {
     copyMessage(context, widget.text(), toast: false);
     setState(() => _copied = true);
-    Future.delayed(const Duration(milliseconds: 1400), () {
+    _copiedReset?.cancel();
+    _copiedReset = Timer(const Duration(milliseconds: 1400), () {
+      _copiedReset = null;
       if (mounted) setState(() => _copied = false);
     });
   }
@@ -84,6 +105,7 @@ class _ReplyActionRowState extends State<ReplyActionRow> {
     final l10n = context.l10n;
     final colors = Theme.of(context).colorScheme;
     final muted = DshColors.of(context).textTertiary;
+    final fluid = AppMotion.fluid(context);
     // 36 的圆钮、20 的图标:图标四周各 8,和 Bleed 的 8 一起让第一个图标
     // 贴正文左缘、脚注的箭头贴正文右缘。
     final style = IconButton.styleFrom(
@@ -109,22 +131,26 @@ class _ReplyActionRowState extends State<ReplyActionRow> {
       onPressed: busy
           ? null
           : () {
-              HapticFeedback.lightImpact();
+              Feel.tap();
               onTap();
             },
       style: style,
       icon: swap(
         busy
-            ? SizedBox.square(
-                key: ValueKey('${action.name}-busy'),
-                dimension: 16,
-                child: CircularProgressIndicator(strokeWidth: 2, color: muted),
-              )
+            ? fluid
+                  ? QuietArc(key: ValueKey('${action.name}-busy'), size: 16, color: muted)
+                  : SizedBox.square(
+                      key: ValueKey('${action.name}-busy'),
+                      dimension: 16,
+                      child: CircularProgressIndicator(strokeWidth: 2, color: muted),
+                    )
             : Icon(action.icon, key: ValueKey(action.name)),
       ),
     );
     final onShare = widget.onShare;
     final onBranch = widget.onBranch;
+    final onReadAloud = widget.onReadAloud;
+    final reading = widget.reading;
     final onRegenerate = widget.onRegenerate;
     final onMore = widget.onMore;
     final icons = Row(
@@ -145,11 +171,34 @@ class _ReplyActionRowState extends State<ReplyActionRow> {
             key: const ValueKey('reply-share'),
             tooltip: l10n.commonShare,
             onPressed: () {
-              HapticFeedback.lightImpact();
+              Feel.tap();
               onShare();
             },
             style: style,
             icon: const Icon(AppIcons.share),
+          ),
+        if (onReadAloud != null)
+          IconButton(
+            key: const ValueKey('reply-read-aloud'),
+            tooltip: reading == ReadAloudPhase.idle ? l10n.speechReadAloud : l10n.speechReadAloudStop,
+            onPressed: () {
+              Feel.tap();
+              onReadAloud();
+            },
+            style: style.copyWith(
+              foregroundColor: WidgetStatePropertyAll(reading == ReadAloudPhase.idle ? muted : colors.primary),
+            ),
+            icon: swap(switch (reading) {
+              ReadAloudPhase.idle => const Icon(AppIcons.readAloud, key: ValueKey('read-idle')),
+              ReadAloudPhase.loading => fluid
+                  ? QuietArc(key: const ValueKey('read-loading'), size: 16, color: colors.primary)
+                  : SizedBox.square(
+                      key: const ValueKey('read-loading'),
+                      dimension: 16,
+                      child: CircularProgressIndicator(strokeWidth: 2, color: colors.primary),
+                    ),
+              ReadAloudPhase.playing => const Icon(AppIcons.stop, key: ValueKey('read-playing')),
+            }),
           ),
         if (onBranch != null) busyKey(MessageAction.branch, onBranch, widget.branching),
         if (onRegenerate != null) busyKey(MessageAction.regenerate, onRegenerate, widget.regenerating),

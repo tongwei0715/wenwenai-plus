@@ -13,7 +13,7 @@ set -euo pipefail
 HERE="$(CDPATH= cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RUNTIME="$(dirname "$HERE")"
 PREFIX="$(CDPATH= cd "${1:?usage: run-native-tests.sh <dsh-prefix> [--port N]}" && pwd)"; shift
-PORT=38191
+PORT=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --port) PORT="$2"; shift 2 ;;
@@ -22,6 +22,8 @@ while [[ $# -gt 0 ]]; do
 done
 NODE="$RUNTIME/.cache/host-node/node-v24.22.1-linux-x64/bin/node"
 [[ -x "$NODE" ]] || NODE="$(command -v node)"
+# Several CI runners can share one machine: take a free port unless one was given.
+[[ -n "$PORT" ]] || PORT="$("$NODE" -e "const s=require('net').createServer().listen(0,'127.0.0.1',()=>{console.log(s.address().port);s.close()})")"
 TMP="$(mktemp -d "${TMPDIR:-/tmp}/dsh-native-test.XXXXXX")"
 DSH_PID=""
 stop_dsh() {
@@ -62,6 +64,7 @@ boot() {  # boot <label> <patch files...>; sets TOKEN
   for p in "$@"; do patches+=(--patch "$p"); done
   rm -rf "$TMP/home"; mkdir -p "$TMP/home/.dsh"
   LOG="$TMP/dsh-web-$label.log"
+  : > "$LOG"  # exists before the first poll; the background redirect may not have created it yet
   env -i PATH="$(dirname "$NODE"):/usr/bin:/bin" HOME="$TMP/home" DSH_HOME="$TMP/home/.dsh" LANG=C.UTF-8 \
     DEEPSEEK_API_KEY=sk-dsh-app-native-test-not-a-real-key UV_USE_IO_URING=0 \
     "$NODE" "$PREFIX/node_modules/@deepseek-ai/dsh/lib/bin.js" web "${patches[@]}" \

@@ -13,6 +13,7 @@ import { createRecallCoordinator } from '../../bridge/dsh-go-bridge/lib/companio
 import { createRecallMarkers } from '../../bridge/dsh-go-bridge/lib/companion/recall-markers.js';
 import { createRecallContexts } from '../../bridge/dsh-go-bridge/lib/companion/recall-context.js';
 import { createCompanionPromptContext } from '../../bridge/dsh-go-bridge/lib/companion/prompt-context.js';
+import { createCompanionPhoneOwnership } from '../../bridge/dsh-go-bridge/lib/companion/phone-ownership.js';
 import { companionFullDefault, companionFullRules } from '../../bridge/dsh-go-bridge/lib/companion/full-persona.js';
 
 const FULL_PRESET = 'dsh-go-companion-full';
@@ -57,7 +58,7 @@ export function textResponse(text = 'Synthetic fixture reply', { model = 'c750-f
 
 export async function createFixture({ prefix, home: existingHome, keepHome = false,
   transport, configureLlm, resolveAgent, permission = 'workspace-write', withRecall = true,
-  now = Date.now, deepseekOptions = {}, deepseekDependencies = {} } = {}) {
+  now = Date.now, deepseekOptions = {}, deepseekDependencies = {}, rootExecutor = 'native' } = {}) {
   // One Host owns DSH_HOME in a process. Tests of independent Hosts use child
   // processes, rather than pretending a mutable process-global home is scoped.
   if (environmentOwner) throw new Error('Independent recall Hosts require independent fixture processes');
@@ -100,12 +101,17 @@ export async function createFixture({ prefix, home: existingHome, keepHome = fal
       entry('sessions', 'dsh-session'), entry('projections', 'dsh-session-projection'),
       entry('agents', 'dsh-agent'), entry('presets', 'dsh-agent-preset-registry', { default: FULL_PRESET }),
       entry('prompt', 'dsh-system-prompt', { includeHarnessIdentity: true, includeRuntimeContext: true }),
-      entry('llm', 'dsh-llm'), entry('tools', 'dsh-tools'), entry('native', 'dsh-tool-executor-native'),
+      entry('llm', 'dsh-llm'), entry('tools', 'dsh-tools'),
+      entry('native', rootExecutor === 'ptc' ? 'dsh-tool-executor-ptc' : 'dsh-tool-executor-native'),
       entry('loop', 'dsh-agent-loop', { agents: [] }),
     ]));
     ctx = await engine.boot.boot('dsh', main, [], (host) => {
       host.provide('profileContext', { dir: home, installAnchor: join(engine.base, 'dsh-session/package.json') });
       host.provide('permissionPresets', { current: () => permissionState.value });
+      if (rootExecutor === 'ptc') host.provide('ptcRuntime', {
+        language: 'typescript',
+        async evaluate() { throw new Error('This fixture must never execute a program'); },
+      });
     });
     const pctx = ctx;
     const route = { provider: 'c750-direct-deepseek', model: 'c750-fixture-model', reasoningEffort: 'off', maxTokens: 128 };
@@ -137,7 +143,9 @@ export async function createFixture({ prefix, home: existingHome, keepHome = fal
     const store = createCompanionStore({ filePath: join(home, 'companion', 'state.json'), now });
     const markers = createRecallMarkers({ directory: join(home, 'companion', 'recall-sessions') });
     const ready = Promise.withResolvers();
+    const phoneOwnership = await createCompanionPhoneOwnership(ctx);
     const promptContext = createCompanionPromptContext({ now,
+      phoneOwnership,
       isCurrent: agent => ctx.agents.get(agent.id) === agent && ctx.agentPresets.presetForSession(agent.session) === FULL_PRESET,
       allowMemory: agent => coordinator?.allowsQueryContext(agent) === true,
     });
@@ -192,7 +200,7 @@ export async function createFixture({ prefix, home: existingHome, keepHome = fal
     };
     const input = (text) => engine.llm.createUserMessage({ source: { kind: 'user' }, content: [{ type: 'text', text }] });
     return {
-      home, endpoint, ctx, pctx, engine, store, markers, coordinator, adapter, contexts, provider, route, promptContext,
+      home, endpoint, ctx, pctx, engine, store, markers, coordinator, adapter, contexts, provider, route, promptContext, phoneOwnership,
       requests, resolutions, controller, permissionState, providerOptions, personaText, personaRules, fullPlugins, input, createAgent,
       bindInput, bind: async (sessionId, overrides) => coordinator.bind(await bindInput(sessionId, overrides)),
       async saveMemory(text, overrides = {}) {

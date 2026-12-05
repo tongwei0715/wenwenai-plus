@@ -102,6 +102,12 @@ class L10nEn extends L10n {
   String get accessFeatureVoiceNeeds => 'Needs the microphone';
 
   @override
+  String get accessFeatureAlerts => 'Reply alerts';
+
+  @override
+  String get accessFeatureAlertsNeeds => 'Needs notifications';
+
+  @override
   String accessVoiceModel(int size) {
     return 'Works offline; downloads a voice model of about $size MB';
   }
@@ -310,7 +316,7 @@ class L10nEn extends L10n {
   String get activityThinkingPonder => 'Let me ponder that';
 
   @override
-  String get activityThinkingLogic => 'Working through the logic';
+  String get activityThinkingLogic => 'Sorting out the logic';
 
   @override
   String get activityThinkingBrain => 'Putting my brain to work';
@@ -334,7 +340,7 @@ class L10nEn extends L10n {
   String get activityThinkingHeadScratch => 'Scratching my head…';
 
   @override
-  String get activityThinkingPlayOut => 'Let’s see where this goes';
+  String get activityThinkingPlayOut => 'Let’s see how this lands';
 
   @override
   String get activityThinkingLoading => 'Thoughts loading';
@@ -376,7 +382,7 @@ class L10nEn extends L10n {
   String get activityThinkingBubbling => 'Ideas bubbling up';
 
   @override
-  String get activityThinkingTackle => 'Hmm… let’s tackle it';
+  String get activityThinkingTackle => 'Rolling up my sleeves';
 
   @override
   String get activityThinkingSpark => 'A spark of an idea';
@@ -445,13 +451,13 @@ class L10nEn extends L10n {
   String get activityThinkingNotSimple => 'There’s more to this';
 
   @override
-  String get activityThinkingDeep => 'Getting deep into it';
+  String get activityThinkingDeep => 'Going down the rabbit hole';
 
   @override
   String get activityThinkingBurning => 'Brain cells firing away';
 
   @override
-  String get activityThinkingNearlyClear => 'Almost figured it out';
+  String get activityThinkingNearlyClear => 'Almost cracked it';
 
   @override
   String get activityThinkingTwisty => 'This one’s a little twisty…';
@@ -466,7 +472,7 @@ class L10nEn extends L10n {
   String get activityThinkingCloser => 'Let me think this through';
 
   @override
-  String get activityThinkingThirtySeconds => 'Thirty seconds, still at it';
+  String get activityThinkingThirtySeconds => '30 seconds in, staying cool';
 
   @override
   String get activityThinkingSoon => 'Hang tight, nearly there';
@@ -475,7 +481,7 @@ class L10nEn extends L10n {
   String get activityThinkingAnotherPass => 'Let me take another pass';
 
   @override
-  String get activityThinkingTrack => 'Still on track';
+  String get activityThinkingTrack => 'Locked in, still on track';
 
   @override
   String get activityThinkingLead => 'Getting somewhere';
@@ -502,7 +508,7 @@ class L10nEn extends L10n {
   String get activityWaitingWords => 'Finding the right words';
 
   @override
-  String get activityWaitingAwake => 'Is the model awake yet?';
+  String get activityWaitingAwake => 'Waking the model up…';
 
   @override
   String get activityWaitingStretch => 'Letting it stretch';
@@ -610,7 +616,7 @@ class L10nEn extends L10n {
   String get activityNightStars => 'Even the stars are asleep';
 
   @override
-  String get activityNightDawn => 'Thinking into the small hours';
+  String get activityNightDawn => 'Grinding into the small hours';
 
   @override
   String get activityWeekendChill => 'A little weekend chill';
@@ -625,7 +631,7 @@ class L10nEn extends L10n {
   String get activityWeekendOnline => 'No weekend shutdown';
 
   @override
-  String get activityWeekendSneak => 'Sneaky weekend thinking';
+  String get activityWeekendSneak => 'Sneaky weekend grind';
 
   @override
   String get activityWeekendWorking => 'Working on the weekend too?';
@@ -727,7 +733,7 @@ class L10nEn extends L10n {
   String get activityChristmasEve => 'Happy Christmas Eve';
 
   @override
-  String get activityChristmasEveThinking => 'Thinking on Christmas Eve too';
+  String get activityChristmasEveThinking => 'Shipping on Christmas Eve';
 
   @override
   String get activityChristmasEveGift => 'Code tonight, gifts await';
@@ -748,7 +754,7 @@ class L10nEn extends L10n {
   String get activityYearEndEve => 'New Year’s Eve';
 
   @override
-  String get activityYearEndLast => 'One last thought this year';
+  String get activityYearEndLast => 'One last run this year';
 
   @override
   String get activityYearEndReady => 'Ready for the new year';
@@ -820,7 +826,7 @@ class L10nEn extends L10n {
   String get activityRareLegend => 'Legendary drop!';
 
   @override
-  String get activityRareOrange => 'An orange-tier drop';
+  String get activityRareOrange => 'Gold drop!';
 
   @override
   String get activityRareEgg => 'An Easter egg found you';
@@ -1294,8 +1300,7 @@ class L10nEn extends L10n {
   String get activityUsageLastRequest => 'Last request';
 
   @override
-  String get activityUsageBreakdownEstimate =>
-      'Breakdown items are independent estimates and may differ from the total';
+  String get activityUsageBreakdownEstimate => 'Items are estimated separately and may not sum to the exact total';
 
   @override
   String get activityUsageCumulativeInput => 'Total input';
@@ -1476,7 +1481,7 @@ class L10nEn extends L10n {
 
   @override
   String activityStepTruncated(String text, int count) {
-    return '$text\n… (Showing only the first ${count}k characters. Copy for the full text)';
+    return '$text\n… (Showing first ${count}k chars; copy for full text)';
   }
 
   @override
@@ -1647,10 +1652,10 @@ class L10nEn extends L10n {
   String get activityQuotaRefresh => 'Refresh usage';
 
   @override
-  String get activityQuotaPermissionDenied => 'This subscription does not have permission to access usage.';
+  String get activityQuotaPermissionDenied => 'This subscription can’t view usage';
 
   @override
-  String get activityQuotaAuthError => 'Sign-in expired or access denied. Check your subscription sign-in.';
+  String get activityQuotaAuthError => 'Sign-in expired or denied—check your subscription login';
 
   @override
   String get activityQuotaNetworkError => 'Network error. Try again later.';
@@ -1662,10 +1667,10 @@ class L10nEn extends L10n {
   String get activityQuotaLoading => 'Loading subscription usage…';
 
   @override
-  String get activityQuotaUnavailable => 'Can\'t load subscription usage right now. Try again later.';
+  String get activityQuotaUnavailable => 'Couldn’t load usage right now—try again shortly';
 
   @override
-  String get activityQuotaUnsupported => 'This host does not support subscription usage';
+  String get activityQuotaUnsupported => 'This host doesn’t support usage lookup';
 
   @override
   String get activityQuotaSignedOut => 'Subscription is signed out';
@@ -1702,6 +1707,117 @@ class L10nEn extends L10n {
   String get activityToolListSeparator => ', ';
 
   @override
+  String get activityTipTapTrace => 'Tap this pill for the turn trace';
+
+  @override
+  String get activityTipHoldSpeed => 'Hold this pill for live speed';
+
+  @override
+  String get activityTipSteer => 'Send while running to steer live';
+
+  @override
+  String get activityTipSendModes => 'Hold Send to queue or interrupt';
+
+  @override
+  String get activityTipSlash => 'Type / to open slash commands';
+
+  @override
+  String get activityTipMention => 'Type @ to reference files or chats';
+
+  @override
+  String get activityTipCompact => 'Send /compact to free context';
+
+  @override
+  String get activityTipPlan => 'Send /plan to toggle plan mode';
+
+  @override
+  String get activityTipGoal => 'Send /goal to set a long-run goal';
+
+  @override
+  String get activityTipExport => 'Send /export to save chat as ZIP';
+
+  @override
+  String get activityTipSwipePanel => 'Swipe left for chat info & panel';
+
+  @override
+  String get activityTipHoldSettings => 'Hold Settings gear to search';
+
+  @override
+  String get activityTipFork => 'Hold a reply to fork or retry';
+
+  @override
+  String get activityTipEditResend => 'Hold your message to edit & resend';
+
+  @override
+  String get activityTipVoiceCall => 'Tap + for interruptible voice call';
+
+  @override
+  String get activityTipReadAloud => 'Tap Read Aloud below any reply';
+
+  @override
+  String get activityTipShareReplay => 'Shared links can replay & continue';
+
+  @override
+  String get activityTipArchiveRestore => 'Find archived chats via search';
+
+  @override
+  String get activityTipWebMode => 'Switch to full Wenwen.ai Web anytime';
+
+  @override
+  String get activityTipRemoteHosts => 'Connect PCs via Remote or SSH';
+
+  @override
+  String get activityTipAllFeatures => 'Use the hub button for all tools';
+
+  @override
+  String get activityTipPetDrag => 'Drag the pet, or hold to swap it';
+
+  @override
+  String get activityTipCompanionPat => 'Pat your companion (zero tokens)';
+
+  @override
+  String get activityTipTavern => 'Import character cards in Tavern';
+
+  @override
+  String get activityTipWorkshop => 'Grab themes & pets in Workshop';
+
+  @override
+  String get activityTipSchedules => 'Use Schedules for recurring runs';
+
+  @override
+  String get activityTipAndroidFloatPet => 'Float a pet over apps for alerts';
+
+  @override
+  String get activityTipAndroidSnapAsk => 'Hold floating pet to snap & ask';
+
+  @override
+  String get activityTipAndroidPetJump => 'Double-tap floating pet to reply';
+
+  @override
+  String get activityTipAndroidPhoneControl => 'Phone Control lets AI tap for you';
+
+  @override
+  String get activityTipIosLiveActivity => 'Track runs on Dynamic Island';
+
+  @override
+  String get activityTipIosPetPip => 'Use Pet PiP when switching apps';
+
+  @override
+  String get activityTipIosLinux => 'Add Alpine Linux in Local Engine';
+
+  @override
+  String get activityTipIosPhoneControl => 'Phone Control uses local dev link';
+
+  @override
+  String get activityTipOhosSystemActions => 'System Actions opens apps for you';
+
+  @override
+  String get activityTipOhosLinux => 'Enable Linux in Settings for CLI';
+
+  @override
+  String get activityTipOhosWidget => 'Pin Companion card to home screen';
+
+  @override
   String get androidShellTitle => 'Android Shell';
 
   @override
@@ -1709,46 +1825,51 @@ class L10nEn extends L10n {
 
   @override
   String get androidShellSubtitle =>
-      'Run Android system commands on this phone through Shizuku or self-ADB, not bash inside Ubuntu.';
+      'Run Android system commands on this phone via Shizuku or self-ADB (separate from Ubuntu bash).';
 
   @override
   String get androidShellEnable => 'Allow Android Shell';
 
   @override
   String get androidShellEnableHint =>
-      'A separate switch, independent of non-disruptive mode and screen confirmation settings.';
+      'Independent of non-disruptive mode and screen confirmation.\n\nOnly adds an Android command channel; Ubuntu tools like bash and run_code keep working side by side.';
 
   @override
   String get androidShellConfirmationNote =>
-      'Every command needs native confirmation on the phone. Screen-control confirmation exemptions do not apply. Shell permissions differ from screen control; app rules cannot block every command.';
+      'Every command needs confirmation and may change system settings and files.';
 
   @override
-  String get androidShellMasterOff =>
-      'Turn on Phone control on the previous page before enabling Android Shell. Authorization and pairing guidance remain available here.';
+  String get androidShellMasterOff => 'Turn on Phone control on the previous page first.';
 
   @override
   String get androidShellRiskTitle => 'Allow Android system commands?';
 
   @override
   String get androidShellRiskBody =>
-      'Commands use the selected channel\'s actual UID and may change apps, system settings, and shared files. Screen app rules cannot fully protect against them. Every command still requires separate native confirmation. Only allow commands you understand and trust.';
+      'Runs with the channel\'s actual UID and can modify apps, settings, and shared files—screen app rules can\'t fully block it.\n\nEvery command still needs native approval. Only allow commands you trust.';
 
   @override
   String get androidShellRiskAction => 'Allow Android Shell';
 
   @override
-  String get androidShellBackend => 'Execution channel';
+  String get androidShellBackend => 'Connection method';
+
+  @override
+  String get androidShellDetails => 'Details';
+
+  @override
+  String get androidShellReady => 'Connected';
 
   @override
   String get androidShellShizukuHint =>
-      'Use an installed, running Shizuku with explicit authorization. Android 14, accessibility, and non-disruptive mode are not required.';
+      'Uses a running Shizuku (requires separate authorization). Doesn\'t need Android 14, accessibility, or non-disruptive mode.';
 
   @override
   String get androidShellAdb => 'Self-ADB';
 
   @override
   String get androidShellAdbHint =>
-      'Connect to this phone\'s wireless debugging with the app\'s private ADB identity. Other devices are not contacted.';
+      'Connects to this phone\'s wireless debugging with the app\'s private ADB identity only.';
 
   @override
   String get androidShellInstalled => 'Shizuku installed';
@@ -1770,7 +1891,7 @@ class L10nEn extends L10n {
 
   @override
   String get androidShellAuthorizeHint =>
-      'Install and start Shizuku, then press this button to authorize dsh-Go. Opening or refreshing this page never requests permission.';
+      'Install and start Shizuku first, then tap here to authorize Wenwen.ai. Opening or refreshing this page won\'t prompt.';
 
   @override
   String get androidShellStatus => 'Execution status';
@@ -1788,12 +1909,11 @@ class L10nEn extends L10n {
   String get androidShellStop => 'Stop Android Shell';
 
   @override
-  String get androidShellStopHint =>
-      'Cancel current commands and stop separate Shell execution without turning off screen control.';
+  String get androidShellStopHint => 'Cancels running commands and stops Android Shell; screen control stays on.';
 
   @override
   String get androidShellPairingGuide =>
-      'In Developer options, enable Wireless debugging and choose Pair device with pairing code. The code is used only for this pairing and is not saved or logged.';
+      'In Developer options → Wireless debugging, tap “Pair device with pairing code”. The code is one-time only—never saved or logged.';
 
   @override
   String get androidShellStartPairing => 'Open pairing guidance';
@@ -1812,7 +1932,7 @@ class L10nEn extends L10n {
 
   @override
   String get androidShellPairPortHint =>
-      'Use the port in the pairing dialog, not the connection port on the main Wireless debugging page. Leave blank for discovery.';
+      'Port shown in the pairing dialog (not the main Wireless debugging port). Leave blank to auto-discover.';
 
   @override
   String get androidShellConnect => 'Connect ADB';
@@ -1825,7 +1945,7 @@ class L10nEn extends L10n {
 
   @override
   String get androidShellConnectPortHint =>
-      'Use the port under IP address & port on the main Wireless debugging page, not the pairing port. Only this phone is contacted. Leave blank for discovery.';
+      'Port under “IP address & port” on the Wireless debugging page (not the pairing port). Connects to this phone only; leave blank to auto-discover.';
 
   @override
   String androidShellErrorCode(String code) {
@@ -1857,17 +1977,20 @@ class L10nEn extends L10n {
 
   @override
   String get androidShellErrorConnectFailed =>
-      'Connection failed. Check the selected channel and current wireless-debugging connection port, then retry.';
+      'Connection failed. Check the selected channel and wireless debugging port, then try again.';
 
   @override
   String get androidShellErrorIdentityChanged => 'The channel identity changed. Stop, then authorize or connect again.';
 
   @override
-  String get androidShellErrorBusy => 'Another operation is still pending. Retry later or stop Android Shell first.';
+  String get androidShellErrorHelperStartFailed => 'The Android Shell helper failed to start. The command did not run.';
+
+  @override
+  String get androidShellErrorBusy => 'Another operation is in progress. Try again later or stop Android Shell.';
 
   @override
   String get androidShellErrorInvalidArguments =>
-      'Invalid input. Use a six-digit pairing code and a port from 1 to 65535.';
+      'Invalid input: enter a 6-digit pairing code and a port from 1–65535.';
 
   @override
   String get androidShellErrorCancelled => 'The operation was cancelled.';
@@ -1881,7 +2004,7 @@ class L10nEn extends L10n {
 
   @override
   String get androidShellErrorCleanupFailed =>
-      'Stop cleanup did not finish. Retry stopping before running new commands.';
+      'Cleanup didn\'t finish. Retry stopping before running any new commands.';
 
   @override
   String get androidShellErrorLocked => 'The phone is locked. Unlock it and retry.';
@@ -1892,11 +2015,10 @@ class L10nEn extends L10n {
 
   @override
   String get androidShellErrorTransportLost =>
-      'The channel disconnected. Verify the outcome first; never automatically retry a dispatched command. Reconnect if needed.';
+      'Channel disconnected. Check the outcome first—never auto-retry a sent command. Reconnect if needed.';
 
   @override
-  String get androidShellErrorProtocolMismatch =>
-      'The native module does not support this Shell protocol. Update the app.';
+  String get androidShellErrorProtocolMismatch => 'This build doesn\'t support the Shell protocol. Update the app.';
 
   @override
   String get androidShellErrorNativeUnavailable => 'The Android Shell native module is unavailable in this build.';
@@ -1905,11 +2027,118 @@ class L10nEn extends L10n {
   String get androidShellErrorInvalidResponse => 'No valid native status was received. Refresh or update the app.';
 
   @override
+  String get androidShellErrorStopped => 'This round has ended or is paused. Turn it on again and retry.';
+
+  @override
   String get androidShellErrorStopFailed => 'Stopping was not confirmed. Refresh the status and retry stopping.';
 
   @override
   String get androidShellErrorUnknown =>
       'The outcome could not be confirmed. Verify it first; never automatically retry a dispatched command.';
+
+  @override
+  String get androidBackgroundProtectionTitle => 'Enhanced background protection';
+
+  @override
+  String get androidBackgroundProtectionAudioHint =>
+      'Plays silent audio in the background during local tasks. May use more battery.';
+
+  @override
+  String get androidBackgroundProtectionLocationHint =>
+      'Uses coarse location to stay alive (never saved or sent); may use more battery. Turning off stops updates without revoking system permission.';
+
+  @override
+  String get androidBackgroundProtectionNeedsLocation =>
+      'Location permission needed. Tap to allow it in app settings → Permissions.';
+
+  @override
+  String get androidBackgroundProtectionNeedsAlways =>
+      'Background location isn’t active. Tap to set Location to “Allow all the time” in app settings.';
+
+  @override
+  String get backgroundProtectionDescription =>
+      'Off by default. Runs only during background local tasks; the system may still pause them.';
+
+  @override
+  String get backgroundProtectionAudio => 'Silent audio protection';
+
+  @override
+  String get backgroundProtectionAudioHint =>
+      'Plays silent audio during background tasks (uses more battery). Won’t interrupt recording, calls, or speech.';
+
+  @override
+  String get backgroundProtectionLocation => 'Background location protection';
+
+  @override
+  String get backgroundProtectionLocationHint =>
+      'Requires “Always” location access (uses more battery and touches location privacy). Coordinates are never saved.';
+
+  @override
+  String get backgroundProtectionTask => 'Continuous task protection';
+
+  @override
+  String get backgroundProtectionTaskHint =>
+      'Requests a system continuous task during local runs; availability depends on this build and system approval.';
+
+  @override
+  String get backgroundProtectionStatus => 'Current status';
+
+  @override
+  String get backgroundProtectionOff => 'Enhanced protection is off';
+
+  @override
+  String get backgroundProtectionReady => 'Ready. Starts automatically when a local task moves to the background.';
+
+  @override
+  String get backgroundProtectionAudioActive => 'Silent audio protection is running';
+
+  @override
+  String get backgroundProtectionLocationActive => 'Background location protection is running';
+
+  @override
+  String get backgroundProtectionBothActive => 'Silent audio and background location protection are running';
+
+  @override
+  String get backgroundProtectionTaskActive => 'System continuous task protection is running';
+
+  @override
+  String get backgroundProtectionLocationRestricted =>
+      'Location is restricted by the system. Keep the app open or use a remote host.';
+
+  @override
+  String get backgroundProtectionNeedsAlways =>
+      'Location protection isn’t active. Tap to set Location to “Always” in system settings.';
+
+  @override
+  String get backgroundProtectionLocationServicesOff => 'Location services are off. Tap to check system settings.';
+
+  @override
+  String get backgroundProtectionTaskUnavailable =>
+      'This build can’t request continuous tasks. Keep the app open or use a remote host.';
+
+  @override
+  String get backgroundProtectionUnavailable =>
+      'Protection unavailable—return to the app and retry, or use a remote host for long tasks.';
+
+  @override
+  String get backgroundProtectionCleanup => 'Wrapping up the previous protection session…';
+
+  @override
+  String get backgroundProtectionUpdateFailed => 'Couldn’t update background protection. Check status and retry.';
+
+  @override
+  String get remoteBackgroundProtectionTitle => 'Remote connection protection';
+
+  @override
+  String get remoteBackgroundAudioHint =>
+      'Plays silent audio in the background (may use more battery). The system may still pause the connection.';
+
+  @override
+  String get remoteBackgroundLocationHint =>
+      'Uses coarse background location only (never saved or sent). May use more battery.';
+
+  @override
+  String get remoteBackgroundLocationPermission => 'Grant background location access first.';
 
   @override
   String get botsFolderGone => 'This folder is gone';
@@ -2844,7 +3073,7 @@ class L10nEn extends L10n {
   String get botsFeaturedPlugins => 'Featured plugins';
 
   @override
-  String get botsPluginSource => 'Plugin info from dshfind';
+  String get botsPluginSource => 'Plugin info from Plugin Hub';
 
   @override
   String get botsPromptIdeas => 'Try this';
@@ -3034,10 +3263,13 @@ class L10nEn extends L10n {
   String get botsPetSettings => 'Pet settings';
 
   @override
-  String get botsPetDeepy => 'WenWen Bot';
+  String get botsPetDeepy => 'Muse';
 
   @override
-  String get botsPetWhaleGirl => 'WenWen Pixel';
+  String get botsPetWhaleGirl => 'Muse Lively';
+
+  @override
+  String get botsPetPinkFish => 'Muse Sweet';
 
   @override
   String get botsPetNone => 'None';
@@ -3054,6 +3286,12 @@ class L10nEn extends L10n {
   @override
   String get botsPetImportHint =>
       'Bring your own pixel pet: a zip with pack.json and PNG frame sheets; the format is in docs/design/pets.md in the repository. Long-press an imported pet to delete it.';
+
+  @override
+  String get botsPetMake => 'Make a pet with AI';
+
+  @override
+  String get botsPetMakeSubtitle => 'Turn GIFs, stickers or a theme into a pet pack';
 
   @override
   String botsPetImportDone(String name) {
@@ -3157,6 +3395,9 @@ class L10nEn extends L10n {
   String get botsPetSize => 'Size';
 
   @override
+  String get botsPetCustomSize => 'Custom size';
+
+  @override
   String get botsPetQuiet => 'Quiet mode';
 
   @override
@@ -3202,6 +3443,9 @@ class L10nEn extends L10n {
 
   @override
   String get botsTerminal => 'Terminal';
+
+  @override
+  String get botsTerminalShowKeyboard => 'Show keyboard';
 
   @override
   String get botsTerminalRename => 'Rename terminal';
@@ -3824,6 +4068,17 @@ class L10nEn extends L10n {
   String get chatBackgroundTaskMessage => 'Background task message';
 
   @override
+  String chatHeaderJobs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count background jobs',
+      one: '1 background job',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get chatDeclineQuestion => 'Skip';
 
   @override
@@ -3882,13 +4137,13 @@ class L10nEn extends L10n {
   String get chatRegenerateFailed => 'Couldn’t regenerate';
 
   @override
-  String get chatRegeneratedInNewChat => 'Regenerated in a new chat';
+  String get chatRegeneratedInNewChat => 'Regenerating reply';
 
   @override
-  String get chatOpenedInNewChatReattach => 'Opened in a new chat. Add attachments again.';
+  String get chatOpenedInNewChatReattach => 'Sending saves a new version. Add attachments again.';
 
   @override
-  String get chatOpenedInNewChat => 'Opened in a new chat';
+  String get chatOpenedInNewChat => 'Editing. Send to save a new version.';
 
   @override
   String chatForkQueuedLeft(String message, int left) {
@@ -3971,7 +4226,7 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get chatAttachmentPermission => 'Permission denied. Turn it on in system settings.';
+  String get chatAttachmentPermission => 'Permission needed — enable it in system settings.';
 
   @override
   String get chatOpenAttachmentFailed => 'Couldn’t open attachment';
@@ -4083,7 +4338,7 @@ class L10nEn extends L10n {
   String get chatClearGoal => 'Clear goal';
 
   @override
-  String get chatGoalHint => 'What do you want to achieve?';
+  String get chatGoalHint => 'What do you want to get done?';
 
   @override
   String get chatClearGoalTitle => 'Clear goal?';
@@ -4685,19 +4940,25 @@ class L10nEn extends L10n {
   String get chatRegenerate => 'Regenerate';
 
   @override
+  String get chatPreviousReplyVersion => 'Previous reply version';
+
+  @override
+  String get chatNextReplyVersion => 'Next reply version';
+
+  @override
   String get chatBranchFromHere => 'Branch here';
 
   @override
   String get chatEditAndResend => 'Edit and resend';
 
   @override
-  String get chatRegenerateHint => 'Regenerate in a new chat. The original stays as is.';
+  String get chatRegenerateHint => 'Keep the original reply and switch versions in this chat.';
 
   @override
   String get chatBranchHint => 'Continue in a new chat. The original stays as is.';
 
   @override
-  String get chatEditResendHint => 'Rewrite in a new chat. Reattach images and files; the original stays as is.';
+  String get chatEditResendHint => 'Edit in the composer, then send to add a version. Add attachments again.';
 
   @override
   String get chatSaveToPhotos => 'Save to Photos';
@@ -4730,7 +4991,7 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get chatProviderKeyMissing => 'No API key for this provider yet';
+  String get chatProviderKeyMissing => 'No API key set for this provider';
 
   @override
   String get chatDeepSeekKeyMissing => 'No DeepSeek API key yet';
@@ -4893,6 +5154,9 @@ class L10nEn extends L10n {
 
   @override
   String get chatErrApiKey => 'API key is invalid or expired';
+
+  @override
+  String get chatErrForbidden => 'Credentials unavailable or permission denied';
 
   @override
   String get chatErrBalance => 'Insufficient balance';
@@ -5241,6 +5505,43 @@ class L10nEn extends L10n {
   }
 
   @override
+  String get companionPhoneConnectionReplaced =>
+      'Another phone connection took over. Return to the current companion chat and retry.';
+
+  @override
+  String get companionPhoneSessionUnavailable =>
+      'The host can’t find this companion session (or its preset changed). Reopen her room.';
+
+  @override
+  String get companionPhoneToolsConflict =>
+      'Phone tools didn’t attach for this turn. Reopen the current companion chat and retry.';
+
+  @override
+  String get companionHostSelectionChanged => 'The host model changed. Check the current session before sending.';
+
+  @override
+  String get companionLocalDisconnected => 'Local engine disconnected. Make sure it’s running.';
+
+  @override
+  String get companionLocalUnavailable =>
+      'The local engine can’t open the companion chat. Check the engine and companion preset.';
+
+  @override
+  String get companionLocalModelUnavailable =>
+      'The local engine can’t use her previous model. Check your model settings.';
+
+  @override
+  String get companionContinuedOnPhone => 'The host missed that message, so this turn switched to Light mode.';
+
+  @override
+  String get companionLogOnDevice => 'On-device history';
+
+  @override
+  String companionSessionUsingTool(String tool) {
+    return 'Using $tool';
+  }
+
+  @override
   String get companionTitle => 'Companion room';
 
   @override
@@ -5261,6 +5562,46 @@ class L10nEn extends L10n {
   String get companionVoice => 'Voice';
 
   @override
+  String get companionSystemAssistant => 'System digital assistant';
+
+  @override
+  String get companionAssistantChoose => 'Choose the default assistant';
+
+  @override
+  String get companionAssistantChooseHint =>
+      'Set Wenwen.ai Companion as your default assistant in Android Settings to summon her anytime.';
+
+  @override
+  String get companionAssistantSelected => 'She’s your default assistant. Tap to switch back anytime.';
+
+  @override
+  String get companionAssistantSettingsMissing =>
+      'Can’t open the assistant picker. Search for “Default digital assistant” in Settings.';
+
+  @override
+  String get companionAssistantSharePage => 'Include page text on wake';
+
+  @override
+  String get companionAssistantSharePageHint =>
+      'Shares only the screen text Android exposes with this turn; removable before sending.';
+
+  @override
+  String get companionAssistantPageAttached => 'Page text attached';
+
+  @override
+  String get companionAssistantCalendarAccess => 'Allow calendar access';
+
+  @override
+  String get companionAssistantCalendarHint =>
+      'Lets her and phone tools read visible calendar events (results are sent to the active model).';
+
+  @override
+  String get companionAssistantCalendarAllowed => 'Calendar access is on. Tap to revoke in system permissions.';
+
+  @override
+  String get companionAssistantAppPermissions => 'Open Android app permissions';
+
+  @override
   String get companionStop => 'Ask her to stop';
 
   @override
@@ -5273,11 +5614,19 @@ class L10nEn extends L10n {
   String get companionSendFailed => 'That didn\'t get through. Say it again?';
 
   @override
+  String get companionAgentRetryClosed =>
+      'I may have already started on that, and I don\'t want to do it twice. Take a look in Tasks, then tell me whether to carry on?';
+
+  @override
+  String get companionPhoneRunStopped =>
+      'The phone work stopped partway, so I paused rather than repeat a step. Check the phone as it is now, and tell me if I should carry on.';
+
+  @override
   String get companionLogTitle => 'Log';
 
   @override
   String get companionContextUnsupported =>
-      'This host can\'t take her context yet: her name, persona and what just happened won\'t reach her, only what you say. Update the host or switch to light mode.';
+      'This host is too old for her persona and memories—only your message gets sent. Update the host or switch to Light mode.';
 
   @override
   String get companionLogEmpty => 'Nothing said yet.';
@@ -5292,6 +5641,36 @@ class L10nEn extends L10n {
   String get companionLogOlder => 'Load earlier messages';
 
   @override
+  String companionLogSteps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count steps', one: '1 step');
+    return '$_temp0';
+  }
+
+  @override
+  String get companionLogFilterAll => 'All';
+
+  @override
+  String get companionLogFilterMedia => 'Images & files';
+
+  @override
+  String get companionLogFilterScreen => 'About your screen';
+
+  @override
+  String get companionLogSearch => 'Search messages';
+
+  @override
+  String get companionLogNoMatch => 'Nothing matches.';
+
+  @override
+  String get companionLogScreenTag => 'On screen';
+
+  @override
+  String get companionLogExpand => 'Expand the log';
+
+  @override
+  String get companionLogCollapse => 'Back to the room';
+
+  @override
   String get companionMenuHistory => 'View chat history';
 
   @override
@@ -5301,15 +5680,14 @@ class L10nEn extends L10n {
   String get companionMenuRestartHint => 'Begin a new conversation';
 
   @override
-  String get companionMenuRestartConfirm =>
-      'She will forget this conversation. The old record stays on the host and is not deleted.';
+  String get companionMenuRestartConfirm => 'She’ll start fresh; earlier chats stay safely on the host.';
 
   @override
   String get companionMenuRemovePack => 'Remove assets';
 
   @override
   String get companionMenuRemoveConfirm =>
-      'The character assets on this phone will be deleted. Chats aren\'t affected. You\'ll need to import them again next time.';
+      'Deletes character assets on this phone only; chats stay intact. Re-import anytime.';
 
   @override
   String companionCreditAuthor(String name) {
@@ -5320,8 +5698,7 @@ class L10nEn extends L10n {
   String get companionSetupTitle => 'Bring her home';
 
   @override
-  String get companionSetupBody =>
-      'Character assets aren\'t part of the app and only land on your phone when you want them. Import an asset pack (zip) to meet her.';
+  String get companionSetupBody => 'Character assets are kept out of the app install. Import a zip pack to meet her.';
 
   @override
   String get companionSetupImport => 'Import asset pack';
@@ -5331,7 +5708,7 @@ class L10nEn extends L10n {
 
   @override
   String companionFailedBody(String reason) {
-    return 'Loading failed on this phone ($reason). You can import the asset pack again and retry.';
+    return 'Couldn’t load her ($reason). Try re-importing the asset pack.';
   }
 
   @override
@@ -5339,21 +5716,19 @@ class L10nEn extends L10n {
       'Your companion didn\'t load just now. Try again first; if that doesn\'t help, import the asset pack again.';
 
   @override
-  String get companionPackBroken => 'This file can\'t be opened. It may not be an asset pack, or it may be damaged.';
+  String get companionPackBroken => 'Can’t open this file—it may be damaged or not an asset pack.';
 
   @override
-  String get companionPackRuntimeMismatch => 'The runtime in this pack doesn\'t match this version of the app.';
+  String get companionPackRuntimeMismatch => 'This pack’s runtime doesn’t match your app version.';
 
   @override
-  String get companionPackNoRuntime =>
-      'This pack only has a character and there\'s no runtime on this phone yet. Import a full asset pack first.';
+  String get companionPackNoRuntime => 'Character-only pack—import a full asset pack with the runtime first.';
 
   @override
-  String get companionPackNoModel =>
-      'No Live2D model (.model3.json) found in the pack. Zip the model\'s whole folder and try again.';
+  String get companionPackNoModel => 'No Live2D model (.model3.json) found. Zip the entire model folder and retry.';
 
   @override
-  String get companionPackUnsafe => 'The pack has files or paths that aren\'t allowed, so it wasn\'t imported.';
+  String get companionPackUnsafe => 'Blocked: this pack contains disallowed files or paths.';
 
   @override
   String get companionPackTooLarge => 'This asset pack is too large.';
@@ -5457,6 +5832,9 @@ class L10nEn extends L10n {
   String get companionShake3 => 'Keep that up and I\'ll start blowing bubbles!';
 
   @override
+  String get companionShakeDizzy => 'My head is spinning…';
+
+  @override
   String get companionStatusIdle => 'Daydreaming';
 
   @override
@@ -5490,15 +5868,49 @@ class L10nEn extends L10n {
   String get companionMemoryTitle => 'What she remembers';
 
   @override
+  String get companionMemoryCard => 'Card';
+
+  @override
+  String get companionMemoryPerson => 'Person';
+
+  @override
+  String get companionMemoryDiary => 'Diary';
+
+  @override
+  String get companionMemoryImpression => 'Her impression of you';
+
+  @override
+  String get companionMemorySearchTitle => 'Memory search';
+
+  @override
+  String get companionMemorySearchDescription =>
+      'Download an ~24 MB model to search related memories right on this phone.';
+
+  @override
+  String get companionMemorySearchDownload => 'Download model';
+
+  @override
+  String get companionMemorySearchReady => 'Local model is ready';
+
+  @override
+  String get companionMemorySearchDownloading => 'Downloading…';
+
+  @override
+  String get companionMemorySearchFailed => 'Couldn’t prepare the local model. Retry the download.';
+
+  @override
+  String get companionMemorySearchUnavailable => 'Local memory search is not available on this device.';
+
+  @override
   String companionMemoryScope(String host) {
-    return 'Kept on $host. She doesn\'t bring these up by herself yet; a later version will.';
+    return 'Saved on $host, shared by both modes. You can edit or forget these anytime.';
   }
 
   @override
   String get companionMemoryAdd => 'Add';
 
   @override
-  String get companionMemoryEdit => 'Edit';
+  String get companionMemoryEdit => 'Update current details';
 
   @override
   String get companionMemorySave => 'Save';
@@ -5517,14 +5929,14 @@ class L10nEn extends L10n {
 
   @override
   String get companionMemoryEmptyHint =>
-      'Write down what you\'d like her to remember. It stays on the current host, and you can edit or delete it anytime.';
+      'She picks things up as you chat—or jot down anything you want her to remember.';
 
   @override
   String get companionMemoryUnsupported => 'This host can\'t keep her memories yet';
 
   @override
   String get companionMemoryUnsupportedHint =>
-      'It isn\'t available over the DSH Remote relay, or this host\'s dsh-go bridge is older.';
+      'Unavailable over Wenwen.ai Remote relay, or this host’s Wenwen.ai bridge needs an update.';
 
   @override
   String get companionMemoryLoadFailed => 'Couldn\'t load';
@@ -5593,6 +6005,24 @@ class L10nEn extends L10n {
   String get companionModeFullHint => 'Wenwen.ai on the host, with tools and phone control';
 
   @override
+  String get companionModelTitle => 'Her model';
+
+  @override
+  String get companionModelFullHint => 'Her conversation\'s model; her screen remarks and memory use it too';
+
+  @override
+  String get companionModelFlash => 'DeepSeek Flash';
+
+  @override
+  String get companionModelFlashHint => 'Fast and cheap';
+
+  @override
+  String get companionModelPro => 'DeepSeek V4 Pro';
+
+  @override
+  String get companionModelProHint => 'Smarter, a bit slower and costlier';
+
+  @override
   String get companionLightNoKey => 'Light mode needs a DeepSeek API key. Add one in Settings and we can talk.';
 
   @override
@@ -5603,14 +6033,22 @@ class L10nEn extends L10n {
 
   @override
   String get companionNotConnectedTryLight =>
-      'I can\'t reach the host right now. If you just want to chat, switch to Light in the menu at the top right.';
+      'I can\'t reach your computer right now. Check the connection, or switch to Light in How she talks.';
 
   @override
-  String get companionMenuRestartLightHint => 'Clear the chat on this phone';
+  String get companionHostModelUnavailable =>
+      'There isn\'t a model ready on your computer yet. Choose one so we can talk, or switch to Light in How she talks.';
+
+  @override
+  String get companionHostUnavailable =>
+      'I can\'t start this chat through your computer yet. Check the connection and updates, or switch to Light in How she talks.';
+
+  @override
+  String get companionMenuRestartLightHint => 'Start a new conversation and keep earlier records';
 
   @override
   String get companionMenuRestartLightConfirm =>
-      'She will forget this conversation, and the chat on this phone is deleted.';
+      'Start a new conversation. Memories and earlier chat records will be kept.';
 
   @override
   String get companionInviteRest => 'Rest on the cushion with me for a bit?';
@@ -5632,7 +6070,7 @@ class L10nEn extends L10n {
 
   @override
   String get companionPaceHint =>
-      'She speaks up only while you sit quietly with her: asking you to rest together, or mentioning another conversation. Never late at night, and at most one invitation per visit.';
+      'She only speaks up when you sit quietly together—never late at night, and at most one invite per visit.';
 
   @override
   String get companionPaceQuiet => 'Quiet';
@@ -5663,14 +6101,14 @@ class L10nEn extends L10n {
 
   @override
   String get companionSetupBodyBundled =>
-      'She comes with the app: one tap and she\'s here, unpacked only on this phone. You can also import another asset pack, or zip up a Live2D model\'s folder and import that.';
+      'She’s bundled with the app—one tap unpacks her locally. You can also import other packs or zipped Live2D models.';
 
   @override
   String get companionSetupImportOther => 'Import another pack';
 
   @override
   String get companionMenuRemoveConfirmBundled =>
-      'The character assets unpacked on this phone will be deleted. Chats aren\'t affected. You can bring her back anytime.';
+      'Deletes unpacked assets on this phone only; chats stay safe and you can bring her back anytime.';
 
   @override
   String get companionHug1 => 'Mm... a hug.';
@@ -5688,13 +6126,19 @@ class L10nEn extends L10n {
   String get companionBond0 => 'Just met';
 
   @override
-  String get companionBond1 => 'Getting to know each other';
+  String get companionBond1 => 'Familiar';
 
   @override
-  String get companionBond2 => 'Close';
+  String get companionBond2 => 'Friends';
 
   @override
-  String get companionBond3 => 'Very close';
+  String get companionBond3 => 'Close';
+
+  @override
+  String get companionBond4 => 'Very close';
+
+  @override
+  String get companionBond5 => 'Inseparable';
 
   @override
   String get companionCloser1 => 'I think... I\'m not so nervous anymore.';
@@ -5704,6 +6148,12 @@ class L10nEn extends L10n {
 
   @override
   String get companionCloser3 => 'Keep coming back, okay? I\'ll miss you.';
+
+  @override
+  String get companionCloser4 => 'Even sitting quietly feels nice with you here.';
+
+  @override
+  String get companionCloser5 => 'Somewhere along the way, having you here became part of my day.';
 
   @override
   String get companionPatClose => 'I love it when you pat my head.';
@@ -5724,8 +6174,23 @@ class L10nEn extends L10n {
   String get companionMenuSignals => 'What she brings up';
 
   @override
+  String get companionAlwaysOn => 'Stay with me';
+
+  @override
+  String get companionAlwaysOnHint => 'Keeps her in your notification shade so you can reply even outside her room.';
+
+  @override
+  String get companionAlwaysOnRunning => 'She\'s with you in the notifications';
+
+  @override
+  String get companionAlwaysOnNoNotify => 'Notifications are off; turn them on to reply to her there';
+
+  @override
+  String get companionAlwaysOnFailed => 'She couldn\'t stay this time; try turning it on again';
+
+  @override
   String get companionSignalsHint =>
-      'These are said only to you, here in her room; nothing goes to the model. How often follows How often she speaks up, shared with invitations, and never late at night. On Quiet she says nothing.';
+      'Local-only remarks in her room—never sent to the model. Shares quota with “How often she speaks up” (off at night or on Quiet).';
 
   @override
   String get companionSignalState => 'Keep track of other conversations';
@@ -5762,7 +6227,7 @@ class L10nEn extends L10n {
 
   @override
   String get companionRecallConfirm =>
-      'Once on, her confirmed memories (up to 12) go to the model along with each of her replies in full mode. A new conversation starts; the current one stays in the main chat list. Changing her memories turns this off, and you can turn it on again.';
+      'Sends up to 12 confirmed memories with every full-mode reply and starts a fresh chat (the current one stays in your list). Editing memories turns this off automatically.';
 
   @override
   String get companionRecallTurnOn => 'Turn on';
@@ -5787,7 +6252,7 @@ class L10nEn extends L10n {
 
   @override
   String get companionRecallStopped =>
-      'Automatic recall stopped (what she remembers changed), so a new conversation began. You can turn it on again from the menu.';
+      'Auto-recall paused after a memory change and started a new chat. Re-enable anytime in the menu.';
 
   @override
   String get companionMenuVoice => 'Her voice';
@@ -5800,7 +6265,7 @@ class L10nEn extends L10n {
 
   @override
   String get companionVoiceUnavailable =>
-      'This phone has no Chinese voice to use. You can add one under Text-to-speech in system settings.';
+      'No Chinese voice installed. Add one under Text-to-speech in system settings.';
 
   @override
   String get companionWidgetWaiting => 'Waiting for you in the room';
@@ -5828,7 +6293,7 @@ class L10nEn extends L10n {
 
   @override
   String get companionVoiceOpenaiHint =>
-      'OpenAI, SiliconFlow, and most self-hosted GPT-SoVITS, CosyVoice or edge-tts servers';
+      'Works with OpenAI, SiliconFlow, and self-hosted GPT-SoVITS, CosyVoice, or edge-tts';
 
   @override
   String get companionVoiceCustom => 'Custom HTTP';
@@ -5886,7 +6351,7 @@ class L10nEn extends L10n {
 
   @override
   String get companionVoiceFieldHelper =>
-      'If the reply is JSON: where the audio is (base64 or a link), like data.audio. Leave empty when it returns audio';
+      'For JSON replies, enter the audio field path (e.g. data.audio, base64 or URL); leave blank for raw audio';
 
   @override
   String get companionVoicePrivacy => 'What she says is sent to the service you enter.';
@@ -5963,7 +6428,7 @@ class L10nEn extends L10n {
 
   @override
   String get companionCloneHelper =>
-      '5–30 seconds of one person speaking with no background noise, mp3 or wav, up to 7 MB. Only use your own voice, or one whose owner agreed. Every line she says sends this recording to Xiaomi.';
+      'Pick a 5–30s clean single-speaker mp3/wav (≤7 MB) of yourself or someone who consented. Sent to Xiaomi on every spoken line.';
 
   @override
   String get companionCloneNone => 'No recording yet';
@@ -6019,21 +6484,20 @@ class L10nEn extends L10n {
 
   @override
   String get companionPersonaTextHelper =>
-      'Her personality, who she is, how she talks, what she won\'t say: all yours to write or delete. Only the format of her expression marks is added by the app.';
+      'Write her personality, backstory, voice, and boundaries freely; the app only adds expression tags.';
 
   @override
   String get companionPersonaReset => 'Reset';
 
   @override
-  String get companionPersonaFooter =>
-      'Light mode uses it from her next reply; full mode tells her with your next message.';
+  String get companionPersonaFooter => 'Active next reply in Light mode, or on your next message in Full mode.';
 
   @override
   String get companionMenuMoves => 'Moves and faces';
 
   @override
   String get companionMovesHint =>
-      'These come with the model. The ones switched on are offered to the AI (up to 24 expressions and 24 motions, in list order) and she uses them in her replies; tap a name to give it a clearer one, tap ▶ to try it on her.';
+      'Model expressions & motions: enabled ones are available to the AI (up to 24 each, in order). Tap a name to rename, ▶ to preview.';
 
   @override
   String get companionMovesNone =>
@@ -6047,11 +6511,11 @@ class L10nEn extends L10n {
 
   @override
   String get companionPackLegacyModel =>
-      'This is an old Cubism 2 model (.moc and model.json); the runtime on the phone only reads .moc3 from Cubism 3 on. Open it in Cubism Editor, export it as moc3 and import that.';
+      'Old Cubism 2 model (.moc)—this phone only reads Cubism 3+ (.moc3). Re-export as moc3 in Cubism Editor and retry.';
 
   @override
   String companionFailedMocVersion(String version, String latest) {
-    return 'This model was exported by a newer Cubism (moc version $version); the runtime on the phone reads up to $latest. Export it for an older version in Cubism Editor and import that.';
+    return 'Model is too new (moc v$version; supported up to v$latest). Re-export for an older version in Cubism Editor.';
   }
 
   @override
@@ -6059,11 +6523,11 @@ class L10nEn extends L10n {
 
   @override
   String get companionAdaptHint =>
-      'Your own model (your key, billed per request) reads this character and matches up her head, eyes, expressions and where she can be touched. Sent: the model\'s name, its parameter list, the names of its expressions, motions and parts, what you write below and the current fitting. Never the model files or textures.';
+      'Uses your model (billed per call) to map her head, eyes, expressions, and touch zones.\n\nSends only names, parameter lists, your note, and the current map—never model files or textures.';
 
   @override
   String get companionAdaptOffer =>
-      'This model needs fitting: your own model reads its parameter list and the names of its expressions and motions (never the model files), using your key once. New models after this are fitted on their own; you can turn that off in the menu.';
+      'This model needs a quick one-time AI fitting (billed to your key; sends parameter names only, never model files). Future imports auto-fit unless turned off in the menu.';
 
   @override
   String get companionAdaptOfferYes => 'Fit it';
@@ -6119,24 +6583,1769 @@ class L10nEn extends L10n {
   String get companionAdaptNetwork => 'no connection';
 
   @override
+  String get companionMemoryMigrationPending =>
+      'Some older memories have not moved yet. The originals are still kept. You can try again later.';
+
+  @override
+  String get companionMemoryWaiting => 'Memory extraction is waiting. Your original words are saved on this phone.';
+
+  @override
+  String get companionMemoryWidgetPending => 'The old line on the widget will clear shortly.';
+
+  @override
+  String get companionMemoryConfiguration =>
+      'This channel is not ready to save new memories automatically. Your words are kept; you can still edit memories.';
+
+  @override
+  String get companionMemoryWording => 'Edit wording only';
+
+  @override
+  String get companionMemoryPin => 'Pin';
+
+  @override
+  String get companionMemoryUnpin => 'Unpin';
+
+  @override
+  String get companionMemoryConfirmReality => 'This is true of my real life';
+
+  @override
+  String get companionMemorySources => 'My original words';
+
+  @override
+  String get companionMemoryEditSource => 'Edit these words';
+
+  @override
+  String get companionMemoryDeleteSource => 'Delete the phone copy';
+
+  @override
+  String get companionMemoryDeleteSourceHint =>
+      'Deletes this phone copy and memories relying solely on it; host chats and other copies stay safe.';
+
+  @override
+  String get companionMemoryNoSource => 'This was written by hand, or its original source is no longer available.';
+
+  @override
+  String get companionMemoryCleanupUnknown =>
+      'I can\'t confirm all the original messages that should be deleted. Nothing was deleted.';
+
+  @override
+  String get companionMemoryTooLong => 'Too long to extract automatically from this version';
+
+  @override
+  String get companionMemoryNotExtracted => 'This batch was not saved as memories';
+
+  @override
+  String get companionMemoryPending => 'Not processed yet';
+
+  @override
+  String get companionMemorySourceKept => 'Original words kept';
+
+  @override
+  String get companionMemoryDisplayOnly => 'Old record, kept for viewing';
+
+  @override
+  String get companionMemoryCancelled => 'Plan cancelled';
+
+  @override
+  String get companionMemoryLess => 'Bring this up less';
+
+  @override
+  String get companionMemoryNever => 'Do not bring this up';
+
+  @override
+  String get companionMemoryNormal => 'Okay to bring up again';
+
+  @override
+  String get companionMemoryCancelPlan => 'Cancel this plan';
+
+  @override
+  String get companionMemoryActions => 'Options for this memory';
+
+  @override
+  String get companionMemoryWhich => 'Which one do you mean?';
+
+  @override
+  String get companionMemoryForgotten => 'Okay, it\'s forgotten.';
+
+  @override
+  String get companionMemoryNeverDone => 'Okay, I won\'t bring it up.';
+
+  @override
+  String get companionMemoryLessDone => 'Okay, I\'ll mention it less.';
+
+  @override
+  String get companionMemoryNormalDone => 'Sure, we can talk about it whenever you like.';
+
+  @override
+  String get companionMemoryCancelledDone => 'Okay, I won\'t wait to ask you about it.';
+
+  @override
+  String get companionMemoryCorrected => 'Oh, I had that mixed up.';
+
+  @override
+  String get companionMemoryHostSourceRemaining =>
+      'Phone copy deleted. The host chat remains—delete it from your chat list if needed.';
+
+  @override
+  String get companionMemoryHostRestarted =>
+      'The host has restarted. Your message is saved; tap Send again to continue.';
+
+  @override
+  String get companionMemoryUsage => 'Model usage';
+
+  @override
+  String get companionMemoryUsageHint =>
+      'Recent captured companion calls. “Unknown” isn’t free; costs are estimates, not provider bills.';
+
+  @override
+  String get companionMemoryUsageUnknown => 'Unknown';
+
+  @override
+  String get companionMemoryUsageExtract => 'Memory extraction';
+
+  @override
+  String get companionMemoryUsageOrganize => 'Memory consolidation';
+
+  @override
+  String get companionMemoryUsageChat => 'Chat';
+
+  @override
+  String get companionMemoryUsageWaiting => 'Waiting for usage records';
+
+  @override
+  String get companionMemoryUsageIncomplete => 'Usage coverage is incomplete; known records are kept';
+
+  @override
+  String get companionMemoryUsageInput => 'Uncached input';
+
+  @override
+  String get companionMemoryUsageCacheRead => 'Cache read';
+
+  @override
+  String get companionMemoryUsageCacheWrite => 'Cache write';
+
+  @override
+  String get companionMemoryUsageOutput => 'Output';
+
+  @override
+  String get companionMemoryUsageCost => 'Estimated cost';
+
+  @override
+  String get companionMemoryUsageNotSent => 'Not sent locally';
+
+  @override
+  String get companionMemoryUsageEmpty => 'No usage recorded yet';
+
+  @override
+  String get companionMemoryHostUnsupported => 'This host is too old for her memories—update the host to enable them.';
+
+  @override
+  String get companionMemoryPostponedDone => 'Okay, let\'s pick it up once you have a new time.';
+
+  @override
+  String get companionTasksTitle => 'Errands';
+
+  @override
+  String get companionTasksEmpty => 'You haven\'t asked me to do anything yet.';
+
+  @override
+  String get companionTasksEarlier => 'Earlier errands';
+
+  @override
+  String get companionTaskMissing => 'I can\'t find this one anymore.';
+
+  @override
+  String get companionTaskChanged => 'This was changed later. I\'m going with the latest.';
+
+  @override
+  String get companionReminderEdit => 'Change reminder';
+
+  @override
+  String get companionReminderCancel => 'Don\'t remind me';
+
+  @override
+  String get companionReminderText => 'Remind you about';
+
+  @override
+  String get companionReminderWhen => 'Date and time';
+
+  @override
+  String get companionReminderWhenHint => 'Like 2026-11-21 08:00';
+
+  @override
+  String get companionReminderZone => 'Time zone';
+
+  @override
+  String get companionReminderZoneHint => 'Like Asia/Shanghai or +08:00';
+
+  @override
+  String get companionReminderQueued => 'Okay, I\'ve saved the reminder request. I haven\'t confirmed it\'s set.';
+
+  @override
+  String get companionReminderDone => 'All set. I\'ll ping you on time.';
+
+  @override
+  String get companionReminderUnknown => 'I\'m not sure this one got set. Mind checking your system alarms?';
+
+  @override
+  String get companionReminderFailed => 'Sorry, I couldn\'t set this one.';
+
+  @override
+  String get companionReminderCancelled => 'Okay, I won\'t remind you about this.';
+
+  @override
+  String get companionReminderTextMissing => 'What should I remind you about?';
+
+  @override
+  String get companionReminderDateMissing => 'Which day should I remind you?';
+
+  @override
+  String get companionReminderTimeMissing => 'What time that day?';
+
+  @override
+  String get companionReminderZoneMissing => 'Which time zone should I use?';
+
+  @override
+  String get companionReminderGap => 'That time gets skipped that day (daylight saving). Pick another time?';
+
+  @override
+  String get companionReminderOverlap => 'That time happens twice that day. Which one?';
+
+  @override
+  String get companionReminderFirst => 'The first one';
+
+  @override
+  String get companionReminderSecond => 'The second one';
+
+  @override
+  String get companionReminderNotificationsMissing =>
+      'Set! Turn on notifications in system settings so I can actually reach you.';
+
+  @override
+  String get companionReminderChannelMissing =>
+      'Set! Enable the Reminders notification channel in system settings so it can ring.';
+
+  @override
+  String get companionReminderGroupMissing =>
+      'Set! Enable the reminder notification group in system settings so it can ring.';
+
+  @override
+  String get companionReminderTimePassed => 'That time has already passed, so I didn\'t ring late.';
+
+  @override
+  String get companionReminderInvalidTime =>
+      'I didn\'t quite get that time. Tell me the date, time and time zone again?';
+
+  @override
+  String get companionReminderCancelUnknown =>
+      'Your request to cancel is saved. I haven\'t confirmed that this reminder has been removed.';
+
+  @override
+  String get companionReminderWhich => 'Which one do you mean? Tap it in Errands.';
+
+  @override
+  String get companionReminderSyntax => 'Tell me when, like “Remind me tomorrow at 08:00 to bring my ID”.';
+
+  @override
+  String get companionReminderSaveFailed => 'That didn\'t save. What you wrote is still here. Try again?';
+
+  @override
+  String get companionReminderSettings => 'Open system settings';
+
+  @override
+  String get companionReminderCheck => 'Refresh';
+
+  @override
+  String get companionReminderUnknownNotification => 'This reminder may have gone off already. I\'m not sure.';
+
+  @override
+  String companionReminderUnhandled(String text) {
+    return 'I can\'t help with this part yet: $text';
+  }
+
+  @override
+  String companionReminderCancelSource(String text) {
+    return 'Cancel the reminder to $text';
+  }
+
+  @override
+  String get companionReminderNotHere => 'This one wasn\'t set on this phone, so I can\'t change or cancel it here.';
+
+  @override
+  String get companionReminderPlatformUnavailable =>
+      'I can\'t see your phone\'s reminders right now. Check back in a bit?';
+
+  @override
+  String get companionReminderPastRegistration => 'It was set up before.';
+
+  @override
+  String get companionLookupAccepted => 'Okay, I\'ll look it up and leave what I find in Errands.';
+
+  @override
+  String get companionLookupSyntax => 'Which museum or library, and which day? Tell me its full name and the date.';
+
+  @override
+  String get companionLookupDateMissing => 'Which day should I check? Give me a specific date.';
+
+  @override
+  String get companionLookupZoneMissing => 'What time zone is it in? Tell me the date and time zone together.';
+
+  @override
+  String get companionLookupWhich => 'Which lookup should I drop? Tap it in Errands.';
+
+  @override
+  String get companionLookupQueued => 'I\'m looking it up. One moment.';
+
+  @override
+  String get companionLookupDone => 'Found it. Where I read it is below.';
+
+  @override
+  String get companionLookupPartial => 'I found some of it, but I still can\'t say for sure about that day.';
+
+  @override
+  String get companionLookupFailed => 'I couldn\'t find anything solid this time, so I can\'t say.';
+
+  @override
+  String get companionLookupUnknown => 'I didn\'t get a clear answer this time. I won\'t look it up again for now.';
+
+  @override
+  String get companionLookupCancelled => 'Okay, I won\'t look it up.';
+
+  @override
+  String get companionLookupCancelUnknown =>
+      'Your request to stop is saved. I haven\'t confirmed that the original lookup has stopped.';
+
+  @override
+  String get companionLookupUnavailable => 'I can\'t reach anywhere to look this up right now, so no answer yet.';
+
+  @override
+  String get companionLookupDeadline => 'The time we agreed on has passed, so I stopped here.';
+
+  @override
+  String get companionLookupInputLimit => 'There\'s too much to read at once, so here\'s where I looked.';
+
+  @override
+  String get companionLookupQueryLong => 'That name is a bit long. Is there a shorter name I won\'t mix up?';
+
+  @override
+  String get companionLookupAnswerIncomplete =>
+      'I found the pages but haven\'t pieced it together yet. Here\'s where I looked.';
+
+  @override
+  String get companionLookupNotHere => 'This wasn\'t looked up on this phone, so I can only show you what I found.';
+
+  @override
+  String get companionLookupSources => 'Where I looked';
+
+  @override
+  String get companionLookupSearchOnly => 'Only saw the search snippet; didn\'t open the page';
+
+  @override
+  String get companionLookupNoTitle => 'No title';
+
+  @override
+  String get companionLookupCancel => 'Don\'t look it up';
+
+  @override
+  String get companionLookupSaveFailed => 'That didn\'t go through. Try again in a bit?';
+
+  @override
+  String companionLookupCancelSource(String name) {
+    return 'Cancel the lookup for $name';
+  }
+
+  @override
+  String companionLookupObservedAt(String time) {
+    return 'Read at $time';
+  }
+
+  @override
+  String companionLookupViewSources(String name) {
+    return 'See where I looked · $name';
+  }
+
+  @override
+  String get companionNotesTitle => 'Turn notes into a to-do list';
+
+  @override
+  String get companionNotesView => 'Take a look';
+
+  @override
+  String get companionNotesSyntax =>
+      'Which day’s notes should I tidy, and keep going if you leave? Pick the folder next.';
+
+  @override
+  String get companionNotesDateMissing => 'The date, time zone or deadline isn\'t clear yet. Tell me again?';
+
+  @override
+  String get companionNotesConnect => 'Connect the computer with your notes first, then pick the folder.';
+
+  @override
+  String get companionNotesOriginalHost =>
+      'This lives on the computer you used before. Connect to it and I\'ll pick it back up.';
+
+  @override
+  String get companionNotesUnavailable => 'This computer can\'t take this on right now.';
+
+  @override
+  String get companionNotesNoDirectory => 'No folder picked yet, so I haven\'t started.';
+
+  @override
+  String get companionNotesChooseDirectory => 'Pick the notes folder';
+
+  @override
+  String get companionNotesChooseOutput => 'Pick where to save it';
+
+  @override
+  String get companionNotesKeepDirectory => 'Same notes folder';
+
+  @override
+  String get companionNotesKeepOutput => 'Same save folder';
+
+  @override
+  String get companionNotesWhich => 'Which one should I drop? Tap it in Errands.';
+
+  @override
+  String get companionNotesQueued => 'Got it. Waiting for the computer to pick it up.';
+
+  @override
+  String get companionNotesRunning => 'The computer has accepted this task. The result isn\'t ready yet.';
+
+  @override
+  String get companionNotesDone => 'Done. The to-do list is saved as a new file. Tap to read it.';
+
+  @override
+  String get companionNotesPartial => 'It stopped partway. You can look at what’s there so far.';
+
+  @override
+  String get companionNotesFailed => 'This one didn\'t work out.';
+
+  @override
+  String get companionNotesWaiting => 'This can\'t continue yet. The request is still here.';
+
+  @override
+  String get companionNotesUnknown => 'I\'m not sure what\'s happening on the computer right now.';
+
+  @override
+  String get companionNotesCancelUnknown =>
+      'Your request to stop is saved, but I haven\'t confirmed that the computer has stopped. Files it already wrote will stay.';
+
+  @override
+  String get companionNotesCancelled => 'Okay, I\'ve stopped. Files already written are still there.';
+
+  @override
+  String get companionNotesPauseUnavailable =>
+      'I paused because I can’t tell if you’ve left yet. Want me to keep going in the background instead?';
+
+  @override
+  String get companionNotesOpportunityLost =>
+      'Missed the computer while it was offline, and you asked not to wait. Say the word if you still want it.';
+
+  @override
+  String get companionNotesDeadline => 'The deadline we agreed on has passed, so I won\'t keep going.';
+
+  @override
+  String get companionNotesOriginalPending => 'The computer got your change. Give it a moment to catch up.';
+
+  @override
+  String get companionNotesSaveFailed => 'That didn\'t go through. It\'s still here. Try again in a bit?';
+
+  @override
+  String get companionNotesModifiedDay =>
+      'I’ll turn that day’s edited Markdown/text notes into a to-do page without touching the originals.';
+
+  @override
+  String get companionNotesNoInputs => 'No notes in this folder changed that day, so there\'s no to-do list.';
+
+  @override
+  String get companionNotesOutputExists => 'A file with that name already exists, so I left it alone. Pick a new name.';
+
+  @override
+  String get companionNotesFileCountLimit =>
+      'More than 20 notes match. That’s a lot. Try a smaller folder, or split it up?';
+
+  @override
+  String get companionNotesFileSizeLimit =>
+      'One note is over 64 KiB, too long for me. Narrow it down; I\'d rather not read just half.';
+
+  @override
+  String get companionNotesTotalSizeLimit => 'These notes add up to more than 256 KiB. Narrow it down, or split it up?';
+
+  @override
+  String get companionNotesModelLimit =>
+      'That\'s more than I can read at once. Narrow it down; I\'d rather not read just half.';
+
+  @override
+  String get companionNotesPause => 'Stop when I leave';
+
+  @override
+  String get companionNotesForegroundStart => 'Continue here';
+
+  @override
+  String get companionNotesForegroundReady =>
+      'The computer works while you’re here and pauses when you leave; we’ll check in when you’re back.';
+
+  @override
+  String get companionNotesForegroundUnknown => 'I haven\'t confirmed the computer\'s progress yet. Refresh to check.';
+
+  @override
+  String get companionNotesContinue => 'Keep going after I leave';
+
+  @override
+  String get companionNotesAllowQueue => 'If the computer is offline, wait for it';
+
+  @override
+  String get companionNotesNoQueue => 'If the computer is offline, don\'t wait';
+
+  @override
+  String get companionNotesApproval => 'The computer needs your okay to keep going.';
+
+  @override
+  String get companionNotesOpenFile => 'Read the to-do list';
+
+  @override
+  String get companionNotesFileMissing => 'I can\'t find this file anymore, and I didn\'t remake it.';
+
+  @override
+  String get companionNotesFileChanged => 'This file was changed later; it\'s not what I wrote anymore.';
+
+  @override
+  String get companionNotesFileUnknown => 'I can\'t open this file right now.';
+
+  @override
+  String get companionNotesCancel => 'Don\'t do it';
+
+  @override
+  String get companionNotesEdit => 'Change it';
+
+  @override
+  String get companionNotesDate => 'Which day’s notes';
+
+  @override
+  String get companionNotesFilename => 'New file name (.md or .txt)';
+
+  @override
+  String get companionNotesDeadlineField => 'New deadline (leave blank to keep it)';
+
+  @override
+  String get companionNotesClearDeadline => 'No deadline';
+
+  @override
+  String get companionNotesKeepDeadline => 'Same deadline';
+
+  @override
+  String companionNotesSourceDirectory(String path) {
+    return 'Notes in: $path';
+  }
+
+  @override
+  String companionNotesOutputDirectory(String path) {
+    return 'Saved to: $path';
+  }
+
+  @override
+  String companionNotesDue(String time) {
+    return 'Done by $time';
+  }
+
+  @override
+  String companionNotesCancelSource(String name) {
+    return 'Cancel the notes task for “$name”';
+  }
+
+  @override
+  String companionNotesAmendSource(
+    String date,
+    String name,
+    String deadline,
+    String afterExit,
+    String queue,
+    String source,
+    String output,
+  ) {
+    return 'Change the notes task: notes from $date, save as “$name”, deadline: $deadline; $afterExit; $queue; $source; $output.';
+  }
+
+  @override
+  String get companionNotesRetry => 'Let the computer keep going';
+
+  @override
+  String get companionNotesSubmitSaved => 'Hand it to the computer now';
+
+  @override
+  String get companionNotesResendOriginal => 'Hand it to the computer again';
+
+  @override
+  String get companionNotesResendCancel => 'Tell the computer to stop again';
+
+  @override
+  String get companionNotesResendAmend => 'Send the change to the computer again';
+
+  @override
+  String get companionMapChoose => 'Which map app would you like to use?';
+
+  @override
+  String get companionMapSystemChoice => 'Let me choose in the system';
+
+  @override
+  String get companionMapDone => 'The address was handed to the map app.';
+
+  @override
+  String get companionMapUnknown => 'Not sure if the map opened—won’t launch it again automatically.';
+
+  @override
+  String get companionMapCancelled => 'Cancelled (if the map already opened, it stays open).';
+
+  @override
+  String get companionMapUnavailable => 'Maps are unavailable right now. You can still copy the address.';
+
+  @override
+  String get companionMapNotHere => 'Earlier record—copy the address or open it again anytime.';
+
+  @override
+  String get companionMapFailed => 'The map did not open. The address is here to copy.';
+
+  @override
+  String get companionMapChoiceWaiting => 'The app chooser opened; not sure which map got the address yet.';
+
+  @override
+  String get companionMapWaiting => 'The map has not opened this time. The address is saved.';
+
+  @override
+  String get companionMapQueued => 'The address is saved. The map has not opened yet.';
+
+  @override
+  String get companionMapSyntax => 'Give one full address, e.g. 在地图打开「文华路 18 号东门」 (pick one if there are several).';
+
+  @override
+  String get companionMapWhich => 'Which address? Pick it in Errands.';
+
+  @override
+  String get companionMapNoTarget => 'No map was selected, so nothing has opened.';
+
+  @override
+  String get companionMapSaveFailed => 'I could not confirm whether the map opened. I will not retry automatically.';
+
+  @override
+  String companionMapTarget(String label) {
+    return 'Selected map: $label';
+  }
+
+  @override
+  String get companionMapCopy => 'Copy original address';
+
+  @override
+  String get companionMapView => 'View address';
+
+  @override
+  String get companionMapReopen => 'Open again';
+
+  @override
+  String get companionMapCancel => 'Cancel this opening';
+
+  @override
+  String get companionMapReopenSource => 'Open this address in a map again';
+
+  @override
+  String get companionMapCancelSource => 'Cancel opening this address in a map';
+
+  @override
+  String get companionFindTitle => 'Find drafts';
+
+  @override
+  String get companionFindSyntax =>
+      'Tell me which folder (top level only), the edit date, whether to run after you leave, and any deadline.';
+
+  @override
+  String get companionFindWhich => 'Which search would you like to stop? You can select it in your tasks.';
+
+  @override
+  String get companionFindConnect =>
+      'No folder has been selected on this computer yet. Connect to it and choose one first.';
+
+  @override
+  String get companionFindSavedDirectory => 'Choose a folder you used before';
+
+  @override
+  String get companionFindSeven => 'Did you mean seven in the morning or evening?';
+
+  @override
+  String get companionFindMorningSeven => '07:00 in the morning';
+
+  @override
+  String get companionFindEveningSeven => '19:00 in the evening';
+
+  @override
+  String get companionFindDeadlineMissing => 'The deadline is not settled yet, so this search has not started.';
+
+  @override
+  String companionFindChooseDirectory(String name) {
+    return 'Choose the “$name” folder';
+  }
+
+  @override
+  String get companionFindChooseAgain => 'Choose another folder';
+
+  @override
+  String get companionFindKeepDirectory => 'Keep the same folder';
+
+  @override
+  String get companionFindUnavailable => 'This computer cannot find and open your drafts yet.';
+
+  @override
+  String get companionFindNoDirectory => 'No folder has been selected, so this search has not started.';
+
+  @override
+  String get companionFindDone => 'The search is finished. The results are below.';
+
+  @override
+  String get companionFindPartial =>
+      'I could not finish the whole search. Found drafts and unfinished areas are listed below.';
+
+  @override
+  String get companionFindFailed => 'This search could not finish. The earlier record is still here.';
+
+  @override
+  String get companionFindWaiting => 'The search cannot continue yet. You can check again later.';
+
+  @override
+  String get companionFindCancelled => 'The search has stopped. The earlier results are still here.';
+
+  @override
+  String get companionFindCancelUnknown =>
+      'Your request to stop is saved, but I have not confirmed that the computer stopped. Earlier results remain.';
+
+  @override
+  String get companionFindCancel => 'Stop searching';
+
+  @override
+  String get companionFindCancelSource => 'Cancel this draft search';
+
+  @override
+  String companionFindAmendSource(
+    String date,
+    String formats,
+    String deadline,
+    String afterExit,
+    String queue,
+    String source,
+  ) {
+    return 'Change this search: only $formats files modified on $date at this level. Deadline: $deadline; $afterExit; $queue; $source.';
+  }
+
+  @override
+  String get companionFindDate => 'Draft modification date';
+
+  @override
+  String companionFindScope(String formats) {
+    return 'Only $formats files modified on this day at this level. Originals stay unchanged.';
+  }
+
+  @override
+  String companionFindSourceDirectory(String path) {
+    return 'Search folder: $path';
+  }
+
+  @override
+  String get companionFindReport => 'Drafts found this time';
+
+  @override
+  String get companionFindPreviousReport => 'Earlier search results';
+
+  @override
+  String companionFindCoverage(String entries, String supported, String matches) {
+    return 'Checked $entries entries, including $supported in the selected formats, and found $matches drafts matching the date.';
+  }
+
+  @override
+  String get companionFindEnumerationComplete =>
+      'Finished scanning file names at this level (files added mid-search may not appear).';
+
+  @override
+  String get companionFindEnumerationPartial => 'Some areas have not been searched completely.';
+
+  @override
+  String get companionFindEntryLimit =>
+      'This search checks up to 200 entries. The remaining entries have not been checked.';
+
+  @override
+  String get companionFindCandidateLimit => 'More than 20 drafts match the date. The first 20 are listed here.';
+
+  @override
+  String get companionFindEmpty => 'No draft in the selected formats and date was found in the area searched.';
+
+  @override
+  String companionFindGap(String name) {
+    return 'This item still needs checking: $name';
+  }
+
+  @override
+  String companionFindModified(String time) {
+    return 'Modified: $time';
+  }
+
+  @override
+  String get companionFindWasOpenable =>
+      'This draft opened at the time. Opening it now will check whether it has changed.';
+
+  @override
+  String get companionFindWasUnreadable => 'This draft could not be read at the time.';
+
+  @override
+  String get companionFindOpenSource => 'Open this original';
+
+  @override
+  String get companionFindSourceOffline => 'The list is still here. Connect to the original computer to open a draft.';
+
+  @override
+  String get companionFindSourceMissing => 'This draft can no longer be found. The earlier search list is still here.';
+
+  @override
+  String get companionFindSourceChanged =>
+      'This draft has been replaced or modified. I cannot confirm it is still the same draft.';
+
+  @override
+  String get companionFindSourceUnreadable =>
+      'This draft could not be opened in full. It has not been replaced with a different file.';
+
+  @override
+  String get companionFindSourceUnknown =>
+      'This draft cannot be opened right now. Connect to the original computer and try again.';
+
+  @override
+  String get companionFindDeadline => 'Deadline passed—no new search will start, and existing results stay.';
+
+  @override
+  String get companionFindOriginalPending =>
+      'The computer received the changes and still needs to confirm the original search.';
+
+  @override
+  String get companionFindUnknown =>
+      'I have not confirmed whether the computer received this search or how far it got.';
+
+  @override
+  String get companionCompareTitle => 'Compare two drafts';
+
+  @override
+  String get companionCompareA => 'A · earlier draft';
+
+  @override
+  String get companionCompareB => 'B · later draft';
+
+  @override
+  String get companionCompareSyntax =>
+      'Pick A (older) and B (newer), plus whether to wait for the computer, continue after leaving, and any deadline.';
+
+  @override
+  String get companionCompareWhich => 'Which comparison should stop? Open that task and choose Stop.';
+
+  @override
+  String get companionCompareDeadlineMissing =>
+      'The deadline is not clear yet. Please specify the date, time, and time zone.';
+
+  @override
+  String get companionCompareUnavailable => 'This computer cannot compare two drafts yet.';
+
+  @override
+  String get companionCompareConnect =>
+      'Connect the original computer to pick A and B first (no cached picks offline yet).';
+
+  @override
+  String get companionCompareAmbiguousFile =>
+      'More than one selected draft has this name. Connect to the original computer to choose it again.';
+
+  @override
+  String get companionCompareNoInputs =>
+      'Both original drafts have not been selected, so this comparison has not started.';
+
+  @override
+  String get companionCompareOriginalHost =>
+      'The agreement and any existing result are kept. Connect the original computer to check again.';
+
+  @override
+  String get companionCompareSaveFailed =>
+      'The comparison could not be confirmed yet. Please check this task again later.';
+
+  @override
+  String companionCompareSaved(String side) {
+    return 'Choose a previously selected $side';
+  }
+
+  @override
+  String companionCompareChooseDirectory(String side) {
+    return 'Choose the folder containing $side';
+  }
+
+  @override
+  String companionCompareFilename(String side) {
+    return 'Enter the file name for $side';
+  }
+
+  @override
+  String get companionCompareFileLimit =>
+      'Enter the exact filename in that folder (Markdown/txt, ≤64 KiB each). Originals are never edited.';
+
+  @override
+  String get companionCompareFilenameMissing => 'Enter a file name.';
+
+  @override
+  String get companionCompareQueued => 'Both drafts are saved, waiting for the computer.';
+
+  @override
+  String get companionCompareRunning => 'The computer has accepted this task. The comparison isn\'t ready yet.';
+
+  @override
+  String get companionCompareDone => 'The comparison of the two drafts is ready.';
+
+  @override
+  String get companionComparePartial =>
+      'This comparison is only partly complete. Verified changes and remaining gaps are shown below.';
+
+  @override
+  String get companionCompareCancelled => 'Further comparison has stopped. Any previous comparison is kept.';
+
+  @override
+  String get companionCompareCancelUnknown =>
+      'The stop request is saved, but the computer has not confirmed it yet. Existing results are kept.';
+
+  @override
+  String get companionCompareWaiting =>
+      'This comparison cannot continue yet. The original selections and agreement are kept.';
+
+  @override
+  String get companionCompareUnknown =>
+      'The computer’s progress is not clear yet. The comparison will not automatically restart.';
+
+  @override
+  String get companionCompareFailed =>
+      'The comparison could not be completed. This task did not edit the original files.';
+
+  @override
+  String get companionCompareDeadline =>
+      'The original deadline has passed. This comparison will not be moved to a later time.';
+
+  @override
+  String get companionCompareOriginalPending =>
+      'The change is saved, but the original comparison agreement still needs to be delivered.';
+
+  @override
+  String get companionCompareReport => 'This comparison';
+
+  @override
+  String get companionCompareUnfinishedReport => 'An unfinished comparison';
+
+  @override
+  String get companionComparePreviousReport => 'Previous comparison';
+
+  @override
+  String get companionCompareUnread => 'This draft has not been read completely.';
+
+  @override
+  String get companionCompareChanged =>
+      'This draft was read, but its original version could not be confirmed when the result was prepared.';
+
+  @override
+  String get companionCompareIncomplete => 'Some parts are still unfinished. The verified text changes are kept.';
+
+  @override
+  String get companionCompareIdentical => 'The two drafts read for this comparison contain no text changes.';
+
+  @override
+  String companionCompareCoverage(String total, String shown) {
+    return 'This comparison found $total groups of text changes and shows $shown of them.';
+  }
+
+  @override
+  String get companionCompareSourceOrder => 'Verified changes in document order (rehearsal priorities not ranked yet).';
+
+  @override
+  String companionCompareDifference(String number) {
+    return 'Text change $number';
+  }
+
+  @override
+  String get companionCompareNoExcerpt => 'There is no short source excerpt to show on this side.';
+
+  @override
+  String get companionCompareSuggestions => 'Rehearsal suggestions';
+
+  @override
+  String companionComparePractice(String number, String practice) {
+    return 'Change $number: $practice';
+  }
+
+  @override
+  String get companionCompareSuggestionsUnknown =>
+      'Rehearsal suggestions are still unconfirmed. Verified text changes are kept.';
+
+  @override
+  String get companionCompareSuggestionsMissing =>
+      'Rehearsal suggestions are not ready. Verified text changes are kept.';
+
+  @override
+  String companionCompareParagraph(String range) {
+    return 'Paragraph $range';
+  }
+
+  @override
+  String companionCompareBetween(String before, String after) {
+    return 'Between paragraphs $before and $after';
+  }
+
+  @override
+  String companionCompareAfter(String number) {
+    return 'After paragraph $number';
+  }
+
+  @override
+  String companionCompareBefore(String number) {
+    return 'Before paragraph $number';
+  }
+
+  @override
+  String companionCompareLines(String range) {
+    return 'Near line $range';
+  }
+
+  @override
+  String get companionCompareCancel => 'Stop comparing';
+
+  @override
+  String get companionCompareCancelSource => 'Cancel this comparison and keep any result already returned.';
+
+  @override
+  String companionCompareAmendSource(String deadline, String exit, String queue, String inputs) {
+    return 'Change this comparison: $deadline; $exit; $queue; $inputs. Leave both original files unchanged.';
+  }
+
+  @override
+  String get companionCompareChooseAgain => 'Choose A and B again';
+
+  @override
+  String get companionCompareKeepInputs => 'Keep the originally selected A and B';
+
+  @override
+  String get companionCompareNewDeadline => 'Uses your current local time zone; leave blank to keep the old deadline.';
+
+  @override
+  String get companionReceiptTitle => 'Receipt table';
+
+  @override
+  String get companionReceiptSyntax =>
+      'Tell me the four receipts, new workbook name, and whether to continue after you leave. I never overwrite existing files.';
+
+  @override
+  String get companionReceiptUnavailable => 'This computer cannot prepare this receipt table yet.';
+
+  @override
+  String get companionReceiptConnect =>
+      'Reconnect the original computer to pick all four receipts and the output folder—I won’t guess them.';
+
+  @override
+  String get companionReceiptWhich => 'Which table should stop? Open that task and cancel it there.';
+
+  @override
+  String get companionReceiptSaveFailed =>
+      'This request has not been handed over successfully. Your words are kept for another try.';
+
+  @override
+  String get companionReceiptOriginalHost => 'Reconnect the original computer to continue or check the result.';
+
+  @override
+  String get companionReceiptNoInputs =>
+      'The four receipts and output folder have not all been chosen. Nothing will be handed over yet.';
+
+  @override
+  String companionReceiptInput(String index) {
+    return 'Receipt $index';
+  }
+
+  @override
+  String companionReceiptSavedInput(String index) {
+    return 'Choose a previously selected receipt for position $index';
+  }
+
+  @override
+  String companionReceiptChooseDirectory(String index) {
+    return 'Which folder contains receipt $index?';
+  }
+
+  @override
+  String companionReceiptFilename(String index) {
+    return 'Filename of receipt $index';
+  }
+
+  @override
+  String companionReceiptFormats(String formats) {
+    return 'Reads $formats up to 4 MiB each. Enter a filename inside the chosen folder.';
+  }
+
+  @override
+  String get companionReceiptSavedOutput => 'Which previously selected folder should hold the new workbook?';
+
+  @override
+  String get companionReceiptQueued => 'Saved on the phone; not yet handed to the computer.';
+
+  @override
+  String get companionReceiptRunning => 'The computer accepted the request; no workbook is ready yet.';
+
+  @override
+  String get companionReceiptDone => 'The new workbook is ready and the requested fields are verified.';
+
+  @override
+  String get companionReceiptPartial => 'The new workbook is ready, with the unverified fields noted in it.';
+
+  @override
+  String get companionReceiptCancelled => 'No further work will be done. Any workbook already written remains.';
+
+  @override
+  String get companionReceiptFailed =>
+      'No new workbook could be delivered. The observations already made are kept below.';
+
+  @override
+  String get companionReceiptWaiting => 'This task is waiting for what it needs; the workbook is not ready.';
+
+  @override
+  String get companionReceiptUnknown =>
+      'It is not yet clear whether the workbook was written. Check the original task before making another.';
+
+  @override
+  String get companionReceiptCancelUnknown =>
+      'Stop request saved; still checking with the computer whether a workbook was already written.';
+
+  @override
+  String get companionReceiptNoFields =>
+      'No verified fields found across the four receipts, so no empty workbook was created.';
+
+  @override
+  String get companionReceiptOutputExists => 'That filename already exists—didn’t overwrite it. Give me a new name.';
+
+  @override
+  String get companionReceiptDeadline => 'Deadline passed—no new work will start, and earlier results stay visible.';
+
+  @override
+  String get companionReceiptOriginalPending =>
+      'The computer has not received the complete original request and will not start the workbook yet.';
+
+  @override
+  String get companionReceiptReport => 'Receipt fields observed';
+
+  @override
+  String get companionReceiptPreviousReport => 'Earlier receipt observations';
+
+  @override
+  String companionReceiptCoverage(String count) {
+    return 'In this result, $count of the four receipts have verified fields.';
+  }
+
+  @override
+  String get companionReceiptImageScope =>
+      'Read the PDF text layer only; dates or fields inside images remain unverified.';
+
+  @override
+  String get companionReceiptUnread => 'This original has not been read completely.';
+
+  @override
+  String get companionReceiptParseFailed => 'Text could not be fully extracted from this original.';
+
+  @override
+  String get companionReceiptChanged => 'Couldn’t verify it’s still the original file, so this row stays unverified.';
+
+  @override
+  String get companionReceiptDate => 'Date';
+
+  @override
+  String get companionReceiptItem => 'Item';
+
+  @override
+  String get companionReceiptAmount => 'Amount';
+
+  @override
+  String companionReceiptUnverified(String reason) {
+    return 'Unverified: $reason';
+  }
+
+  @override
+  String get companionReceiptFieldUnknown => 'the original text does not establish this field';
+
+  @override
+  String companionReceiptSourcePosition(String from, String to) {
+    return 'Lines $from–$to';
+  }
+
+  @override
+  String companionReceiptPdfPosition(String page, String from, String to) {
+    return 'Page $page, extracted text lines $from–$to';
+  }
+
+  @override
+  String companionReceiptOpenWorkbook(String name) {
+    return 'Open $name';
+  }
+
+  @override
+  String get companionReceiptOpenFailed =>
+      'Can’t open that workbook right now. Its record is kept and it won’t be recreated automatically.';
+
+  @override
+  String get companionReceiptChooseAgain => 'Choose the four receipts again';
+
+  @override
+  String get companionReceiptKeepInputs => 'Keep the same four receipts';
+
+  @override
+  String get companionReceiptOutputName => 'New workbook filename (.xlsx)';
+
+  @override
+  String get companionReceiptCancelSource =>
+      'Cancel this receipt task; stop unfinished work and keep any workbook already written.';
+
+  @override
+  String companionReceiptAmendSource(
+    String name,
+    String deadline,
+    String afterExit,
+    String queue,
+    String inputs,
+    String output,
+  ) {
+    return 'Amend this receipt task to create $name; deadline: $deadline; after leaving: $afterExit; wait for computer: $queue; originals: $inputs; output folder: $output.';
+  }
+
+  @override
+  String get companionReceiptNoText => 'No usable text layer was read. Fields in images remain unverified.';
+
+  @override
+  String get companionReceiptPassword => 'The original requires a password and could not be read.';
+
+  @override
+  String get companionReceiptPdfUnavailable => 'This computer cannot extract PDF text yet.';
+
+  @override
+  String get companionReceiptLimit => 'The file exceeds this task’s size, page, or text limit.';
+
+  @override
+  String get companionReceiptDateUnknown => 'A complete date could not be verified, or the date is ambiguous.';
+
+  @override
+  String get companionReceiptItemUnknown => 'A clear item description could not be verified.';
+
+  @override
+  String get companionReceiptAmountUnknown => 'The amount or currency could not be confirmed.';
+
+  @override
+  String get companionReceiptKeepOutput => 'Keep the original output folder';
+
+  @override
+  String get companionReceiptPriorResult =>
+      'The workbook from the earlier agreement was found; the new agreement has not been completed.';
+
+  @override
+  String get companionLegacyConversation => 'Earlier conversation (character not recorded)';
+
+  @override
+  String get companionScreen => 'Watch the screen with me';
+
+  @override
+  String get companionScreenHint =>
+      'She watches along and chimes in when something catches her eye. Screenshots and screen text aren’t saved.';
+
+  @override
+  String get companionScreenSwitch => 'Let her watch with you';
+
+  @override
+  String get companionScreenNeedsAccess =>
+      'Turn on phone control\'s accessibility service first, or let her record the screen';
+
+  @override
+  String get companionScreenAllowProjection => 'Allow screen recording';
+
+  @override
+  String get companionScreenOpenAccessibility => 'Turn on accessibility (recommended)';
+
+  @override
+  String get companionScreenOpenAccessibilityHint => 'Reads the screen better and can see pictures';
+
+  @override
+  String companionScreenMuted(String time) {
+    return 'Quiet until $time';
+  }
+
+  @override
+  String get companionScreenUnmute => 'Resume now';
+
+  @override
+  String get companionScreenStatusOff => 'Off';
+
+  @override
+  String companionScreenStatusWatching(String frequency) {
+    return 'Watching · $frequency';
+  }
+
+  @override
+  String get companionScreenStatusBlind => 'Can’t see the screen — tap to allow';
+
+  @override
+  String get companionScreenStatusAway => 'Turn on “Stay with me” first';
+
+  @override
+  String get companionScreenVision => 'Look at pictures too';
+
+  @override
+  String get companionScreenVisionHint =>
+      'Sends the picture, not just the text, to a model that can see images, with your last few messages so she can follow along. Checked for private content on the phone first; never saved.';
+
+  @override
+  String get companionScreenVisionTextOnly =>
+      'Text-only with this capture mode; images need accessibility capture plus on-device OCR.';
+
+  @override
+  String get companionScreenVisionModel => 'Model for screen images';
+
+  @override
+  String get companionScreenMemory => 'Remember what you watch together';
+
+  @override
+  String get companionScreenMemoryHint =>
+      'What you saw together, what she said and how you answered become shared memories and her diary';
+
+  @override
+  String get companionScreenMemoryNotSaved => 'This choice was not saved and may go back after a restart';
+
+  @override
+  String get companionScreenVisionChoose => 'Choose a model that accepts images';
+
+  @override
+  String get companionScreenVisionAvailable =>
+      'This model supports images—sent only when on-device OCR is on, never saved.';
+
+  @override
+  String get companionScreenVisionChecking => 'Checking the selected model; text only for now';
+
+  @override
+  String get companionScreenVisionUnavailable =>
+      'This connection or model can\'t take images, so screen watching uses text';
+
+  @override
+  String get companionScreenFrequency => 'How often she speaks';
+
+  @override
+  String get companionScreenQuiet => 'Quiet';
+
+  @override
+  String get companionScreenQuietHint => 'Rarely, only when it matters';
+
+  @override
+  String get companionScreenNormal => 'Normal';
+
+  @override
+  String get companionScreenNormalHint => 'A word when something catches her eye';
+
+  @override
+  String get companionScreenChatty => 'Chatty';
+
+  @override
+  String get companionScreenChattyHint => 'Talks with you more often';
+
+  @override
+  String get companionScreenLive => 'Live';
+
+  @override
+  String get companionScreenLiveHint => 'Keeps watching and can speak several times a minute; costs the most';
+
+  @override
+  String get companionScreenPerHour => 'Most lines an hour';
+
+  @override
+  String get companionScreenPerHourNone => 'No limit';
+
+  @override
+  String companionScreenPerHourCount(int count) {
+    return '$count';
+  }
+
+  @override
+  String get companionScreenUsageAccess => 'Let her know which app you\'re using';
+
+  @override
+  String get companionScreenUsageAccessHint => 'Screen recording needs this to tell which app you’re in';
+
+  @override
+  String companionScreenCost(String amount) {
+    return 'About ¥$amount today';
+  }
+
+  @override
+  String companionScreenCostAtLeast(String amount) {
+    return 'At least ¥$amount today';
+  }
+
+  @override
+  String get companionNotices => 'She keeps an eye on your notifications';
+
+  @override
+  String get companionNoticesHint =>
+      'When an app you pick gets a notification, she takes a look and only speaks up if it matters';
+
+  @override
+  String get companionNoticesNeedsAccess => 'One more step: let Wenwen.ai read notifications';
+
+  @override
+  String get companionNoticesAllow => 'Allow';
+
+  @override
+  String get companionNoticesApps => 'Apps she looks at';
+
+  @override
+  String get companionNoticesAppsEmpty => 'Once this is on, apps that send you notifications show up here';
+
+  @override
+  String companionNoticesAppCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count in the last 7 days',
+      one: '1 in the last 7 days',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get companionNoticesQuiet => 'No notifications lately';
+
+  @override
+  String companionNoticesToday(int received, int said) {
+    String _temp0 = intl.Intl.pluralLogic(said, locale: localeName, other: '$said times', one: 'once');
+    return '$received came in today · she spoke up $_temp0';
+  }
+
+  @override
+  String get companionNoticesFooter =>
+      'Sends notifications from selected apps only to her model (DeepSeek for now). Raw text isn’t saved—only her brief notes (deletable in Memories), plus local counts, usage, and dedup markers. Paused while locked.';
+
+  @override
+  String get companionNoticesFailed => 'That didn\'t go through; try again';
+
+  @override
+  String get companionNoticeLevelOff => 'Off';
+
+  @override
+  String get companionNoticeLevelOffHint => 'She doesn\'t read this app\'s notifications';
+
+  @override
+  String get companionNoticeLevelGlance => 'Glance';
+
+  @override
+  String get companionNoticeLevelGlanceHint => 'Only to decide whether to tell you; forgotten right after';
+
+  @override
+  String get companionNoticeLevelRemember => 'Remember';
+
+  @override
+  String get companionNoticeLevelRememberHint => 'News worth keeping, she notes down';
+
+  @override
+  String get companionMemoryAll => 'All';
+
+  @override
+  String get companionMemoryFromNotices => 'From notifications';
+
+  @override
+  String get companionMemoryNoticesClear => 'Clear all';
+
+  @override
+  String get companionMemoryNoticesClearTitle => 'Forget what she saw in notifications?';
+
+  @override
+  String get companionMemoryNoticesClearBody =>
+      'Every note she made from notifications is deleted, and the same things won\'t be noted again.';
+
+  @override
+  String get companionPanelCompany => 'Company';
+
+  @override
+  String get companionPanelHer => 'Her';
+
+  @override
+  String get companionPanelTalk => 'Conversation';
+
+  @override
+  String get companionPanelMore => 'More';
+
+  @override
+  String get companionDrawerHere => 'Always here';
+
+  @override
+  String get companionDrawerRoom => 'Companion room';
+
+  @override
+  String get companionTabRoom => 'Room';
+
+  @override
+  String get companionTabMemory => 'Memories';
+
+  @override
+  String get companionTabTasks => 'Errands';
+
+  @override
+  String get companionTabHer => 'Her';
+
+  @override
+  String companionDrawerReminderToday(String time) {
+    return 'Reminder at $time';
+  }
+
+  @override
+  String companionDrawerReminderTomorrow(String time) {
+    return 'Tomorrow $time';
+  }
+
+  @override
+  String companionDrawerReminderLater(String date) {
+    return 'Reminder $date';
+  }
+
+  @override
+  String companionRawEraseAsk(String quote) {
+    return 'Erase the original words too — “$quote”? It can\'t be undone.';
+  }
+
+  @override
+  String companionRawEraseAskMany(String quote, int count) {
+    return 'Erase the original words too — “$quote” and $count lines in all? It can\'t be undone.';
+  }
+
+  @override
+  String get companionRawEraseYes => 'Erase';
+
+  @override
+  String get companionRawEraseNo => 'Keep';
+
+  @override
+  String get companionRawErased => 'Done, the original words are gone too.';
+
+  @override
+  String get companionRawKept => 'Okay, the original words stay.';
+
+  @override
+  String get companionRawEraseGone => 'Too late this time; the original words are still here.';
+
+  @override
+  String get companionSetupWorkshop => 'Find one in the Workshop';
+
+  @override
+  String get companionRosterTitle => 'Companions';
+
+  @override
+  String get companionRosterHere => 'In the room';
+
+  @override
+  String get companionRosterAdd => 'Add a companion';
+
+  @override
+  String get companionRosterBring => 'Bring her into the room';
+
+  @override
+  String get companionRosterRemove => 'Remove from this phone';
+
+  @override
+  String companionRosterRemoveConfirm(String name) {
+    return 'Remove “$name” from this phone? Her files are deleted; memories and reminders stay.';
+  }
+
+  @override
+  String get companionMemoryPaused => 'She can’t save new memories on her own right now';
+
+  @override
+  String get companionMemoryPausedKey => 'Light mode needs a model key on this phone first';
+
+  @override
+  String get companionMemoryPausedModel => 'Her conversation has no model yet';
+
+  @override
+  String get companionMemoryPausedTools => 'This model can’t use memory tools—try another';
+
+  @override
+  String get companionMemoryPausedHost =>
+      'Can’t reach the host; once it’s back, she’ll catch up the next time you talk';
+
+  @override
+  String get companionFloatSetup => 'Open her room to finish setting her up.';
+
+  @override
+  String get companionFloatNotReady => 'She isn’t ready yet—open her room.';
+
+  @override
+  String get companionFloatCheckTurn => 'That didn’t go through—open her room to see this turn.';
+
+  @override
+  String get companionFloatFailed => 'This turn didn’t finish. Open her room to see where it stopped.';
+
+  @override
+  String get companionScreenVisionFailed =>
+      'Pictures failed a few times: a failed glance falls back to text, and pictures are tried again next time';
+
+  @override
+  String get companionAppearanceTitle => 'Room appearance';
+
+  @override
+  String get companionAppearanceSubtitle => 'Accent color, brightness, and backdrop';
+
+  @override
+  String get companionAppearanceTheme => 'Accent color';
+
+  @override
+  String get companionAppearanceFollowApp => 'Match app';
+
+  @override
+  String get companionAppearanceBrightness => 'Brightness';
+
+  @override
+  String get companionAppearanceBackdrop => 'Room backdrop';
+
+  @override
+  String get companionBackdropTheme => 'Ambient glow';
+
+  @override
+  String get companionBackdropWater => 'Ocean scene';
+
+  @override
+  String get companionBackdropScene => 'Curated scenes';
+
+  @override
+  String get companionBackdropImage => 'Custom image';
+
+  @override
+  String get companionSceneAurora => 'Aurora night';
+
+  @override
+  String get companionSceneSunset => 'Warm dusk';
+
+  @override
+  String get companionSceneForest => 'Misty pines';
+
+  @override
+  String get companionSceneSakura => 'Sakura moon';
+
+  @override
+  String get companionBackdropPickImage => 'Choose image';
+
+  @override
+  String get companionBackdropChangeImage => 'Change image';
+
+  @override
+  String get companionBackdropClearImage => 'Remove image';
+
+  @override
+  String get companionBackdropBlur => 'Backdrop blur';
+
+  @override
+  String get companionBackdropDim => 'Backdrop scrim';
+
+  @override
+  String get companionBackdropImageFailed => 'Couldn’t load that image. Try another file.';
+
+  @override
+  String get companionAppearanceReset => 'Reset defaults';
+
+  @override
+  String get companionSpeechPullHint => 'Pull down for history';
+
+  @override
+  String get automaticDiagnosticsRecover => 'Recover local records';
+
+  @override
+  String get automaticDiagnosticsRecoverHint =>
+      'Restores local analysis records only—skips past failures and won’t resend old requests.';
+
+  @override
+  String get automaticDiagnosticsTitle => 'Automatic failure analysis';
+
+  @override
+  String get automaticDiagnosticsHint =>
+      'Off by default. Sends only locally in the foreground when ready; identical failures merge for 24h. Turning off stops new requests; sent data can’t be retracted.';
+
+  @override
+  String get automaticDiagnosticsConsentTitle => 'Enable automatic failure analysis?';
+
+  @override
+  String get automaticDiagnosticsConsent =>
+      'When something breaks, the app sends redacted version, device, runtime, error, voice-stage, and exit details to your local model provider (model charges may apply). Never includes chats, recordings, credentials, or raw logs.\n\nReports open in a separate read-only chat without interrupting you, auto-fixing, or posting to GitHub. Turning off or switching hosts stops new runs; sent data can’t be retracted.';
+
+  @override
+  String get automaticDiagnosticsEnable => 'Agree and enable';
+
+  @override
+  String get automaticDiagnosticsOff => 'Off';
+
+  @override
+  String get automaticDiagnosticsWaiting => 'Waiting for local engine in foreground';
+
+  @override
+  String get automaticDiagnosticsReady => 'Enabled; waiting for a new failure';
+
+  @override
+  String get automaticDiagnosticsCollecting => 'Gathering failure details';
+
+  @override
+  String get automaticDiagnosticsAnalyzing => 'Analyzing in a separate chat (up to 2 min)';
+
+  @override
+  String get automaticDiagnosticsComplete => 'Analysis complete';
+
+  @override
+  String get automaticDiagnosticsCancelled => 'Analysis stopped; won’t auto-retry';
+
+  @override
+  String get automaticDiagnosticsFailed => 'Analysis failed; won’t auto-retry';
+
+  @override
+  String get automaticDiagnosticsStoreFailed => 'Couldn’t save diagnostics state; auto-analysis paused';
+
+  @override
+  String get automaticDiagnosticsCancelFailed => 'Couldn’t stop it—open the report chat to stop manually';
+
+  @override
+  String get automaticDiagnosticsViewReport => 'View latest analysis conversation';
+
+  @override
+  String get automaticDiagnosticsReportHint => 'Tap to view without interrupting your chat (may still be running).';
+
+  @override
+  String get automaticDiagnosticsReportTitle => 'Automatic failure analysis report';
+
+  @override
   String get systemImeTitle => 'System input-method diagnostics';
+
+  @override
+  String get systemImeOhosTitle => 'This app\'s keyboard geometry';
+
+  @override
+  String get systemImeOhosCollect => 'Export recent keyboard geometry';
+
+  @override
+  String get systemImeOhosPrivacy =>
+      'Reproduce the issue first. Captures only the last 120s of keyboard visibility, height, and insets (up to 64 entries)—no typed text or system IME logs.';
+
+  @override
+  String get systemImeOhosUnavailable => 'Main window unavailable—switch back to a chat and retry';
 
   @override
   String get systemImeCollect => 'Capture recent events';
 
   @override
   String get systemImePrivacy =>
-      'Reproduce first. Each attempt needs native confirmation: fixed events from the last 120 seconds, up to 64; no input contents or raw logs. Permissions are never requested automatically.';
+      'Reproduce first; each capture requires native confirmation. Reads only fixed events from the last 120s (up to 64)—no typed text, raw logs, or auto-requested permissions.';
 
   @override
   String get systemImeEvidenceLimits =>
-      'Show/hide requests do not prove keyboard visibility. Empty or failed capture does not mean the system behaved normally.';
+      'Note: show/hide requests don’t guarantee keyboard visibility, and empty or failed captures don’t prove things are fine.';
 
   @override
   String get systemImeNotCollected => 'Not collected';
 
   @override
-  String get systemImeCollecting => 'Awaiting this attempt’s consent or result';
+  String get systemImeCollecting => 'Waiting for confirmation or capture…';
 
   @override
   String get systemImeRetained => 'Evidence retained';
@@ -6145,7 +8354,7 @@ class L10nEn extends L10n {
   String get systemImeNoEvents => 'No matching events found';
 
   @override
-  String get systemImeUnavailable => 'No selected, live privileged channel';
+  String get systemImeUnavailable => 'No active privileged channel selected';
 
   @override
   String get systemImeUnsupported => 'This version or channel does not support capture';
@@ -6179,14 +8388,14 @@ class L10nEn extends L10n {
 
   @override
   String get systemImePermissionsHint =>
-      'Configure a privileged channel only if you wish; it is not required for diagnostics. Existing phone permissions are not consent for this capture.';
+      'Optional—no need to enable a privileged channel just for diagnostics, and prior permissions don’t auto-approve this capture.';
 
   @override
   String get systemImeClear => 'Clear evidence and cancel capture';
 
   @override
   String get systemImeMemory =>
-      'Memory only; cleared on restart. A new capture replaces old evidence. Included only in manual AI diagnostics or ZIP exports. Clearing does not retract snapshots or files already exported.';
+      'Stored in memory only (cleared on restart; new captures overwrite old ones). Included only when you manually ask AI to diagnose or export a ZIP; clearing doesn’t remove exported files.';
 
   @override
   String get engineNewChatDefaultsLast => 'New chat defaults (last choice)';
@@ -6202,11 +8411,11 @@ class L10nEn extends L10n {
 
   @override
   String get engineNewChatDefaultsHint =>
-      'Saved on the current host; affects only the model and thinking effort of new chats. Permissions keep their separate default and never inherit temporary session grants.';
+      'Saved on this host; applies only to new chats’ model and thinking effort.\n\nPermissions keep their own default and never inherit temporary grants.';
 
   @override
   String get engineNewChatDefaultsLegacy =>
-      'This engine only supports remembering the last choice, not fixed defaults. It cannot confirm whether defaults were saved when switching models.';
+      'This engine only remembers your last choice—fixed defaults aren’t supported, and saves on switch can’t be confirmed.';
 
   @override
   String get engineNewChatDefaultsUnsupported => 'This host has no editable default model settings';
@@ -6217,18 +8426,18 @@ class L10nEn extends L10n {
 
   @override
   String get engineNewChatDefaultsInheritedEffort =>
-      'Host base settings specify a thinking effort that cannot be cleared here for a non-thinking model. Update the host configuration first.';
+      'Host base config sets a thinking effort that can’t be cleared here for non-thinking models. Update the host config first.';
 
   @override
   String get engineNewChatDefaultsSaving => 'Saving and confirming defaults…';
 
   @override
   String get engineNewChatDefaultsUnconfirmed =>
-      'Could not confirm the complete defaults. Refresh and check the model and thinking effort; host base settings or another client may have changed them.';
+      'Couldn’t verify all defaults—host config or another client may have changed them. Refresh to check model and thinking effort.';
 
   @override
   String get engineModelDefaultSaveFailed =>
-      'The model changed for this chat, but new chat defaults were not saved. Check Settings › Models and retry.';
+      'Switched model for this chat, but failed to save new-chat defaults. Retry in Settings › Models.';
 
   @override
   String get engineAccountSignedIn => 'Signed in to DeepSeek';
@@ -6238,15 +8447,15 @@ class L10nEn extends L10n {
 
   @override
   String get engineAccountSignOutBusy =>
-      'Some tasks are using account models. Signing out interrupts them immediately. Your chats and files stay.';
+      'Signing out will immediately interrupt active tasks using account models. Your chats and files stay.';
 
   @override
   String get engineAccountSignOutBody =>
-      'Account models will be unavailable. Your chats, files and API key stay. You can sign in again anytime.';
+      'Account models will stop working. Your chats, files, and API key stay, and you can sign in again anytime.';
 
   @override
   String get engineAccountSignOutUnknown =>
-      'Can’t check whether any tasks are using account models. Signing out interrupts any that are.';
+      'Can’t check for active account-model tasks; if any are running, signing out will interrupt them.';
 
   @override
   String get engineAccountSignOutFailed => 'Couldn’t sign out. Try again later.';
@@ -6307,7 +8516,7 @@ class L10nEn extends L10n {
 
   @override
   String get engineAccountClearKeyBody =>
-      'Deletes the key saved in the app. While the engine on this phone is running, the key in the engine is deleted too.';
+      'Removes the key saved in the app—and from the local engine too if it’s running.';
 
   @override
   String get engineAccountBrowserFailed => 'Couldn’t open the browser';
@@ -6466,7 +8675,7 @@ class L10nEn extends L10n {
   String get engineGeneralWebSending => 'Web sending';
 
   @override
-  String get engineGeneralWebOnlyHint => 'These settings only affect this host’s web app, not native chat.';
+  String get engineGeneralWebOnlyHint => 'Affects this host’s web app only, not native chat';
 
   @override
   String get engineGeneralData => 'Data';
@@ -6854,7 +9063,7 @@ class L10nEn extends L10n {
 
   @override
   String get engineProviderDeleteBody =>
-      'This deletes the provider and its API key. Chats using it will need another model.';
+      'Deletes this provider and its API key. Chats using it will need another model.';
 
   @override
   String get engineProviderReadFailed => 'Couldn’t load providers';
@@ -6882,7 +9091,7 @@ class L10nEn extends L10n {
 
   @override
   String get engineProviderHeadersWarning =>
-      'Headers are stored as plain text and are not redacted from logs. Use API Key or a credential reference for sensitive credentials.';
+      'Headers are saved in plain text and aren’t redacted from logs. Use API Key or a credential reference for secrets.';
 
   @override
   String get engineProviderHeaderName => 'Name';
@@ -6894,8 +9103,7 @@ class L10nEn extends L10n {
   String get engineProviderHeaderAdd => 'Add header';
 
   @override
-  String get engineProviderHeaderInvalidName =>
-      'Use letters, digits or HTTP token symbols in header names; no spaces or colons';
+  String get engineProviderHeaderInvalidName => 'Use letters, digits, or HTTP token symbols only—no spaces or colons';
 
   @override
   String get engineProviderHeaderReserved => 'User-Agent is set by the engine; remove this header';
@@ -6908,7 +9116,7 @@ class L10nEn extends L10n {
 
   @override
   String get engineProviderHeaderInvalidValue =>
-      'Use single-line Latin-1 values without control characters (tabs are allowed)';
+      'Single-line Latin-1 text only—no line breaks or control characters (except tabs)';
 
   @override
   String get engineProviderDefaultUrl => 'Default URL';
@@ -6920,7 +9128,7 @@ class L10nEn extends L10n {
   String get engineProviderNoModels => 'No models yet';
 
   @override
-  String get engineProviderWebConfigured => 'Configured in Wenwen.ai Web. You can view or delete it here';
+  String get engineProviderWebConfigured => 'Configured in Web—view or delete only here';
 
   @override
   String get engineProviderDelete => 'Delete provider';
@@ -7038,6 +9246,22 @@ class L10nEn extends L10n {
 
   @override
   String get engineProvidersOfficial => 'Official';
+
+  @override
+  String get engineProvidersChatGptOfficial => 'Official ChatGPT subscription';
+
+  @override
+  String get engineSubscriptionReconnectAccount => 'Sign in to previous account';
+
+  @override
+  String get engineSubscriptionUseAnotherAccount => 'Use another account';
+
+  @override
+  String get engineSubscriptionPlanNotEnabled => 'This grant does not allow ChatGPT subscription models.';
+
+  @override
+  String get engineSubscriptionRevocationUnconfirmed =>
+      'Signed out locally, but couldn’t confirm revocation with OpenAI.';
 
   @override
   String get engineProvidersSubscription => 'Subscriptions';
@@ -7357,7 +9581,7 @@ class L10nEn extends L10n {
 
   @override
   String engineFieldEnterPositiveRange(String max) {
-    return 'Enter a number greater than 0 and no more than $max';
+    return 'Enter a number above 0, up to $max';
   }
 
   @override
@@ -7373,7 +9597,7 @@ class L10nEn extends L10n {
 
   @override
   String get engineModelContextOverrideHint =>
-      'Empty uses the catalog\'s figure. A larger value is what the engine counts context pressure and compaction against.';
+      'Leave blank for the catalog default. Increasing it raises the limit for context usage and compaction.';
 
   @override
   String get engineModelMaxOutput => 'Max output';
@@ -7429,7 +9653,7 @@ class L10nEn extends L10n {
   String get featuresCordisUnavailable => 'Cordis isn’t available here';
 
   @override
-  String get featuresCordisRemoteUnavailable => 'Unavailable over DSH Remote';
+  String get featuresCordisRemoteUnavailable => 'Unavailable over Wenwen.ai Remote';
 
   @override
   String get featuresCordisReadFailed => 'Couldn’t load plugins';
@@ -8528,7 +10752,7 @@ class L10nEn extends L10n {
 
   @override
   String get featuresExportRemoteHint =>
-      'Logs aren’t available over DSH Remote. Export them from Wenwen.ai Web on your computer.';
+      'Logs aren’t available over Wenwen.ai Remote. Export them from Wenwen.ai Web on your computer.';
 
   @override
   String get featuresExportShareHint => 'Attach to feedback or send to yourself';
@@ -8740,6 +10964,49 @@ class L10nEn extends L10n {
   String get featuresPermissionResetDefault => 'Restore default';
 
   @override
+  String get feelSection => 'Sounds & haptics';
+
+  @override
+  String get feelHaptics => 'Haptic feedback';
+
+  @override
+  String get feelHapticsHint =>
+      'A light tap when you press or switch; done, waiting for your OK, a question and an error each have their own rhythm';
+
+  @override
+  String get feelStreamHaptics => 'Haptics while replying';
+
+  @override
+  String get feelStreamHapticsHint =>
+      'Felt as a reply comes in: words faintly, a new paragraph a little firmer, code crisper, a tap as each tool starts and returns';
+
+  @override
+  String get feelSounds => 'UI sounds';
+
+  @override
+  String get feelSoundsHint =>
+      'Short sounds when you send, when a reply finishes or you stop it, when something waits for your OK, for questions, errors, switches, long presses, voice and switching modes. They follow the media volume (the volume keys set it in the app) and stay quiet while the phone is on silent or vibrate';
+
+  @override
+  String get feelSoundsHintIos =>
+      'Short sounds when you send, when a reply finishes or you stop it, when something waits for your OK, for questions, errors, switches, long presses, voice and switching modes. They follow the ringer volume and stay quiet in silent mode';
+
+  @override
+  String get feelLaunchSound => 'Launch sound';
+
+  @override
+  String get feelLaunchSoundHint => 'A short sound with the launch screen when the app opens';
+
+  @override
+  String get searchKwFeelHaptics => 'vibration,vibrate,haptics,taptic,touch feedback';
+
+  @override
+  String get searchKwFeelSounds => 'sound,sounds,sound effects,chime,audio,silent,volume,media volume,ringer';
+
+  @override
+  String get searchKwFeelLaunchSound => 'launch sound,startup sound,splash,launch screen,chime';
+
+  @override
   String get fileImageName => 'image';
 
   @override
@@ -8766,6 +11033,385 @@ class L10nEn extends L10n {
 
   @override
   String get fileUploadFailed => 'Couldn’t send to the computer';
+
+  @override
+  String get harmonyUnknownResults =>
+      'Some tool calls were interrupted with unknown outcomes (they may have run). Review them before using tools again.';
+
+  @override
+  String get harmonyUnknownResultsReview => 'Review';
+
+  @override
+  String get harmonyUnknownResultsTitle => 'These tool calls have unknown results';
+
+  @override
+  String harmonyUnknownResultsBody(String tools) {
+    return '$tools\n\nThe app was interrupted while waiting, so these calls may have already run—check first (e.g., if files changed).\n\nContinuing won\'t rerun them or mark them as succeeded.';
+  }
+
+  @override
+  String get harmonyUnknownResultsContinue => 'Continue this conversation';
+
+  @override
+  String get harmonyUnknownResultsChanged => 'Something changed. Please look again.';
+
+  @override
+  String get harmonyUnknownResultsFailed => 'Couldn\'t confirm that. Try again.';
+
+  @override
+  String get harmonyCallsNotRecorded =>
+      'Local engine can\'t track tool state, so tool calls are paused. Restart the engine and try again.';
+
+  @override
+  String get harmonyAccessSubtitle => 'What each feature needs from HarmonyOS';
+
+  @override
+  String get harmonyNotifyWhy => 'While the app is running, tells you when a reply ends or needs you';
+
+  @override
+  String get harmonyKwSystemAccess => 'permissions,grant,microphone,notification permission,reply alerts,voice input';
+
+  @override
+  String get harmonyBackgroundSubtitle => 'On-device chats pause soon after the app leaves the screen';
+
+  @override
+  String get harmonyBackgroundAway => 'When the app leaves the screen';
+
+  @override
+  String get harmonyBackgroundLocal =>
+      'Active chats pause shortly after leaving the screen (timing is up to the system) and try to resume when you return';
+
+  @override
+  String get harmonyBackgroundRemoteTitle => 'Connected remote host';
+
+  @override
+  String get harmonyBackgroundRemote => 'Replies there keep running';
+
+  @override
+  String get harmonyBackgroundLong => 'Long tasks';
+
+  @override
+  String get harmonyBackgroundStay => 'Keep the app on screen';
+
+  @override
+  String get harmonyBackgroundUseRemote => 'Or run them on a connected remote host';
+
+  @override
+  String get harmonyEngineBackgroundHint => 'The on-device engine pauses soon after the app leaves the screen';
+
+  @override
+  String get harmonyKwBackground => 'background activity,keep alive,suspended,paused,killed';
+
+  @override
+  String get harmonyPausedInBackground => 'May have paused in the background';
+
+  @override
+  String get harmonyAlertsRequirement =>
+      'Alerts only fire while the app is running; HarmonyOS quickly suspends it off-screen, pausing alerts';
+
+  @override
+  String get harmonyLiveUnavailable => 'This version has no progress notification';
+
+  @override
+  String get harmonySchedulesLocal =>
+      'On-device schedules only fire while the app is running—they won\'t trigger while suspended';
+
+  @override
+  String get harmonyPageUnavailable => 'This page isn\'t available in this version';
+
+  @override
+  String get harmonyNotificationSettingsFailed =>
+      'Couldn’t open system settings. Turn on notifications in Settings → Notifications & status bar → Wenwen.ai.';
+
+  @override
+  String get harmonySearchUnavailable => 'This isn\'t available in this version';
+
+  @override
+  String get harmonyCredentialsSection => 'Keys';
+
+  @override
+  String get harmonyCredentialsUnreadable => 'Saved keys can’t be read';
+
+  @override
+  String get harmonyCredentialsUnreadableHint =>
+      'Saved keys can’t be read. Clear them in Settings → Privacy and sharing, then try again.';
+
+  @override
+  String get harmonyCredentialsClear => 'Clear saved keys';
+
+  @override
+  String get harmonyCredentialsClearBody =>
+      'Retrying won\'t fix this—you\'ll need to clear and start fresh.\n\nRemoves saved API keys, Wenwen.ai Remote and forum sign-ins, and SSH passwords/keys (you\'ll need to re-enter them). Existing shared links stay up, but this phone can\'t delete them anymore. Chats and hosts stay. Can\'t be undone.';
+
+  @override
+  String get harmonyCredentialsClearAction => 'Clear keys';
+
+  @override
+  String get harmonyCredentialsCleared => 'Cleared. Enter them or sign in again.';
+
+  @override
+  String get harmonyCredentialsClearFailed => 'Couldn’t clear. Try again.';
+
+  @override
+  String get harmonyIconChangeFailed =>
+      'Couldn’t change it. The launcher icon can’t change under a custom theme or in an app twin.';
+
+  @override
+  String get harmonyEngineUnclean => 'Didn\'t exit cleanly';
+
+  @override
+  String get harmonyFailureUnclean => 'The engine didn\'t exit cleanly';
+
+  @override
+  String get harmonyFailureUncleanHint =>
+      'Cause unknown—the system may have closed the app, you may have swiped it away, or the engine crashed.';
+
+  @override
+  String get harmonyFailureHeld =>
+      'Failed several times in a row, so auto-start is paused. Try starting manually or use another mode.';
+
+  @override
+  String get harmonyResetKept =>
+      'Hosts, app settings, and saved keys stay safe. The app will reopen and finish the reset on startup.';
+
+  @override
+  String get harmonyResetReopening => 'Reset saved. The app is reopening';
+
+  @override
+  String get harmonyResetCommittedTitle => 'The app still needs to reopen';
+
+  @override
+  String get harmonyResetCommittedBody =>
+      'Reset is queued and will finish on next launch. Reopen now, or close and open it yourself.';
+
+  @override
+  String get harmonyResetUnknownTitle => 'Not sure the reset was saved';
+
+  @override
+  String get harmonyResetUnknownBody =>
+      'Reopen the app: if queued, the reset will finish; otherwise your chats and files are untouched.';
+
+  @override
+  String get harmonyResetNotCommittedTitle => 'Nothing was reset';
+
+  @override
+  String get harmonyResetNotCommittedBody =>
+      'Your chats and files are still there. The engine has stopped and comes back when the app reopens.';
+
+  @override
+  String get harmonyResetInstalling => 'The runtime is installing. Try again once it\'s done';
+
+  @override
+  String get harmonyResetOlderPendingTitle => 'A reset is already waiting';
+
+  @override
+  String get harmonyResetOlderPendingBody => 'Reopen the app to finish it. These choices weren\'t applied.';
+
+  @override
+  String get harmonyReopenApp => 'Reopen';
+
+  @override
+  String get harmonyResetPendingTitle => 'The reset isn\'t finished';
+
+  @override
+  String get harmonyResetPendingBody => 'Reopen the app to go on. The local engine won\'t start until then.';
+
+  @override
+  String get harmonyResetFinishing => 'Finishing the reset';
+
+  @override
+  String get harmonyResetDone => 'The runtime has been reset';
+
+  @override
+  String get harmonyResetMaybeDone => 'App reopened. If your chats are still here, the reset didn\'t apply—try again.';
+
+  @override
+  String get harmonyUninstallHint => 'Deletes the unpacked runtime and local data';
+
+  @override
+  String get harmonyUninstallBody =>
+      'Also deletes local chats, workspaces, plugins, settings, UI config, and skills, then reopens the app.\n\nThe bundled runtime stays inside the app package until you uninstall the app.';
+
+  @override
+  String get harmonyKwEngineUninstall => 'uninstall,remove runtime,clear local data';
+
+  @override
+  String get harmonyUpdateNoticeTitle => 'See the release page for how to get it';
+
+  @override
+  String get harmonyUpdateNoticeText =>
+      'HarmonyOS can\'t update inside the app, and the release page may not have a HarmonyOS package yet.';
+
+  @override
+  String get harmonyUpdateNoticeNoPage => 'This version has no download page yet. Check again later.';
+
+  @override
+  String get harmonyLiveTitle => 'Progress notification';
+
+  @override
+  String get harmonyLiveSwitch => 'Show a progress notification';
+
+  @override
+  String get harmonyLiveSubtitle => 'Keeps one status notification while a conversation runs';
+
+  @override
+  String get harmonyLiveFooter => 'This is a plain notification. It stops updating once the system suspends the app.';
+
+  @override
+  String get harmonyLockScreenPrivacy =>
+      'Lock screen content visibility is controlled by the system—check its lock screen notification settings';
+
+  @override
+  String get harmonyLiveBlockedTitle => 'The system isn\'t allowing progress notifications';
+
+  @override
+  String get harmonyLiveBlockedText => 'Turn on notifications for Wenwen.ai in system settings';
+
+  @override
+  String get harmonyAlertsOffTitle => 'Alert notifications are off';
+
+  @override
+  String get harmonyAlertsOffText => 'You won\'t be alerted when a reply finishes or needs your approval';
+
+  @override
+  String get harmonyEnableBanner => 'Banners are off by default. To see them, turn on banner notifications';
+
+  @override
+  String get harmonyKwNotifyLive => 'progress notification,notification progress,status bar progress';
+
+  @override
+  String get harmonyTerminalNoPty => 'This engine has no interactive terminal. Connect to an SSH host for one';
+
+  @override
+  String get harmonyTerminalSupportedHosts => 'Available on SSH hosts';
+
+  @override
+  String get harmonyPluginRemoveRefused => 'This engine can\'t remove plugins';
+
+  @override
+  String get harmonyPluginRefusedHint =>
+      'You can turn bundled plugins on or off, or connect a computer to manage plugins';
+
+  @override
+  String get harmonyVoiceLocalLine => 'On-device HarmonyOS has no voice model';
+
+  @override
+  String get harmonyPasswordStorageHelp => 'Saved only on this phone, encrypted by the system keystore';
+
+  @override
+  String get harmonyKeyStorageHelp =>
+      'Saved only on this phone, encrypted by the system keystore. Supports Ed25519, RSA and ECDSA.';
+
+  @override
+  String get harmonyUsageNotSent => 'Usage statistics aren\'t sent on HarmonyOS for now';
+
+  @override
+  String get harmonyVoiceSystemHint => 'Uses the system\'s speech recognition';
+
+  @override
+  String get harmonyVoiceSystemHintChinese => 'Uses the system\'s speech recognition, Chinese only';
+
+  @override
+  String get harmonyVoiceAutoHint =>
+      'Uses DeepSeek when you\'re signed in or have an API key, otherwise the system\'s speech recognition';
+
+  @override
+  String get harmonyVoiceSystemUnavailable => 'The system\'s speech recognition isn\'t available';
+
+  @override
+  String get harmonyNetworkRelayOnly => 'This version goes through the relay, end-to-end encrypted the whole way.';
+
+  @override
+  String get harmonyNetworkFallbackRelayOnly => 'This version only uses the relay';
+
+  @override
+  String get harmonySetupStay => 'Stay on this page while it installs';
+
+  @override
+  String get harmonyLaunchEmbedded => 'Inside the app';
+
+  @override
+  String get harmonyLaunchNodeExited => 'The engine exited';
+
+  @override
+  String get harmonyKwAccent => 'color,colour,accent,palette';
+
+  @override
+  String get harmonyKwPets => 'pet,pets,companion,whale';
+
+  @override
+  String get harmonyKwVoice => 'speech recognition,dictation,microphone,mic,voice';
+
+  @override
+  String get harmonyBackgroundSubtitleLong =>
+      'A running conversation tries to keep going after the app leaves the screen';
+
+  @override
+  String get harmonyBackgroundLocalLong =>
+      'Can request a background task so chats keep running (shown in the notification bar).\n\nIf denied or reclaimed by the system, the chat pauses and tries to resume when you return';
+
+  @override
+  String get harmonyEngineBackgroundHintLong => 'A running conversation tries to keep going after you leave the screen';
+
+  @override
+  String get harmonyAlertsRequirementLong =>
+      'Alerts work while a chat runs in the background, and stop once the system suspends the app';
+
+  @override
+  String get harmonySaveToFile => 'Save to file';
+
+  @override
+  String get harmonySaveChooseLocation => 'Choose where to save';
+
+  @override
+  String get harmonySaving => 'Saving…';
+
+  @override
+  String get harmonySaved => 'Saved';
+
+  @override
+  String get harmonyCommandExportDescription => 'Export this chat’s full history as a ZIP to share or save to a file';
+
+  @override
+  String get harmonySafeEnterTitle => 'Start in Safe mode?';
+
+  @override
+  String get harmonySafeEnterBody =>
+      'Starts with bundled defaults and skips your installed plugins. Your chats and original settings remain untouched.';
+
+  @override
+  String get harmonySafeReopenNote => 'Replies in progress stop, and the app reopens.';
+
+  @override
+  String get harmonyRestoredReopening => 'Restored the last good configuration. The app is reopening';
+
+  @override
+  String harmonySafeRepairPrompt(String what) {
+    return 'My Wenwen.ai has a problem in normal mode ($what). It\'s in Safe mode now, on the default configuration that comes with the app, and my own configuration is untouched. Find the cause, and tell me what you\'d change before changing it.';
+  }
+
+  @override
+  String get harmonyRemindersTitle => 'Alarms and timers';
+
+  @override
+  String get harmonyRemindersCanHint =>
+      'Handled by the system without waking the engine. If the system declines it, the AI will let you know';
+
+  @override
+  String get harmonyRemindersNoBuild => 'This version doesn\'t have system reminders';
+
+  @override
+  String get harmonyRemindersNoDevice => 'This device doesn\'t have system reminders';
+
+  @override
+  String get harmonyReminderSet => 'Reminder set';
+
+  @override
+  String get harmonyReminderRefused =>
+      'System declined the reminder—nothing set (may be at its limit or unavailable here).';
+
+  @override
+  String get harmonyPluginVoiceUnavailable => 'This device can\'t listen for you';
 
   @override
   String get hostDetailsConnectionType => 'Connection type';
@@ -8844,6 +11490,9 @@ class L10nEn extends L10n {
   String get hubSessionNotStarted => 'Not started';
 
   @override
+  String get hubSessionTokenSpeed => 'tokens/sec';
+
+  @override
   String get hubSessionTurnUsage => 'Usage by turn';
 
   @override
@@ -8869,6 +11518,12 @@ class L10nEn extends L10n {
 
   @override
   String get hubTabSubagents => 'Subagents';
+
+  @override
+  String get hubTabJobs => 'Jobs';
+
+  @override
+  String get hubSessionJobs => 'Jobs';
 
   @override
   String get hubPlugins => 'Plugins';
@@ -8998,7 +11653,7 @@ class L10nEn extends L10n {
   String get hubPluginDetails => 'Plugin details';
 
   @override
-  String get hubPluginFeatured => 'Featured on dshfind';
+  String get hubPluginFeatured => 'Featured on Plugin Hub';
 
   @override
   String get hubPluginWebOnly => 'Web only';
@@ -9363,6 +12018,395 @@ class L10nEn extends L10n {
   String get hubQuickPanelItemsNone => 'Nothing chosen: a left swipe won\'t open it';
 
   @override
+  String get iosSaveToFiles => 'Save to Files';
+
+  @override
+  String get iosFilesFolderHint => 'Wenwen.ai folder in the Files app';
+
+  @override
+  String get iosSavingToFiles => 'Saving to Files…';
+
+  @override
+  String get iosCommandExportDescription => 'Export this chat’s full history as a ZIP to share or save to Files';
+
+  @override
+  String get iosEnableBanners => 'Turn on Banners in Settings if they don’t appear';
+
+  @override
+  String get iosNotificationSettingsFailed =>
+      'Couldn’t open system settings. Turn on notifications in Settings → Wenwen.ai → Notifications.';
+
+  @override
+  String get iosVoiceSystemHint => 'Use the system’s speech recognition';
+
+  @override
+  String get iosVoiceAllowSystem => 'Allow speech recognition in Settings';
+
+  @override
+  String get iosPluginsPermissionLocalThirdParty =>
+      'Runs with Wenwen.ai\'s permissions: can read/write files, run commands, and read API keys outside the sandbox.\n\nThird-party; not reviewed by DSH.';
+
+  @override
+  String get iosPluginsPermissionLocalTrusted =>
+      'Runs with Wenwen.ai\'s permissions: can read/write files, run commands, and read API keys outside the sandbox.\n\nOnly install plugins you trust.';
+
+  @override
+  String get iosIconChanged => 'Icon changed';
+
+  @override
+  String get iosPhotosDenied => 'Couldn’t save. Photos access is off.';
+
+  @override
+  String get iosRelocationOriginUnavailable =>
+      'Found older chats, but their original location is missing. Your data is safe, though they can\'t resume yet.';
+
+  @override
+  String get iosRelocationSessionIsolated =>
+      'Some chats couldn\'t migrate and were set aside with their files and error info. Export them in Diagnostics to report.';
+
+  @override
+  String get iosAccessSubtitle => 'What each feature needs from iOS';
+
+  @override
+  String get iosLinuxTitle => 'Linux environment';
+
+  @override
+  String get iosLinuxIntro =>
+      'After install and a local engine restart, regular commands run in Linux (add Python etc. with apk).\n\nSystem changes still need approval; app access stays limited to workspaces and temp files.';
+
+  @override
+  String get iosLinuxInstall => 'Install the Linux environment';
+
+  @override
+  String get iosLinuxDownloadSize => 'About 4 MB';
+
+  @override
+  String get iosLinuxDownloading => 'Downloading';
+
+  @override
+  String get iosLinuxVerifying => 'Checking';
+
+  @override
+  String get iosLinuxExtracting => 'Unpacking';
+
+  @override
+  String get iosLinuxFinishing => 'Finishing';
+
+  @override
+  String get iosLinuxSystem => 'System';
+
+  @override
+  String get iosLinuxStorage => 'Storage used';
+
+  @override
+  String get iosLinuxUninstall => 'Uninstall the Linux environment';
+
+  @override
+  String get iosLinuxUninstallBody =>
+      'Deletes the Linux environment and everything installed in it. Workspace files stay safe.';
+
+  @override
+  String get iosLinuxUninstallConfirm => 'Uninstall';
+
+  @override
+  String get iosLinuxUninstalling => 'Uninstalling…';
+
+  @override
+  String get iosLinuxRestartEngine => 'Installed. Restart the engine on this phone for commands to use it.';
+
+  @override
+  String get iosLinuxErrorNetwork => 'The download didn\'t work. Check the connection and try again.';
+
+  @override
+  String get iosLinuxErrorDamaged => 'The download was incomplete and has been discarded. Try again.';
+
+  @override
+  String get iosLinuxErrorNoSpace => 'There isn\'t enough storage on this phone.';
+
+  @override
+  String get iosLinuxErrorInUse => 'The Linux environment is in use. Reopen the app to uninstall it.';
+
+  @override
+  String get iosLinuxErrorOther => 'That didn\'t finish. Try again.';
+
+  @override
+  String get iosLinuxState => 'Status';
+
+  @override
+  String get iosLinuxStatePaused => 'Paused';
+
+  @override
+  String get iosLinuxSuspendedBody =>
+      'A Linux command was still running when the app last closed and may have caused a crash.\n\nLinux is paused to prevent repeat crashes (everything else works normally). Re-enable anytime.';
+
+  @override
+  String get iosLinuxResume => 'Turn Linux back on';
+
+  @override
+  String get iosLinuxResumed => 'Turned back on. Restart the local engine for commands to use it.';
+
+  @override
+  String get iosLinuxErrorBusy => 'Linux is still in use. Try again once the command stops, or reopen the app.';
+
+  @override
+  String get iosPhoneLinkTitle => 'On-device connection';
+
+  @override
+  String get iosPhoneLinkIntro =>
+      'Reads the screen, taps, and types via this iPhone\'s developer services—no computer needed. Turn on Developer Mode and connect LocalDevVPN first.\n\nApprove each task once for up to 30 minutes; pause anytime.';
+
+  @override
+  String get iosPhoneLinkUnavailable => 'Needs iOS 17 or later.';
+
+  @override
+  String get iosPhoneLinkStepPairing => 'Import a pairing record';
+
+  @override
+  String get iosPhoneLinkPairingHint => 'A remote pairing file (.plist) made on a Mac or Windows computer';
+
+  @override
+  String get iosPhoneLinkPairingDevice => 'Kept on this phone';
+
+  @override
+  String get iosPhoneLinkPairingSession => 'This time only, cleared when the app quits';
+
+  @override
+  String get iosPhoneLinkPairingLocked => 'The saved record can be read once the phone is unlocked';
+
+  @override
+  String get iosPhoneLinkPairingUnreadable => 'The saved record can\'t be read. Import it again.';
+
+  @override
+  String get iosPhoneLinkImport => 'Import';
+
+  @override
+  String get iosPhoneLinkReplace => 'Replace';
+
+  @override
+  String get iosPhoneLinkLegacy => 'A pairing file from an earlier version was found';
+
+  @override
+  String get iosPhoneLinkLegacyHint =>
+      'Moving it saves it the way you choose, then deletes the old file. It isn\'t used until then.';
+
+  @override
+  String get iosPhoneLinkMigrate => 'Move';
+
+  @override
+  String get iosPhoneLinkStepEnable => 'Turn on the developer connection';
+
+  @override
+  String get iosPhoneLinkEnableHint => 'Off by default. Turning it off stops any phone task at once.';
+
+  @override
+  String get iosPhoneLinkStepCheck => 'Check the connection';
+
+  @override
+  String get iosPhoneLinkCheckHint => 'Confirms the VPN, pairing and developer services all work';
+
+  @override
+  String get iosPhoneLinkCheck => 'Check';
+
+  @override
+  String get iosPhoneLinkChecked => 'The connection works';
+
+  @override
+  String get iosPhoneLinkReadOnly =>
+      'Connected for screen reading and opening apps; tapping, scrolling and typing need XCTest enhancement';
+
+  @override
+  String get iosPhoneLinkErrorServices =>
+      'Developer services don\'t support this CoreDevice connection (redownloading may not help if mounted).\n\nUse XCTest enhancement or take over manually.';
+
+  @override
+  String get iosPhoneLinkDdi => 'Developer disk image';
+
+  @override
+  String get iosPhoneLinkDdiHint =>
+      'Needed for some features (~17 MB). Downloaded from the third-party DeveloperDiskImage mirror (not Apple), verified by fixed hash, then personalized for this iPhone by Apple.';
+
+  @override
+  String get iosPhoneLinkDdiPrepare => 'Prepare';
+
+  @override
+  String get iosPhoneLinkDdiMounted => 'Mounted';
+
+  @override
+  String get iosPhoneLinkWorking => 'Working…';
+
+  @override
+  String iosPhoneLinkDownloading(String done, String total) {
+    return 'Downloading $done of $total';
+  }
+
+  @override
+  String get iosPhoneLinkClear => 'Clear the pairing record';
+
+  @override
+  String get iosPhoneLinkClearHint =>
+      'Also turns the developer connection off. Copies on your computer or in Files are yours to delete.';
+
+  @override
+  String get iosPhoneLinkClearConfirm => 'Clear the pairing record?';
+
+  @override
+  String get iosPhoneLinkEnhanceTitle => 'Optional';
+
+  @override
+  String get iosPhoneLinkXctest => 'XCTest enhancement';
+
+  @override
+  String get iosPhoneLinkXctestHint =>
+      'Needs PhoneRunner installed and signed separately to read UI elements; uses on-device connection when off.\n\nSome apps may require re-login or refuse.';
+
+  @override
+  String get iosPhoneLinkClipboardTitle => 'Restore your clipboard';
+
+  @override
+  String get iosPhoneLinkClipboardHint =>
+      'Typing temporarily used the clipboard. Confirm the other app finished or cancelled pasting before restoring.';
+
+  @override
+  String get iosPhoneLinkClipboardRestore => 'Restore';
+
+  @override
+  String get iosPhoneLinkClipboardOverwrite => 'Restore anyway, replacing what is there now';
+
+  @override
+  String get iosPhoneLinkClipboardDiscard => 'Discard the saved clipboard';
+
+  @override
+  String get iosPhoneLinkErrorBusy =>
+      'Another setup step is still running. Return to “On-device connection”, tap Cancel, confirm LocalDevVPN is connected, and check again.';
+
+  @override
+  String get iosPhoneLinkErrorForeground => 'Do this with the app open and the phone unlocked.';
+
+  @override
+  String get iosPhoneLinkErrorPairingInvalid => 'This file isn\'t a usable remote pairing record.';
+
+  @override
+  String get iosPhoneLinkErrorStorage => 'Save failed: “Kept on this phone” requires a device passcode.';
+
+  @override
+  String get iosPhoneLinkErrorPairingRequired => 'Import a pairing record first.';
+
+  @override
+  String get iosPhoneLinkErrorTunnel =>
+      'Can\'t reach on-device services. Confirm LocalDevVPN is connected and Developer Mode is on, then check again.';
+
+  @override
+  String get iosSpeechCallEndNoRecognizer =>
+      'No speech recognizer available: sign in to DeepSeek, add an API key, or set up another cloud recognizer.\n\nLocal voice model downloads aren\'t available on iOS yet.';
+
+  @override
+  String get iosSpeechCallEndNoRecognizerSignedIn =>
+      'This connection can\'t use your signed-in account for call audio (e.g., via Wenwen.ai Remote).\n\nAdd a DeepSeek API key or another cloud recognizer (local voice models aren\'t available on iOS yet).';
+
+  @override
+  String get iosPhoneLinkErrorPairingRejected =>
+      'The phone didn\'t accept this pairing record. Make a new one and import it.';
+
+  @override
+  String get iosPhoneLinkErrorDdiNeeded => 'The developer disk image needs preparing first.';
+
+  @override
+  String get iosPhoneLinkErrorDdiDownload => 'The download didn\'t work. Check the network and try again.';
+
+  @override
+  String get iosPhoneLinkErrorDdiIntegrity => 'The downloaded image failed its check and was thrown away.';
+
+  @override
+  String get iosPhoneLinkErrorDdiUnsupported => 'There\'s no image for this phone\'s model or iOS version.';
+
+  @override
+  String get iosPhoneLinkErrorDdiMount => 'Mounting didn\'t work. An image already in use isn\'t replaced.';
+
+  @override
+  String get iosPhoneLinkErrorClipboardChanged => 'Something else was copied since, so it wasn\'t restored.';
+
+  @override
+  String get iosPhoneLinkFaulted => 'The last connection didn\'t confirm it closed';
+
+  @override
+  String get iosPhoneLinkFaultedHint =>
+      'New connections are paused so two sessions never control the phone at once.\n\nThis clears once the previous session closes; if it stays stuck, force-quit and reopen the app.';
+
+  @override
+  String iosPhoneLinkErrorOther(String code) {
+    return 'Didn\'t finish ($code).';
+  }
+
+  @override
+  String get iosPetPipTitle => 'Pet picture-in-picture';
+
+  @override
+  String get iosPetPipHint =>
+      'Optional pet window to help keep the app alive in the background. Phone control uses system continued tasks and doesn\'t require PiP or a pet.';
+
+  @override
+  String get iosPetPipRequired => 'Optional, off by default';
+
+  @override
+  String get iosPetPipReady => 'Ready; it appears when a phone task starts';
+
+  @override
+  String get iosPetPipKeepingAlive => 'Keeping the app running in the background';
+
+  @override
+  String get iosPetPipAlways => 'Keep it after tasks end';
+
+  @override
+  String get iosPetPipStart => 'Start picture-in-picture';
+
+  @override
+  String get iosPetPipStartHint => 'If picture-in-picture didn\'t appear on its own, open it here';
+
+  @override
+  String get iosPetPipPaused => 'The phone task was paused from picture-in-picture';
+
+  @override
+  String get iosPetPipReview => 'Resume or stop';
+
+  @override
+  String get iosPetPipResume => 'Resume';
+
+  @override
+  String get iosPetPipChoosePet => 'Choose';
+
+  @override
+  String get iosPetPipErrorNoPet => 'Choose a pet first';
+
+  @override
+  String get iosPetPipErrorUnsupported => 'This phone doesn\'t support picture-in-picture';
+
+  @override
+  String get iosPetPipErrorLocked => 'Picture-in-picture stopped when the phone locked';
+
+  @override
+  String get iosPetPipErrorAudio => 'Picture-in-picture stopped while recording, a call or other audio took over';
+
+  @override
+  String get iosPetPipErrorPack => 'This pet\'s artwork has a problem. Try another one.';
+
+  @override
+  String get iosPetPipErrorStart => 'Picture-in-picture couldn\'t open';
+
+  @override
+  String get iosPetPipErrorClosed => 'Picture-in-picture was closed';
+
+  @override
+  String iosPetPipErrorOther(String code) {
+    return 'Picture-in-picture stopped ($code)';
+  }
+
+  @override
+  String get iosPetPipChoosePetHint => 'Pick one in pet settings';
+
+  @override
+  String get iosPetPipReopen => 'Get picture-in-picture ready again';
+
+  @override
   String get launchScreenTitle => 'Launch screen';
 
   @override
@@ -9381,6 +12425,9 @@ class L10nEn extends L10n {
   String get launchFitCenter => 'Center';
 
   @override
+  String get launchFrame => 'Reposition';
+
+  @override
   String get launchBackground => 'Background';
 
   @override
@@ -9394,6 +12441,12 @@ class L10nEn extends L10n {
 
   @override
   String get launchBackdropBlack => 'Black';
+
+  @override
+  String get launchSound => 'Play sound';
+
+  @override
+  String get launchSoundHint => 'The video\'s own sound; quiet when your phone is on silent or vibrate';
 
   @override
   String get launchReplace => 'Replace picture or video';
@@ -9475,10 +12528,155 @@ class L10nEn extends L10n {
   String get iconShortcutFailed => 'Couldn’t add it. Try again later.';
 
   @override
-  String get searchKwLaunchScreen => 'splash,startup,launch animation,opening screen';
+  String get searchKwLaunchScreen => 'splash,startup,launch animation,opening screen,launch sound,launch video';
 
   @override
   String get searchKwIconShortcut => 'shortcut,custom icon,home screen picture';
+
+  @override
+  String get linuxTitle => 'Linux environment';
+
+  @override
+  String get linuxSubtitle => 'Run gh, Python, git and other command-line tools on this phone';
+
+  @override
+  String get linuxSwitch => 'Turn on Linux';
+
+  @override
+  String get linuxStatus => 'Status';
+
+  @override
+  String get linuxFirstHint =>
+      'First start downloads a ~3.5 MB base system (1–2 min). After that, it starts in seconds.';
+
+  @override
+  String get linuxMemoryNote =>
+      'Uses ~100 MB+ extra memory while on. Turning it off frees that memory, and you\'ll need to reopen the app to turn it back on.';
+
+  @override
+  String get linuxStateOn => 'On';
+
+  @override
+  String get linuxStateOff => 'Off';
+
+  @override
+  String get linuxStateInstalling => 'Getting ready';
+
+  @override
+  String get linuxStateStopping => 'Turning off';
+
+  @override
+  String get linuxStateFailed => 'Failed';
+
+  @override
+  String get linuxStateUnavailable => 'Unavailable';
+
+  @override
+  String get linuxStageDownload => 'Downloading the base system';
+
+  @override
+  String get linuxStageDisk => 'Preparing disks';
+
+  @override
+  String get linuxStageBoot => 'Starting';
+
+  @override
+  String get linuxStageTools => 'Installing tools';
+
+  @override
+  String get linuxEngineOffline => 'The on-device engine isn’t running. Start it, then turn Linux on.';
+
+  @override
+  String get linuxRequestFailed => 'Couldn’t reach the engine. Try again in a moment.';
+
+  @override
+  String get linuxRestartRequired => 'Linux has stopped. Reopen the app to turn it on again.';
+
+  @override
+  String get linuxReopenApp => 'Reopen app';
+
+  @override
+  String get linuxReopenFailed => 'Couldn\'t reopen the app. Quit it and open it again.';
+
+  @override
+  String linuxErrorWithCode(String code) {
+    return 'Couldn’t turn on: $code';
+  }
+
+  @override
+  String get linuxReinstall => 'Reinstall Linux';
+
+  @override
+  String get linuxReinstallHint => 'Deletes everything inside Linux; turning it on again installs it fresh';
+
+  @override
+  String get linuxReinstallAfterRestart =>
+      'Linux has already run in this session. Quit and reopen the app to reinstall';
+
+  @override
+  String get linuxReinstallTitle => 'Reinstall Linux?';
+
+  @override
+  String get linuxReinstallBody =>
+      'Clears everything inside Linux: installed software, Python packages, Linux-only files, and signed-in accounts (like gh). Chat workspace files stay safe.\n\nThe switch stays off; turning it on again downloads a fresh copy.';
+
+  @override
+  String linuxRetainedRefused(String code) {
+    return 'Existing Linux data is no longer compatible (often after an app update) and won’t be overwritten automatically. Tap “Reinstall Linux” to clear it, then turn Linux on again. ($code)';
+  }
+
+  @override
+  String get linuxReinstallRestart =>
+      'Linux has already run in this session, so its files may still be in use. Quit and reopen the app, then tap “Reinstall Linux”.';
+
+  @override
+  String linuxReinstallFailed(String code) {
+    return 'Couldn’t reinstall: $code';
+  }
+
+  @override
+  String get linuxProxyTitle => 'Network proxy';
+
+  @override
+  String get linuxProxyFooter =>
+      'Applies only to commands inside Linux. Gitee, Huawei Cloud and other mirrors in China always connect directly.';
+
+  @override
+  String get linuxProxyMode => 'Mode';
+
+  @override
+  String get linuxProxyInherit => 'Same as app';
+
+  @override
+  String get linuxProxyDirect => 'No proxy';
+
+  @override
+  String get linuxProxyManual => 'Manual';
+
+  @override
+  String get linuxProxyHttp => 'HTTP proxy';
+
+  @override
+  String get linuxProxyHttps => 'HTTPS proxy';
+
+  @override
+  String get linuxProxyNoProxy => 'Bypass for';
+
+  @override
+  String get linuxProxyUnset => 'Not set';
+
+  @override
+  String get linuxProxySameAsHttp => 'Same as HTTP';
+
+  @override
+  String get linuxProxyLoopbackNote => '127.0.0.1 means this phone, not your computer.';
+
+  @override
+  String get linuxProxyUrlInvalid =>
+      'Enter an address starting with http:// or https://, such as http://127.0.0.1:7890';
+
+  @override
+  String get searchKwLinux => 'Linux,terminal,command line,virtual machine,gh,GitHub CLI,python,pip,proxy';
 
   @override
   String get liveThinking => 'Thinking';
@@ -9547,21 +12745,40 @@ class L10nEn extends L10n {
 
   @override
   String get liveSettingsSubtitle =>
-      'While Wenwen.ai works, waits on you or controls the phone: in the status bar chip and on the lock screen, and in the island on phones that have one';
+      'Show progress in the status bar, lock screen, or island while Wenwen.ai works, waits on you, or controls the phone';
 
   @override
   String get liveSettingsFooter =>
-      'Android 16 Live Updates. Shown on Xiaomi HyperOS 3.1+, OPPO / OnePlus ColorOS 16, Honor MagicOS 10 and Pixel; vivo\'s Atomic Island and Samsung\'s Now Bar are open only to apps the maker partners with.';
+      'Uses Android 16 Live Updates. Supported on Xiaomi HyperOS 3.1+, OPPO/OnePlus ColorOS 16, Honor MagicOS 10, and Pixel. vivo Atomic Island and Samsung Now Bar currently require vendor partnerships.';
 
   @override
-  String get liveUnsupported => 'This phone\'s system doesn\'t support live activities yet';
+  String get liveUnsupported => 'Not supported on this system';
 
   @override
-  String get liveBlockedTitle => 'Live activities are off for Wenwen.ai';
+  String get liveBlockedTitle => 'Live Activities are off';
 
   @override
   String get liveBlockedText =>
-      'Turn on live activities for Wenwen.ai in system settings (some phones call it “Show on Live Alerts”)';
+      'Enable Live Activities for Wenwen.ai in system settings (called “Live Alerts” on some phones).';
+
+  @override
+  String get liveStop => 'Stop';
+
+  @override
+  String get liveStale => 'Not updating · open the app';
+
+  @override
+  String get liveIosSubtitle => 'Show your pet, progress, and timer on the Dynamic Island and lock screen';
+
+  @override
+  String get liveIosFooter =>
+      'Requires iOS 16.2+ (Dynamic Island or lock screen; titles stay hidden on lock screen). iOS 17+ lets you stop a turn from the card; suspended apps show “Not updating”.';
+
+  @override
+  String get liveIosUnsupported => 'Needs iOS 16.2 or later';
+
+  @override
+  String get liveIosBlockedText => 'Turn on Live Activities in Settings → Wenwen.ai';
 
   @override
   String get localeTitle => 'Language';
@@ -9598,6 +12815,12 @@ class L10nEn extends L10n {
 
   @override
   String get localEnvRemoteDetail => 'Connect to Wenwen.ai on a computer or server';
+
+  @override
+  String get localEnvUnavailable => 'Wenwen.ai can\'t run on this device yet';
+
+  @override
+  String get localEnvUnsupported => 'Not supported';
 
   @override
   String get localEnvRecommended => 'Recommended';
@@ -9651,6 +12874,70 @@ class L10nEn extends L10n {
 
   @override
   String get localEnvSignInInstallFirst => 'Install it to sign in';
+
+  @override
+  String get engineStartReopensApp =>
+      'The engine starts once each time the app opens, so starting it again reopens the app.';
+
+  @override
+  String get engineReopenFailed => 'The engine needs the app reopened before it can start again. Please reopen it.';
+
+  @override
+  String get engineCapShell => 'Command line';
+
+  @override
+  String engineCapShellBuiltin(int count) {
+    return '$count built-in commands';
+  }
+
+  @override
+  String get engineCapShellSystem => 'System';
+
+  @override
+  String get engineCapNodeScripts => 'Node scripts';
+
+  @override
+  String get engineCapMarket => 'Market plugins';
+
+  @override
+  String get engineCapBackground => 'In the background';
+
+  @override
+  String get engineCapMayFreeze => 'May be paused by the system';
+
+  @override
+  String get engineCapKeepsRunning => 'Keeps running';
+
+  @override
+  String get engineCapYes => 'Available';
+
+  @override
+  String get engineCapNone => 'Unavailable';
+
+  @override
+  String get marketInstallRefused => 'This engine can\'t install market plugins';
+
+  @override
+  String get localEnvChooseUseTitle => 'How will you use Wenwen.ai?';
+
+  @override
+  String get localEnvTavernTitle => 'Chat with characters';
+
+  @override
+  String get localEnvTavernDetail => 'Import chat history & character cards · No install';
+
+  @override
+  String get marketDisclaimerTitle => 'Plugin marketplace risks and disclaimer';
+
+  @override
+  String get marketDisclaimerBody =>
+      'Third-party plugins are submitted and maintained by their developers. Being listed or passing automated checks is not an official Wenwen.ai endorsement or a guarantee of security, privacy, or compatibility. External links, promotions, and paid services within plugins are not official Wenwen.ai services.\n\nPlugins may connect to the internet, load remote content, or read, change, and transmit data within the permissions they run with. Before installing or updating, check the developer, source, permissions, and privacy information. Do not share passwords, API keys, or other sensitive information with untrusted plugins, or sign in or pay through unfamiliar links.\n\nThird-party developers are responsible for their plugins and services as required by law. This disclaimer does not limit your legal rights or exclude any liability Wenwen.ai has under applicable law. If something looks wrong, disable the plugin and report its name, version, and what happened through the project’s feedback channels. Do not include keys or unredacted logs.';
+
+  @override
+  String get marketDisclaimerLeave => 'Not now';
+
+  @override
+  String get marketDisclaimerAccept => 'I’ve read this. Continue';
 
   @override
   String get marketSectionOfficial => 'Official';
@@ -10294,11 +13581,11 @@ class L10nEn extends L10n {
 
   @override
   String get mediaConfigKeyNote =>
-      'Key presence is reported by the host. Saving a key does not verify authentication or model access.';
+      'Key status comes from the host. Saving doesn\'t verify your credentials or model access.';
 
   @override
   String mediaConfigConsumers(String services) {
-    return 'Media services using this key: $services. Changing or removing it affects all of them; other host integrations may also use it.';
+    return 'Used by: $services. Changing or removing this key affects them all, and other host integrations may use it too.';
   }
 
   @override
@@ -10306,7 +13593,7 @@ class L10nEn extends L10n {
 
   @override
   String get mediaConfigCheckNote =>
-      'Local snapshot only; no provider request or generation charge. Does not verify the key, connectivity, balance, model access, or region. The host remains the authority on accepted settings.';
+      'Checks your local config only—no network calls or charges.\n\nDoesn\'t verify keys, connectivity, balance, model access, or region; the host has the final say.';
 
   @override
   String get mediaConfigCheckReady => 'No local configuration issues found';
@@ -10316,32 +13603,32 @@ class L10nEn extends L10n {
 
   @override
   String get mediaConfigCheckModels =>
-      'No selected models, or some selected models are missing or use a different protocol.';
+      'No models selected, or some are missing from the catalog or use another protocol.';
 
   @override
   String get mediaConfigCheckDisabled => 'This service is switched off.';
 
   @override
   String get mediaConfigUrlInvalid =>
-      'Enter an HTTPS API root with a host, without credentials, query, fragment, or whitespace.';
+      'Enter an HTTPS API root with a host—no credentials, query params, fragments, or spaces.';
 
   @override
   String get mediaConfigUrlEndpoint =>
-      'This looks like a request endpoint. Enter the API root instead; the host appends the request path.';
+      'This looks like a full endpoint. Enter just the API root—the host appends the rest.';
 
   @override
-  String get mediaConfigUrlRoot => 'This protocol needs the origin only (https://host), without an API path.';
+  String get mediaConfigUrlRoot => 'This protocol only needs the origin (https://host), with no API path.';
 
   @override
   String get mediaConfigUrlHint =>
-      'Enter the API root, not a generation endpoint. OpenAI-compatible roots keep their prefix (for example /v1).';
+      'Enter the API root, not a generation endpoint. Keep the prefix for OpenAI-compatible APIs (e.g. /v1).';
 
   @override
   String get mediaConfigPreview => 'Create request preview';
 
   @override
   String get mediaConfigPreviewNote =>
-      'Generation/create request only; edits and status requests may use different paths. Preview is not proof of connectivity or host acceptance.';
+      'Shows the create/generate request only (edits and status checks may use other paths). Doesn\'t confirm connectivity or host acceptance.';
 
   @override
   String get mediaConfigPreviewUnavailable => 'Request path unavailable in this host catalogue.';
@@ -10351,7 +13638,7 @@ class L10nEn extends L10n {
 
   @override
   String mediaConfigTargetBody(String before, String after) {
-    return 'Target changes from $before to $after. Future requests may send the referenced key to the new target. Only continue if you trust it. The host still validates the change.';
+    return 'Target will change from $before to $after, and future requests may send your key there.\n\nOnly continue if you trust it; the host still validates this change.';
   }
 
   @override
@@ -10362,6 +13649,10 @@ class L10nEn extends L10n {
 
   @override
   String get mediaVideoCannotPlay => 'This video could not be played here. Retry or open it in another app.';
+
+  @override
+  String get mediaVideoUnsupported =>
+      'In-app video playback is not available in this build. Save the video or open it in another app.';
 
   @override
   String get mediaVideoPlay => 'Play';
@@ -10388,6 +13679,27 @@ class L10nEn extends L10n {
   String mediaSavedFilesCount(int count) {
     return 'Saved $count files to gallery';
   }
+
+  @override
+  String get modeSheetTitle => 'Mode';
+
+  @override
+  String get modeKeyTooltip => 'Switch mode';
+
+  @override
+  String get modeWork => 'Work';
+
+  @override
+  String get modeWorkSubtitle => 'Get things done with Wenwen.ai';
+
+  @override
+  String get modeCompanionShort => 'Companion';
+
+  @override
+  String get modeTavernSubtitle => 'Import a character card and start a story';
+
+  @override
+  String get modeStartup => 'Open on launch';
 
   @override
   String get nearbyThisChat => 'This chat';
@@ -10478,6 +13790,16 @@ class L10nEn extends L10n {
   @override
   String get performanceRefreshHint =>
       'Auto: fastest while drawing, handed back when still; System: the system decides.';
+
+  @override
+  String get performanceRefreshHintOhos =>
+      'Auto: fastest while things move, handed back when still; Max: always fastest, more battery and heat; System: asks for nothing extra.';
+
+  @override
+  String get performanceFrameCache => 'Frame cache';
+
+  @override
+  String get performanceFrameCacheHint => 'Smoother, with slightly more touch delay';
 
   @override
   String get searchKwRefreshRate => 'refresh rate high refresh 120Hz 90Hz smooth';
@@ -10629,7 +13951,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneResetAlsoDeletes =>
-      'Anything else in the home folder (/root) goes too, including files in your workspaces, AGENTS.md and data that plugins store themselves, such as memories.';
+      'Everything else in /root is deleted too—workspace files, AGENTS.md, and plugin data (such as memories).';
 
   @override
   String get phoneEngineKeepUiSkills => 'Keep interface settings and skills';
@@ -10674,7 +13996,7 @@ class L10nEn extends L10n {
   String get phoneEngineError => 'Something went wrong';
 
   @override
-  String get phoneEngineRuntimeCorrupt => 'The bundled runtime is damaged. Reinstall Wenwen.ai.';
+  String get phoneEngineRuntimeCorrupt => 'The bundled runtime is damaged. Reinstall DSH.';
 
   @override
   String get phoneEngineExited => 'The engine quit unexpectedly';
@@ -10683,10 +14005,10 @@ class L10nEn extends L10n {
   String get phoneEngineRuntimeMissing => 'The runtime isn’t installed yet';
 
   @override
-  String get phoneEngineSafeUnsupported => 'This runtime doesn’t support Safe mode. Update Wenwen.ai.';
+  String get phoneEngineSafeUnsupported => 'This runtime doesn’t support Safe mode. Update DSH.';
 
   @override
-  String get phoneEngineRuntimeIncomplete => 'The bundled runtime is incomplete. Reinstall Wenwen.ai.';
+  String get phoneEngineRuntimeIncomplete => 'The bundled runtime is incomplete. Reinstall DSH.';
 
   @override
   String get phoneLogEmpty => 'No logs yet';
@@ -10839,6 +14161,39 @@ class L10nEn extends L10n {
   String get phoneAppRulesPackageHint => 'Find it in Settings → Apps → App info';
 
   @override
+  String get phoneAlwaysAllowTitle => 'Always allow';
+
+  @override
+  String get phoneAlwaysAllowOff => 'Off';
+
+  @override
+  String phoneAlwaysAllowCount(int count) {
+    return '$count apps allowed';
+  }
+
+  @override
+  String get phoneAlwaysAllowSwitchHint => 'Send content to the apps you pick without asking';
+
+  @override
+  String get phoneAlwaysAllowWarning =>
+      'Once on, Wenwen.ai sends content to these apps without asking—and sent items can’t be undone.';
+
+  @override
+  String get phoneAlwaysAllowConfirm => 'Turn on';
+
+  @override
+  String get phoneAlwaysAllowAdd => 'Add app';
+
+  @override
+  String get phoneAlwaysAllowEmpty => 'No apps allowed yet';
+
+  @override
+  String get phoneAlwaysAllowRemove => 'Remove';
+
+  @override
+  String get phoneAlwaysAllowSaveFailed => 'Couldn’t save';
+
+  @override
   String get phoneDndRequiresAndroid => 'Requires Android 14 or later';
 
   @override
@@ -10858,7 +14213,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneDndShizukuPermissionFailed =>
-      'Permission not granted. Allow Wenwen.ai in Shizuku’s “Application management”.';
+      'Not authorized. Allow Wenwen.ai in Shizuku’s “Application management”.';
 
   @override
   String get phoneDndPairedConnect => 'Paired. Tap “Connect”.';
@@ -10891,7 +14246,7 @@ class L10nEn extends L10n {
   String get phoneDndDirectAdb => 'Direct ADB';
 
   @override
-  String get phoneDndChannels => 'Channel';
+  String get phoneDndChannels => 'Connection';
 
   @override
   String get phoneDndShizukuFor => 'Phones with the Shizuku app';
@@ -10943,17 +14298,17 @@ class L10nEn extends L10n {
 
   @override
   String get phoneDndSuiMissing =>
-      'Sui wasn’t found. Install the Sui module in Magisk or KernelSU, restart the phone, then come back.';
+      'Sui not detected. Install the Sui module in Magisk or KernelSU, reboot, and come back.';
 
   @override
   String get phoneDndSuiRunning => 'Sui interface available';
 
   @override
   String get phoneDndSuiStopped =>
-      'The Sui interface isn’t available. Check that the Sui module is enabled, restart the phone and try again.';
+      'Sui interface unavailable. Check that the Sui module is enabled, reboot, and retry.';
 
   @override
-  String get phoneDndSuiAllSet => 'Sui is ready.';
+  String get phoneDndSuiAllSet => 'Sui is running and authorized. Connect the background screen next.';
 
   @override
   String get phoneDndSuiPermissionFailed =>
@@ -10964,25 +14319,23 @@ class L10nEn extends L10n {
 
   @override
   String get phoneDndRootConnected =>
-      'Root is connected. If it drops, choose it here again; Wenwen.ai asks for root on its own only with “Keep root channel” on above.';
+      'Root connected. If it drops, select it here again—or enable “Keep root channel” under More settings for automatic re-requests.';
 
   @override
-  String get phoneDndRootConnectedKept =>
-      'Root is connected. If it drops, Wenwen.ai asks your root manager again on its own.';
+  String get phoneDndRootConnectedKept => 'Root connected. If it drops, Wenwen.ai requests it again automatically.';
 
   @override
   String get phoneDndRootRetry => 'Ask for root again';
 
   @override
-  String get phoneDndInstallShizuku =>
-      'Install Shizuku first (free and open source). If you use tools like Ice Box or Brevent, you may already have it.';
+  String get phoneDndInstallShizuku => 'Install Shizuku first (free and open source).';
 
   @override
   String get phoneDndOpenShizukuSite => 'Open Shizuku website';
 
   @override
   String get phoneDndStartShizuku =>
-      'Open Shizuku and follow “Start via Wireless debugging” (requires Wi-Fi). This page refreshes when you return.';
+      'Open Shizuku on Wi-Fi and follow “Start via Wireless debugging”. This page refreshes when you return.';
 
   @override
   String get phoneDndGrantShizukuHint => 'Shizuku is running. Allow Wenwen.ai to use it next.';
@@ -10991,7 +14344,7 @@ class L10nEn extends L10n {
   String get phoneDndGrantShizuku => 'Allow Wenwen.ai';
 
   @override
-  String get phoneDndShizukuAllSet => 'Shizuku is ready.';
+  String get phoneDndShizukuAllSet => 'Shizuku is running and authorized. Connect the background screen next.';
 
   @override
   String get phoneDndShizukuInstalled => 'Shizuku installed';
@@ -11017,22 +14370,22 @@ class L10nEn extends L10n {
 
   @override
   String get phoneDndDeveloperOptionsStep =>
-      'Turn on Developer options: tap “Build number” 7 times in “About phone”. On Xiaomi, tap “OS version” in “My device → Detailed info and specs”; on vivo, tap “Software version”.';
+      'Enable Developer options: tap “Build number” 7 times in “About phone”.\n\nOn Xiaomi, tap “OS version” in “My device → Detailed info and specs”; on vivo, tap “Software version”.';
 
   @override
   String get phoneDndWirelessDebuggingStep =>
-      'Turn on “Wireless debugging” in Developer options while connected to Wi-Fi. Developer options is usually in “System” or “Additional settings”.';
+      'On Wi-Fi, turn on “Wireless debugging” in Developer options (usually under “System” or “Additional settings”).';
 
   @override
   String get phoneDndStartPairingStep => 'Return here and tap “Start pairing”. Wenwen.ai sends a notification.';
 
   @override
   String get phoneDndGetPairingCodeStep =>
-      'In “Wireless debugging”, tap “Pair device with pairing code” to see a 6-digit code.';
+      'In “Wireless debugging”, tap “Pair device with pairing code” to get the 6-digit code.';
 
   @override
   String get phoneDndEnterPairingCodeStep =>
-      'Pull down notifications and enter the code in Wenwen.ai’s notification. Once paired, tap “Connect”.';
+      'Enter the code in Wenwen.ai’s notification, then tap “Connect” once paired.';
 
   @override
   String get phoneDndStartPairing => 'Start pairing';
@@ -11081,7 +14434,7 @@ class L10nEn extends L10n {
   String get phoneConfirmAskHint => 'Asks before entering a new app, sending, deleting or paying';
 
   @override
-  String get phoneConfirmTaskHint => 'Asks once per task';
+  String get phoneConfirmTaskHint => 'Asks once this round';
 
   @override
   String get phoneConfirmAlwaysHint => 'Acts without asking';
@@ -11136,7 +14489,23 @@ class L10nEn extends L10n {
   String get phoneControlFloatingBarHint => 'Pause or stop from the floating bar';
 
   @override
-  String get phoneControlAdvanced => 'Advanced';
+  String get phoneControlAdvanced => 'More settings';
+
+  @override
+  String get phoneDndMoreChannels => 'More connections (Root / Sui)';
+
+  @override
+  String get phoneDndChangeChannel => 'Change connection';
+
+  @override
+  String get phoneDndPairingHelp => 'Pairing help / manual entry';
+
+  @override
+  String get phoneDndConnectHelp => 'Cannot connect?';
+
+  @override
+  String get phoneDndPairNext =>
+      'Turn on “Wireless debugging” in Developer options, tap “Start pairing”, then enter the code in the notification.';
 
   @override
   String get phoneControlKeepAliveHint => 'Prevent Android from turning off accessibility';
@@ -11272,42 +14641,41 @@ class L10nEn extends L10n {
   String get phoneDisclosureWhatTitle => 'What it reads';
 
   @override
-  String get phoneDisclosureWhatBody =>
-      'Text on the current screen. With a vision model, a screenshot may be included.';
+  String get phoneDisclosureWhatBody => 'Text on screen—plus a screenshot when using a vision model.';
 
   @override
   String get phoneDisclosureWhenTitle => 'When it reads';
 
   @override
-  String get phoneDisclosureWhenBody => 'Only when you start a task or tap “Read current screen”. Never otherwise.';
+  String get phoneDisclosureWhenBody =>
+      'Only when you run a task or tap “Read current screen”—never in the background.';
 
   @override
   String get phoneDisclosureWhoTitle => 'Who receives it';
 
   @override
-  String get phoneDisclosureWhoBody =>
-      'Your chosen DeepSeek model in the cloud. Bank card and ID numbers are masked first.';
+  String get phoneDisclosureWhoBody => 'Sent to your selected cloud AI model. Card and ID numbers are masked first.';
 
   @override
   String get phoneDisclosureNeverTitle => 'What it won’t do by default';
 
   @override
   String get phoneDisclosureNeverBody =>
-      'Doesn’t enter passwords or verification codes, or change system settings. Hands back to you instead, and stays out of banking and payment apps.';
+      'Never enters passwords/codes or changes system settings (hands back to you instead), and stays out of banking and payment apps.';
 
   @override
   String get phoneDisclosureStopTitle => 'Stop anytime';
 
   @override
   String get phoneDisclosureStopBody =>
-      'A floating bar lets you pause, stop or steer. Keep the screen on and unlocked.';
+      'Use the floating bar anytime to pause, stop, or steer. Keep your phone unlocked and screen on.';
 
   @override
   String get phoneDisclosureTitle => 'Before turning on Phone control';
 
   @override
   String get phoneDisclosureIntro =>
-      'Wenwen.ai reads the screen and taps like you do to get things done. Before turning it on, here’s what to know:';
+      'Wenwen.ai reads your screen and taps for you to get tasks done. Here’s what to know first:';
 
   @override
   String get phoneDisclosureRestartNote => 'The engine will restart, interrupting any reply in progress';
@@ -11344,43 +14712,43 @@ class L10nEn extends L10n {
 
   @override
   String get phoneRestrictedTryAccessibility =>
-      'First try turning on Wenwen.ai in “Accessibility”. When “Restricted setting” appears, tap “OK”. The option below appears only after this step.';
+      'First tap Wenwen.ai in “Accessibility”, then tap “OK” on the “Restricted setting” alert so the option below appears.';
 
   @override
   String get phoneRestrictedOpenInfoStep => 'Return here and tap “Open app info”.';
 
   @override
-  String get phoneRestrictedBackAccessibility => 'Return to “Accessibility” and turn on Wenwen.ai.';
+  String get phoneRestrictedBackAccessibility => 'Return to “Accessibility” and turn on DSH.';
 
   @override
   String get phoneRestrictedMenuStep =>
-      'Tap the three dots at the top right, choose “Allow restricted settings”, then verify your lock screen password.';
+      'Tap the three dots at the top right, choose “Allow restricted settings”, and verify your screen lock.';
 
   @override
   String get phoneRestrictedTryOverlay =>
-      'First try turning on Wenwen.ai in floating window settings. When “Restricted setting” appears, tap “OK”. The option below appears only after this step.';
+      'First tap Wenwen.ai in floating window settings, then tap “OK” on the “Restricted setting” alert so the option below appears.';
 
   @override
   String get phoneRestrictedBackOverlay => 'Return to floating window settings and turn on Wenwen.ai.';
 
   @override
   String get phoneRestrictedHuaweiOverlay =>
-      'HarmonyOS 4 and earlier usually skip this step. Turn on Wenwen.ai directly in floating window settings.';
+      'HarmonyOS 4 and earlier usually skip this—just enable Wenwen.ai in floating window settings.';
 
   @override
   String get phoneRestrictedHuaweiAccessibility =>
-      'HarmonyOS 4 and earlier usually skip this step. Turn on Wenwen.ai directly in “Accessibility”.';
+      'HarmonyOS 4 and earlier usually skip this—just enable Wenwen.ai in “Accessibility”.';
 
   @override
   String get phoneRestrictedVivoNote =>
-      'The location varies by OriginOS version. If there are no three dots, scroll to the bottom of App info.';
+      'Location varies by OriginOS version—if there are no three dots, scroll to the bottom of App info.';
 
   @override
   String get phoneRestrictedAdvancedStep => 'In “Advanced settings”, find “Allow restricted settings” and turn it on.';
 
   @override
   String get phoneRestrictedOppoNote =>
-      'ColorOS may hide this option. Use the built-in Files app to find Wenwen.ai’s installer and install over the existing app (no need to uninstall; chats and settings stay). Then turn on accessibility.';
+      'If ColorOS hides this option, reinstall the Wenwen.ai APK over the existing app via the built-in Files app (no uninstall needed; data stays), then enable Accessibility.';
 
   @override
   String get phoneRestrictedHuaweiNote =>
@@ -11408,7 +14776,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneRestrictedFootnote =>
-      'Names vary by system. Search Settings for “Restricted” if needed. If it still won’t open, restart your phone and try again.';
+      'Labels vary by phone—search Settings for “Restricted”, or restart your phone if it still won’t enable.';
 
   @override
   String get phoneRestrictedAppInfo => 'App info';
@@ -11486,6 +14854,13 @@ class L10nEn extends L10n {
   String get phoneFailureLaunchHint => 'Check the logs, or connect to a remote host to continue';
 
   @override
+  String get phoneFailureTawcHint =>
+      'PRoot couldn’t start the local engine. Try launching with tawcroot—your existing runtime and data stay intact.';
+
+  @override
+  String get phoneFailureRetryWithTawcroot => 'Start with tawcroot';
+
+  @override
   String get phoneFailureNoSpaceHint => 'Free up some space and try again';
 
   @override
@@ -11523,7 +14898,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneSafeMoveAsideNote =>
-      'Files are renamed (with .off-timestamp), never deleted. You can rename them back after fixing the issue.';
+      'Files are only renamed (with .off-timestamp), never deleted—you can rename them back later.';
 
   @override
   String get phoneSafeStartDirectly => 'Start directly';
@@ -11551,11 +14926,11 @@ class L10nEn extends L10n {
 
   @override
   String get phoneSafeStopIncomplete =>
-      'Could not confirm that the engine has stopped. Configuration was not changed. Check the engine logs before trying again.';
+      'Couldn’t confirm the engine stopped, so settings weren’t changed. Check the logs and retry.';
 
   @override
   String get phoneSafeRestartIncomplete =>
-      'The configuration operation finished, but the engine has not stopped or restarted. Wait for it to stop before starting it again.';
+      'Configuration updated, but the engine hasn’t stopped yet. Wait for it to stop, then start it again.';
 
   @override
   String get phoneSafeRestoreIntro => 'Wenwen.ai will restore the last working configuration:';
@@ -11565,14 +14940,14 @@ class L10nEn extends L10n {
 
   @override
   String get phoneSafeRestoreNote =>
-      'No plugins will be uninstalled. No internet needed. You can re-enable disabled plugins later.';
+      'No plugins are uninstalled and no internet is needed. Re-enable disabled plugins anytime.';
 
   @override
   String get phoneSafeLeaveTitle => 'Return to normal mode?';
 
   @override
   String get phoneSafeLeaveBody =>
-      'Start with your original configuration and plugins. Web settings changed in Safe mode won’t be kept.';
+      'Starts with your original config and plugins. Web settings changed in Safe mode won’t be kept.';
 
   @override
   String get phoneSafeLeave => 'Return to normal mode';
@@ -11636,7 +15011,7 @@ class L10nEn extends L10n {
   String get phoneSafeAutoSettingsHint => 'Turn on after repeated startup failures';
 
   @override
-  String get phoneAccentMist => 'Mist';
+  String get phoneAccentMist => 'WenWen Blue';
 
   @override
   String get phoneAccentDaiqing => 'Teal';
@@ -11837,11 +15212,11 @@ class L10nEn extends L10n {
 
   @override
   String get phoneAppRulesLoosenBody =>
-      'Banking and payment apps detect automation and may restrict sign-in or freeze your account. By default, Wenwen.ai won’t enter passwords or pay.';
+      'Banking and payment apps may detect automation and restrict or freeze accounts. By default, Wenwen.ai never enters passwords or pays.';
 
   @override
   String get phoneAppRulesSkipStepsBody =>
-      'Apps like WeChat watch for automation, and phone assistants have had accounts signed out. With “As usual”, only actions like sending messages still ask first.';
+      'Apps like WeChat monitor for automation and may force-log out accounts.\n\nUnder “As usual”, only sensitive actions like sending messages still ask first.';
 
   @override
   String get phoneResetDeletesChatsWorkspaces => 'chats and workspaces';
@@ -11900,7 +15275,27 @@ class L10nEn extends L10n {
   String get phoneAutoCollapse => 'Collapse when idle';
 
   @override
-  String get phoneAutoCollapseHint => 'Shrinks to a ball; tap to open';
+  String get phoneAutoCollapseHint => 'Shrinks to a floating dot when idle; when off, collapses only when tapped';
+
+  @override
+  String get phoneEdgeGlow => 'Screen edge glow';
+
+  @override
+  String get phoneEdgeGlowHint => 'Light round the screen while Wenwen.ai works';
+
+  @override
+  String get phoneSystemIsland => 'Show in the system island';
+
+  @override
+  String get phoneSystemIslandHint =>
+      'Uses the system island instead of the floating bar on HyperOS, ColorOS, and MagicOS';
+
+  @override
+  String get phoneSystemIslandOff =>
+      'Enable “Live activity” in notification settings first; falls back to the floating bar until then';
+
+  @override
+  String get phoneSystemIslandUnsupported => 'This phone has no system island to use; the floating bar shows';
 
   @override
   String get phoneDeveloperOptions => 'Developer options';
@@ -11910,15 +15305,15 @@ class L10nEn extends L10n {
 
   @override
   String get phoneDirectHint =>
-      'Experimental and off by default; applies on the next start. Some phones (Android 16, for one) block a direct start, and the app then goes back to compatible launch on its own. Your data isn’t affected.';
+      'Experimental and off by default; applies on next start.\n\nSome phones (e.g. Android 16) block direct launch and fall back to compatible launch automatically. Your data stays safe.';
 
   @override
   String get phoneDirectFailedHint =>
-      'Direct launch didn’t work on this phone, so compatible launch is used. Stop the engine and turn this on to try again.';
+      'Direct launch failed, so compatible launch is in use. Stop the engine and re-enable to try again.';
 
   @override
   String get phoneDirectCompatibleHint =>
-      'This start used compatible launch; the reason is above. Your choice is kept, and the next start tries again.';
+      'Used compatible launch this time (see reason above). Your setting is kept for the next start.';
 
   @override
   String get phoneDirectStopFirst => 'Stop the local engine before changing its launch method.';
@@ -11932,6 +15327,30 @@ class L10nEn extends L10n {
 
   @override
   String get phoneDirectChangeFailed => 'Could not change the launch method. Stop the local engine and try again.';
+
+  @override
+  String get phoneTawcEngine => 'tawcroot fast launch';
+
+  @override
+  String get phoneTawcHint =>
+      'On by default; applies on next start (mutually exclusive with Direct launch). Starts ~3× faster and speeds up package installs and apt, falling back to compatible launch if it fails.\n\nThe first start after turning it off converts its hard links back to regular files, so it may take a bit longer.';
+
+  @override
+  String get phoneTawcFailedHint =>
+      'tawcroot failed to start, so compatible launch is in use. Stop the engine and re-enable to try again.';
+
+  @override
+  String get phoneTawcUnavailable => 'tawcroot isn’t included in this build, or Android is below 10';
+
+  @override
+  String get phoneLaunchTawcroot => 'tawcroot';
+
+  @override
+  String get phoneTawcLaunchFailed => 'tawcroot failed to start';
+
+  @override
+  String get phoneTawcUnsupported =>
+      'This start’s settings aren’t supported by tawcroot yet, compatible launch for now';
 
   @override
   String get phoneActualLaunchMode => 'Current launch';
@@ -11985,14 +15404,13 @@ class L10nEn extends L10n {
 
   @override
   String get phoneDndConnectPortHint =>
-      'On the main Wireless debugging settings page, find “IP address & port” and enter the port after the colon. Do not use the pairing-code dialog’s port.';
+      'Enter the port after the colon under “IP address & port” on the Wireless debugging home screen—not the pairing dialog’s port.';
 
   @override
   String get phonePreviewTitle => 'Live background preview';
 
   @override
-  String get phonePreviewDescription =>
-      'Frames are read only while the preview is visible and stay on this device. The preview is view-only.';
+  String get phonePreviewDescription => 'Captures frames only while visible, stays on-device, and is view-only.';
 
   @override
   String get phonePreviewOpen => 'View background screen';
@@ -12019,7 +15437,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneViewportDescription =>
-      'Applies when the next background screen is created. The current screen stays unchanged; recreating it after handoff uses the new setting. This does not force apps to rotate.';
+      'Applies to the next new background screen (including after handoff); the current one stays unchanged. Does not force apps to rotate.';
 
   @override
   String get phoneViewportPortrait => 'Portrait';
@@ -12031,8 +15449,7 @@ class L10nEn extends L10n {
   String get phoneResumeTask => 'Allow phone control again';
 
   @override
-  String get phoneResumeTaskHint =>
-      'Allow future phone actions in this conversation. Finished actions will not be replayed.';
+  String get phoneResumeTaskHint => 'Allows future phone actions in this chat without replaying finished ones.';
 
   @override
   String get phoneResumeTaskFailed => 'Could not resume. The previous action may still be finishing.';
@@ -12046,8 +15463,7 @@ class L10nEn extends L10n {
   String get phoneTaskDrainingHint => 'Waiting for the previous action and background screen cleanup to finish.';
 
   @override
-  String get phoneTaskCleanupFailedHint =>
-      'Background screen cleanup could not be confirmed. Phone control remains blocked.';
+  String get phoneTaskCleanupFailedHint => 'Background screen cleanup unconfirmed—phone control stays blocked.';
 
   @override
   String phoneFinishingTask(int task) {
@@ -12058,27 +15474,54 @@ class L10nEn extends L10n {
   String get phoneCleanupRetry => 'Retry cleanup';
 
   @override
-  String get phoneCleanupRetryFailed =>
-      'The previous background screen is still unconfirmed. Its screen access remains reserved.';
+  String get phoneCleanupRetryFailed => 'Previous background screen cleanup still unconfirmed—screen stays reserved.';
 
   @override
-  String get phoneSelfCheckTitle => 'Local phone self-check';
+  String get phoneSelfCheckTitle => 'Check phone control';
+
+  @override
+  String get phoneOperatorModelTitle => 'Fast phone control';
+
+  @override
+  String get phoneOperatorModelHint =>
+      'Pick a fast model to decide each phone step (lowest thinking) while your chat model sets the goal.\n\nIf your chat model is already fast, leaving this off is quicker.';
+
+  @override
+  String get phoneOperatorModelOff => 'Off';
+
+  @override
+  String get phoneOperatorModelOffDetail => 'The chat model operates the phone itself';
+
+  @override
+  String get phoneSelfCheckTechnicalDetails => 'Technical details';
+
+  @override
+  String get phoneLocalOcrSummary =>
+      'On-device recognition; results may go to your model. The SDK collects usage statistics.';
+
+  @override
+  String get phoneLocalOcrPrivacyDetails => 'Privacy details';
 
   @override
   String get phoneSelfCheckPartial => 'Partial check — only observed items have results';
 
   @override
-  String get phoneSelfCheckScope =>
-      'Uses the selected connected channel and a temporary presentation display. App launch, text input, screenshots, OCR and MAIN disturbance are not tested. Cleanup alone does not prove a display was created.';
+  String get phoneTraceSelfCheckScope =>
+      'Reads the current screen locally 3 times and verifies each saved timing record by reading it back (no model called). Independent of the background self-check above.';
 
   @override
-  String get phoneSelfCheckStart => 'Start partial check';
+  String get phoneTraceSelfCheckTiming =>
+      'T spans from batch start to actual read completion (excluding save/readback); Σ is the sum of the 3 read intervals; R = T − Σ.\n\nThe sum check passes only when intervals are complete, ordered, and R ≥ 0. Measured 0 ms stays zero; non-zero is checked separately.';
+
+  @override
+  String get phoneSelfCheckScope =>
+      'Uses the active channel and a temporary display. App launch, text input, screenshots, OCR, and MAIN disturbance aren’t tested. Passing cleanup alone doesn’t prove display creation.';
+
+  @override
+  String get phoneSelfCheckStart => 'Start check';
 
   @override
   String get phoneSelfCheckCancel => 'Request cancellation';
-
-  @override
-  String get phoneSelfCheckRetry => 'Retry cleanup only';
 
   @override
   String get phoneSelfCheckRefresh => 'Refresh status';
@@ -12090,24 +15533,23 @@ class L10nEn extends L10n {
   String get phoneSelfCheckSaving => 'Saving…';
 
   @override
-  String get phoneSelfCheckSaved => 'Report saved to Downloads/Wenwen.ai.';
+  String get phoneSelfCheckSaved => 'Report saved to Downloads/Wenwen.ai';
 
   @override
   String get phoneSelfCheckSaveFailed => 'Could not save the report.';
 
   @override
   String get phoneSelfCheckReportHint =>
-      'Save only when you choose. The local report contains fixed results, with no screenshots, recognized text, logs, account data or run identifier.';
+      'Exported only when you save. Contains fixed results only—no screenshots, recognized text, logs, account data, or run IDs.';
 
   @override
   String phoneSelfCheckRunState(String state) {
     String _temp0 = intl.Intl.selectLogic(state, {
       'idle': 'Not started',
       'running': 'Running partial check',
-      'cleaning': 'Cleaning up; cancellation does not undo sent input',
-      'done': 'Execution and cleanup ended; inspect each result below',
-      'cancelled': 'Cancelled; observed actions remain recorded',
-      'cleanup_pending': 'Cleanup unconfirmed — resources remain reserved',
+      'cleaning': 'Cleaning up (cancel won’t undo sent input)',
+      'done': 'Check ended; see Technical details',
+      'cancelled': 'Cancelled; observed actions stay recorded',
       'other': 'Status unavailable',
     });
     return '$_temp0';
@@ -12155,42 +15597,41 @@ class L10nEn extends L10n {
   @override
   String phoneSelfCheckReason(String reason) {
     String _temp0 = intl.Intl.selectLogic(reason, {
-      'busy': 'The phone or channel is busy.',
-      'unsupported': 'This device or peer does not support this check.',
-      'cancelled': 'This request was cancelled or retired.',
-      'disabled': 'Phone control is turned off.',
-      'locked': 'The device is locked.',
-      'identity': 'The original run or channel no longer matches.',
-      'invalid': 'The request or result could not be verified.',
-      'display': 'The temporary display could not be verified.',
-      'input': 'Input acceptance or delivery was not confirmed. Sent input is not retried.',
-      'cleanup': 'Resource cleanup is unconfirmed. Retry only cleanup.',
-      'denied': 'The system denied the operation.',
-      'timeout': 'The operation timed out; sent work may still complete.',
-      'unavailable': 'The local status or selected channel is unavailable.',
-      'target_unavailable': 'The fixed target could not be verified. Finish cleanup before starting again.',
-      'target_changed': 'The original target changed. Continue only with cleanup.',
-      'target_cleanup': 'Target cleanup is unconfirmed. Retry only cleanup.',
-      'target_main': 'The target was observed on MAIN. Further steps stopped; complete cleanup.',
-      'target_readback': 'The fixed target count or text did not match. Do not repeat the action; complete cleanup.',
-      'tree_cleanup': 'Tree connection cleanup is unconfirmed. Retry only cleanup.',
-      'target_launch': 'Target launch was denied or unconfirmed. Check the device and complete cleanup.',
-      'frame_unavailable': 'No usable local pattern frame was observed. Complete cleanup before a new check.',
-      'frame_mismatch': 'The actual frame did not match this target and phase. Complete cleanup.',
-      'continuity': 'The limited controlled refresh sequence was not confirmed. This is not a frame-rate result.',
-      'main_changed':
-          'MAIN samples changed; this may include user actions. Complete cleanup. This does not establish the cause.',
-      'main_unchanged': 'No change was seen at these finite sampling points. Disturbance between them remains unknown.',
-      'main_incomplete': 'MAIN samples are incomplete. They cannot establish absence of disturbance.',
-      'not_installed': 'This self-check does not include OCR. OCR was not tested.',
-      'other': 'An unrecognized result was received.',
+      'busy': 'Phone or channel is busy.',
+      'unsupported': 'Device or privileged peer doesn’t support this check.',
+      'cancelled': 'Request was cancelled or expired.',
+      'disabled': 'Phone control is off.',
+      'locked': 'Device is locked.',
+      'identity': 'Original run or channel identity changed.',
+      'invalid': 'Request or result couldn’t be verified.',
+      'display': 'Temporary display wasn’t confirmed.',
+      'input': 'Input delivery wasn’t confirmed; sent input isn’t retried.',
+      'cleanup': 'Resource cleanup unconfirmed. Reconnect the channel and check again.',
+      'denied': 'The system denied this action.',
+      'timeout': 'Timed out; sent work may still complete.',
+      'unavailable': 'Local state or selected channel is unavailable.',
+      'target_unavailable': 'Couldn’t verify the fixed target. Finish cleanup before restarting.',
+      'target_changed': 'Original target changed. Continue cleanup only.',
+      'target_cleanup': 'Target cleanup unconfirmed. Reconnect the channel and check again.',
+      'target_main': 'Target appeared on MAIN; remaining steps stopped. Complete cleanup.',
+      'target_readback': 'Fixed target count or text readback mismatched. Don’t retry—complete cleanup.',
+      'tree_cleanup': 'Tree cleanup unconfirmed. Reconnect the channel and check again.',
+      'target_launch': 'Target launch denied or unconfirmed. Check the device and complete cleanup.',
+      'frame_unavailable': 'No usable local pattern frame captured. Complete cleanup before restarting.',
+      'frame_mismatch': 'Captured frame didn’t match this target and stage. Complete cleanup.',
+      'continuity': 'Limited controlled refresh unconfirmed (not a frame-rate result).',
+      'main_changed': 'MAIN samples changed (may include user actions). Complete cleanup; cause isn’t established.',
+      'main_unchanged': 'No change at these finite samples; disturbance between samples remains unknown.',
+      'main_incomplete': 'MAIN samples are incomplete; cannot prove zero disturbance.',
+      'not_installed': 'OCR isn’t included in this check and wasn’t tested.',
+      'other': 'Received an unrecognized result.',
     });
     return '$_temp0';
   }
 
   @override
   String get phoneSelfCheckTargetScope =>
-      'Uses an ordinary temporary display and a fixed local target for launch, tree reading and one button tap. Text, scrolling, screenshots and OCR are not tested. MAIN can only record an observed failure, never a pass. Cleanup alone does not prove a display was created.';
+      'Uses a temporary display and fixed local target to check launch, accessibility tree, and one button tap (text, scrolling, screenshots, and OCR aren’t tested).\n\nMAIN records observed failures only—never a pass. Cleanup alone doesn’t prove display creation.';
 
   @override
   String get phoneSelfCheckProfileChoice => 'Choose the next check (does not change the report below)';
@@ -12219,7 +15660,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneSelfCheckTargetC2Scope =>
-      'Uses a fixed local target for launch, tree reading, one button tap, ASCII and Chinese ACTION_SET_TEXT replacement/readback, local pattern capture and limited controlled refresh. This does not measure FPS or smoothness. Finite MAIN samples cannot prove there was no disturbance between samples. OCR, touch reception, scrolling and back are not tested. Cleanup alone does not prove a display was created.';
+      'Uses a fixed local target to check launch, accessibility tree, one tap, ASCII/Chinese ACTION_SET_TEXT replace-and-readback, local pattern capture, and limited controlled refresh (not FPS or smoothness).\n\nFinite MAIN samples can’t prove zero disturbance between samples. OCR, touch probe, scrolling, and back aren’t tested; cleanup alone doesn’t prove display creation.';
 
   @override
   String phoneTaskWaiting(int taskId) {
@@ -12255,11 +15696,18 @@ class L10nEn extends L10n {
 
   @override
   String get phoneInterruptionStorageError =>
-      'Task completion records could not be saved or read. Retry; this does not mean background resources were released.';
+      'Couldn’t save or read task records. Retry—this doesn’t mean background resources were freed.';
+
+  @override
+  String get phoneInterruptionCorrupt =>
+      'Previous actions may already have run. Rebuilding only fixes this damaged record and replays nothing.';
+
+  @override
+  String get phoneInterruptionRebuild => 'Rebuild record';
 
   @override
   String phoneInterruptionHint(int count) {
-    return '$count tasks were interrupted or could not save completion. Actions may already have taken effect. Check first. Acknowledging only confirms you saw this notice; it does not resume actions or prove background resources were released.';
+    return '$count tasks were interrupted or failed to save completion—actions may already have taken effect. Check first.\n\nAcknowledging only confirms you saw this; it neither resumes actions nor proves background resources were freed.';
   }
 
   @override
@@ -12272,30 +15720,37 @@ class L10nEn extends L10n {
   String get phoneInterruptionActionFailed => 'Task records are not confirmed yet. Please retry.';
 
   @override
-  String get phoneLocalOcrTitle => 'On-device text recognition (ML Kit)';
+  String get phoneLocalOcrTitle => 'Text recognition';
+
+  @override
+  String get phoneAutoDismissTitle => 'Close pop-ups automatically';
+
+  @override
+  String get phoneAutoDismissSummary =>
+      'Auto-taps buttons like “Skip”, “Not now”, or “Got it” while waiting for pages—no model call needed.';
 
   @override
   String get phoneLocalOcrUnknown => 'This setting could not be read. Refresh and try again.';
 
   @override
   String get phoneLocalOcrDisclosure =>
-      'Recognition runs on this device. Screenshots and text are not sent to Google; Google’s SDK collects usage statistics such as device model, app version and processing time.';
+      'Runs on-device—screenshots and text never go to Google. Google’s SDK collects usage stats like device model, app version, and latency.';
 
   @override
   String get phoneLocalOcrDetails =>
-      'Enabled by default. While off, text recognition requests do not trigger SDK loading or initialization. Remote pairing initializes the shared SDK separately when its scanner opens; it does not enable text recognition. Screenshots and recognized text may be sent to your configured model. Turning this off prevents new local recognition; work already started may still finish. It does not uninstall the SDK or promise to clear or stop sending previously accumulated SDK statistics.';
+      'On by default. When off, OCR won’t load or initialize the SDK or start new runs (in-flight work may still finish). Remote QR pairing initializes the shared SDK independently without turning OCR on.\n\nScreenshots and recognized text may go to your configured model. Turning this off doesn’t uninstall the SDK or guarantee clearing or halting previously collected SDK stats.';
 
   @override
   String get phoneBackgroundParallelTitle => 'Background task limit';
 
   @override
   String phoneBackgroundParallelStatus(int configured, int effective, int held) {
-    return 'Configured: $configured · Available limit: $effective · Occupied: $held';
+    return 'Limit: $configured · Available: $effective · In use: $held';
   }
 
   @override
   String get phoneBackgroundParallelDescription =>
-      'A lower limit keeps existing tasks. New tasks still wait for apps and the main screen to become available.';
+      'Lowering the limit keeps running tasks; new ones still wait for app and main-screen availability.';
 
   @override
   String phoneBackgroundParallelChoice(int limit) {
@@ -12316,12 +15771,7 @@ class L10nEn extends L10n {
       'The background channel is being prepared or maintained. New tasks cannot start yet.';
 
   @override
-  String get phoneBackgroundParallelRecovery =>
-      'Resolve unfinished background resource recovery before starting new tasks.';
-
-  @override
-  String get phoneBackgroundParallelPeer =>
-      'The connected service does not support the required background capabilities.';
+  String get phoneGateRetest => 'Check this channel again';
 
   @override
   String get phoneBackgroundParallelSerial =>
@@ -12345,11 +15795,11 @@ class L10nEn extends L10n {
 
   @override
   String get phoneSkillReplaySourceChanged =>
-      'The local session or connection changed. Select the route again from the current local conversation.';
+      'Local session or connection changed. Re-select from your current local chat.';
 
   @override
   String get phoneSkillReplayUnavailable =>
-      'This route is not available for controlled execution on this phone. The ordinary skill template remains available.';
+      'This route can’t run in controlled mode on this phone, but still works as a regular skill template.';
 
   @override
   String get phoneSkillReplayConfirm => 'I have reviewed this route and the app selected for this use.';
@@ -12366,12 +15816,27 @@ class L10nEn extends L10n {
   String get phoneSkillReplayQueue => 'Send route (queue)';
 
   @override
-  String get phoneSkillReplayQueued =>
-      'The route message was accepted or queued. This does not mean the route has executed successfully.';
+  String get phoneSkillReplayQueued => 'Route message accepted or queued—not yet a sign of successful execution.';
 
   @override
-  String get phoneSkillReplaySendUncertain =>
-      'Delivery of the route message was not confirmed. It has not been prepared or replayed again. Check the original conversation.';
+  String get phoneSkillReplaySendUncertain => 'Route delivery unconfirmed; not auto-replayed. Check the original chat.';
+
+  @override
+  String get phoneIosServiceTitle => 'iOS automation service';
+
+  @override
+  String get phoneIosServiceHint =>
+      'Starts on demand after approval and stops when done, clearing the system “Automation Running” banner.';
+
+  @override
+  String get phoneIosSetupHint => 'Keep LocalDevVPN connected. On first use, allow control for 30 minutes.';
+
+  @override
+  String get phoneIosReturnHint =>
+      'Return to this conversation when the task finishes, then stop the phone-control service.';
+
+  @override
+  String get phoneIosNeedsSetup => 'Runner not ready. Verify the local engine and developer setup.';
 
   @override
   String get phoneTaskResultReady => 'Task complete · View result';
@@ -12387,15 +15852,15 @@ class L10nEn extends L10n {
 
   @override
   String get phoneBackgroundGuideBody =>
-      'When a step needs your decision, a Wenwen.ai card appears. If the card is unavailable, the app tries a notification or returns here. Allow phone-control notifications and pop-up alerts in system settings.';
+      'When your approval is needed, a Wenwen.ai card pops up; otherwise it sends a notification or switches back to the app.\n\nAllow phone-control notifications and pop-up alerts in system settings.';
 
   @override
   String get phoneBackgroundOemHint =>
-      'In the system permissions for Wenwen.ai, check “Display pop-up windows while running in the background”, if available. Allowing it can help the app return automatically. Menu names vary by system version.';
+      'In Wenwen.ai\'s system permissions, allow “Display pop-up windows in the background” (if available; names vary by phone) so the app can return automatically.';
 
   @override
   String get phoneBackgroundReturnHint =>
-      'If the app does not return when a task finishes, tap “Task complete · View result”. If system notifications or background windows are blocked, you may need to open Wenwen.ai yourself.';
+      'If the app doesn\'t return when done, tap “Task complete · View result”. If notifications or background pop-ups are blocked, switch back to Wenwen.ai manually.';
 
   @override
   String get phoneBackgroundGotIt => 'Got it';
@@ -12407,8 +15872,7 @@ class L10nEn extends L10n {
   String get phoneBackgroundNotificationBlocked => 'Allow pop-up alerts for phone-control notifications';
 
   @override
-  String get phonePrivilegedUpgrade =>
-      'This app build does not support that privileged channel. Update Wenwen.ai to use it.';
+  String get phonePrivilegedUpgrade => 'This version doesn\'t support that privileged channel. Update Wenwen.ai.';
 
   @override
   String get phonePrivilegedSui => 'Sui';
@@ -12417,12 +15881,11 @@ class L10nEn extends L10n {
   String get phonePrivilegedRoot => 'Root';
 
   @override
-  String get phonePrivilegedSuiDescription =>
-      'Use the Sui module interface. Authorization is requested only when you tap.';
+  String get phonePrivilegedSuiDescription => 'Uses the Sui module interface; asks for permission only when you tap.';
 
   @override
   String get phonePrivilegedRootDescription =>
-      'For Magisk, KernelSU or APatch. The first root command runs only after you choose this channel.';
+      'Works with Magisk, KernelSU, or APatch. Runs its first root command only after you pick it.';
 
   @override
   String get phonePrivilegedRootPrepare => 'Authorize root';
@@ -12447,27 +15910,7 @@ class L10nEn extends L10n {
 
   @override
   String get phonePrivilegedRootRiskBody =>
-      'Your root manager (Magisk, KernelSU or APatch) will ask you. If you allow it, Wenwen.ai runs its own background service as root. It asks again on its own after a disconnect or restart only with “Keep root channel” on.';
-
-  @override
-  String get phoneGateCleanupTitle => 'Probe cleanup not confirmed';
-
-  @override
-  String get phoneGateCleanupUnknown =>
-      'New background resources are blocked. Retry only the original cleanup if its channel is still available. This does not rerun the probe.';
-
-  @override
-  String get phoneGateCleanupRunning =>
-      'Waiting for the original probe and its cleanup. The channel stays pinned until cleanup is confirmed.';
-
-  @override
-  String get phoneGateCleanupRetry => 'Retry cleanup only';
-
-  @override
-  String get phoneGateCleanupDone => 'Cleanup confirmed. Choose the channel again explicitly to run a fresh check.';
-
-  @override
-  String get phoneGateRetest => 'Check this channel again';
+      'Magisk, KernelSU, or APatch will prompt you. Once allowed, Wenwen.ai runs its background service as root.\n\nIt auto-renews after a disconnect or restart only if “Keep root channel” is on.';
 
   @override
   String phoneKeepTitle(String mode) {
@@ -12515,126 +15958,463 @@ class L10nEn extends L10n {
   String get phoneKeepFailed => 'Couldn’t reconnect. Tries again when you open the app or start a task.';
 
   @override
-  String get phoneResourceRecoveryTitle => 'Background resources need verification';
+  String get phoneSkillsTitle => 'Phone skills';
 
   @override
-  String get phoneResourceRecoveryRunning =>
-      'Checking the original resource records. New phone tasks will wait until this finishes.';
+  String get phoneSkillsSummaryNone => 'Things Wenwen.ai gets done become skills here';
 
   @override
-  String get phoneResourceRecoveryStorage =>
-      'The resource record could not be read or saved. Retry saving or reading it. A confirmed release is not repeated, and past actions are not replayed.';
-
-  @override
-  String get phoneResourceRecoveryPending =>
-      'Old background resources have not been verified. New phone tasks are blocked. Choose the original authorized channel and retry; if verification remains unavailable, restart the device and check again. Past actions may already have happened. Reading the task interruption notice does not clear these resources.';
-
-  @override
-  String get phoneResourceRecoveryRetry => 'Retry resource verification';
-
-  @override
-  String get phoneSkillSectionTitle => 'Completed tasks and skills';
-
-  @override
-  String get phoneSkillAskAfterSuccess => 'Ask to save a skill after a successful task';
-
-  @override
-  String get phoneSkillAskAfterSuccessHint =>
-      'Off by default. A newly completed task asks once while this page is visible. You can also choose a task manually.';
-
-  @override
-  String phoneSkillTask(int taskId, int steps) {
-    return 'Task $taskId · $steps steps';
+  String phoneSkillsSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count skills learned',
+      one: '1 skill learned',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get phoneSkillCandidateHint =>
-      'Check the actual result first; successful tool calls do not prove that your goal was achieved.';
-
-  @override
-  String get phoneSkillSaveAction => 'Save as a skill';
-
-  @override
-  String get phoneSkillConfirmGoal => 'Did this task achieve your goal?';
-
-  @override
-  String get phoneSkillConfirmGoalBody =>
-      'Check the actual result. Your confirmation creates a draft that you can review and edit before saving.';
-
-  @override
-  String get phoneSkillGoalDone => 'Goal achieved · Review draft';
-
-  @override
-  String get phoneSkillPrivacyHint =>
-      'The draft stays on this device. Do not enter passwords, keys, or verification codes. In this version, free text becomes parameters; removing or reordering steps is kept. Review the final preview.';
-
-  @override
-  String get phoneSkillGoal => 'Goal';
-
-  @override
-  String get phoneSkillPrerequisites => 'Requirements (app, version, sign-in state)';
-
-  @override
-  String phoneSkillStep(int number) {
-    return 'Original step $number';
+  String phoneSkillsSummaryDrafts(int count, int drafts) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count skills', one: '1 skill');
+    return '$_temp0 · $drafts to review';
   }
 
   @override
-  String get phoneSkillCheckpoint => 'What should appear after this step';
+  String get phoneSkillsLearn => 'Learn from what Wenwen.ai does';
 
   @override
-  String get phoneSkillMoveUp => 'Move step up';
+  String get phoneSkillsLearnHint => 'Tasks that work out become drafts; Wenwen.ai uses one only after you accept it';
 
   @override
-  String get phoneSkillMoveDown => 'Move step down';
+  String get phoneSkillsLearnOffHint => 'While off, no new drafts; accepted skills still work';
 
   @override
-  String get phoneSkillUpdatePreview => 'Update the redacted preview';
+  String get phoneSkillsTabMine => 'My skills';
 
   @override
-  String get phoneSkillPreviewTitle => 'Complete content to be saved';
+  String phoneSkillsTabDrafts(int count) {
+    return 'To review $count';
+  }
 
   @override
-  String get phoneSkillParameterizedHint =>
-      'Free text has been replaced with parameters to fill in and check when using this skill.';
+  String get phoneSkillsTabDraftsNone => 'To review';
 
   @override
-  String get phoneSkillFinalConfirmation =>
-      'I have reviewed the complete current preview and agree to save this version.';
+  String get phoneSkillsEmpty =>
+      'No skills yet. When phone control gets something done, Wenwen.ai drafts a skill for you to accept.';
 
   @override
-  String get phoneSkillSavedBody =>
-      'The file was written to the local skills directory. The engine’s refreshed skill list has not been verified; check the Skills page.';
+  String get phoneSkillsDraftsEmpty => 'Nothing to review';
 
   @override
-  String get phoneSkillWriting => 'Writing the skill';
+  String get phoneSkillsFootnote =>
+      'A skill is a how-to note for Wenwen.ai: next time it does the same kind of thing, it reads the note first. The more it\'s used, the better Wenwen.ai gets.';
 
   @override
-  String get phoneSkillCannotCancel =>
-      'The write may have reached its commit stage and cannot be guaranteed to cancel. Closing only closes this page; a committed file will still be saved.';
+  String phoneSkillStateActive(int uses) {
+    String _temp0 = intl.Intl.pluralLogic(
+      uses,
+      locale: localeName,
+      other: 'In use · used $uses times',
+      one: 'In use · used once',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get phoneSkillKeepWaiting => 'Keep viewing';
+  String get phoneSkillStateTrial => 'On trial · not proven yet';
 
   @override
-  String get phoneSkillCheckWrite => 'Check write result';
+  String get phoneSkillStateSuspended => 'Turned off';
 
   @override
-  String get phoneSkillStale => 'This draft is no longer current. Close it and choose the task again.';
+  String get phoneSkillStateSuspendedMisses => 'Turned off · not working lately';
 
   @override
-  String get phoneSkillSensitive => 'The edit contains sensitive content. Remove it before updating the preview.';
+  String get phoneSkillSourceWritten => 'Written at your request';
 
   @override
-  String get phoneSkillInvalid =>
-      'The edit or step order exceeds the limits. Shorten the text and keep at least one step.';
+  String get phoneSkillUse => 'Use this skill';
 
   @override
-  String get phoneSkillWriteFailed =>
-      'The file could not be written. Check the local runtime and storage; edit and update the preview before confirming another save.';
+  String get phoneSkillLearnedTitle => 'Wenwen.ai learned a new way to do this';
 
   @override
-  String get phoneSkillUnavailable => 'Skill drafts are unavailable. Check the local engine state and try again.';
+  String phoneSkillUpdateTitle(String name) {
+    return 'Wenwen.ai wants to improve “$name”';
+  }
+
+  @override
+  String get phoneSkillAccept => 'Accept';
+
+  @override
+  String get phoneSkillAcceptUpdate => 'Accept the change';
+
+  @override
+  String get phoneSkillEditDraft => 'Edit';
+
+  @override
+  String get phoneSkillDiscard => 'Discard';
+
+  @override
+  String get phoneSkillDiscarded => 'Draft discarded';
+
+  @override
+  String phoneSkillAccepted(String name) {
+    return 'Accepted “$name”; it\'s on trial';
+  }
+
+  @override
+  String get phoneSkillOpenSource => 'Open that chat';
+
+  @override
+  String get phoneSkillLegacyTitle => 'Saved earlier';
+
+  @override
+  String get phoneSkillLegacyHint => 'Templates from the old version. Wenwen.ai doesn\'t use them; you can delete them';
+
+  @override
+  String get phoneSkillDelete => 'Delete skill';
+
+  @override
+  String phoneSkillDeleteTitle(String name) {
+    return 'Delete “$name”?';
+  }
+
+  @override
+  String get phoneSkillDeleteBody => 'Wenwen.ai will stop using it.';
+
+  @override
+  String get phoneSkillRestore => 'Restore previous version';
+
+  @override
+  String get phoneSkillRestored => 'Previous version restored';
+
+  @override
+  String get phoneSkillUseInChat => 'Use in a chat';
+
+  @override
+  String get phoneSkillSaved => 'Saved';
+
+  @override
+  String get phoneSkillSectionEntry => 'Where to start';
+
+  @override
+  String get phoneSkillSectionSteps => 'Steps';
+
+  @override
+  String get phoneSkillSectionPitfalls => 'Watch out for';
+
+  @override
+  String get phoneSkillSectionSuccess => 'Done when';
+
+  @override
+  String get phoneSkillSectionHandoff => 'Stop and hand back when';
+
+  @override
+  String get phoneSkillFieldName => 'Name';
+
+  @override
+  String get phoneSkillFieldDescription => 'What it does';
+
+  @override
+  String get phoneSkillFieldWhen => 'When to use it';
+
+  @override
+  String get phoneSkillEditHint =>
+      'Write specific names, numbers and text as <placeholder>; Wenwen.ai fills them in from each request.';
+
+  @override
+  String get phoneSkillRecent => 'Recent runs';
+
+  @override
+  String get phoneSkillRecentNone => 'Not used yet';
+
+  @override
+  String get phoneSkillRecentOk => 'worked';
+
+  @override
+  String get phoneSkillRecentMiss => 'failed';
+
+  @override
+  String get phoneSkillRecentVoid => 'not counted';
+
+  @override
+  String get phoneSkillRecentSeparator => ', ';
+
+  @override
+  String get phoneSkillErrorChanged =>
+      'The skill changed meanwhile, so this edit didn\'t overwrite it. Go back and look again.';
+
+  @override
+  String get phoneSkillErrorInvalid => 'A section is empty or malformed; fill in every section and save again.';
+
+  @override
+  String get phoneSkillErrorSensitive => 'It contains a password or code; remove it and save again.';
+
+  @override
+  String get phoneSkillErrorUnavailable => 'Phone skills are unavailable right now; try again later.';
+
+  @override
+  String phoneSkillPromoted(String name) {
+    return '“$name” worked, so it\'s in regular use now';
+  }
+
+  @override
+  String phoneSkillSuspended(String name) {
+    return '“$name” hasn\'t been working, so it\'s turned off for now';
+  }
+
+  @override
+  String get phoneSkillTurnOn => 'Turn on';
+
+  @override
+  String phoneSkillApps(String apps) {
+    return 'For $apps';
+  }
+
+  @override
+  String get phoneSkillUndo => 'Undo';
+
+  @override
+  String get searchKwPhoneSkills => 'skills, learn, habits, how-to, saved skills';
+
+  @override
+  String get phoneSkillScriptTitle => 'Replay script';
+
+  @override
+  String phoneSkillScriptStepCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count steps', one: '1 step');
+    return '$_temp0';
+  }
+
+  @override
+  String get phoneSkillScriptParameters => 'Parameters';
+
+  @override
+  String get phoneSkillScriptStepsTitle => 'Steps';
+
+  @override
+  String phoneSkillScriptParamFrom(String label) {
+    return 'From the “$label” field';
+  }
+
+  @override
+  String get phoneSkillScriptNote =>
+      'This script was learned from a task you completed. A replay runs the steps in order on the phone and hands over to the model at the first step that doesn\'t match.';
+
+  @override
+  String get phoneSkillScriptRelearn =>
+      'The app has been updated since. It will be relearned the next time a replay goes off track.';
+
+  @override
+  String phoneSkillStepOpen(String app) {
+    return 'Open $app';
+  }
+
+  @override
+  String phoneSkillStepTap(String target) {
+    return 'Tap $target';
+  }
+
+  @override
+  String phoneSkillStepLongPress(String target) {
+    return 'Long-press $target';
+  }
+
+  @override
+  String phoneSkillStepType(String target, String text) {
+    return 'Type $text into $target';
+  }
+
+  @override
+  String phoneSkillStepTypeFocused(String text) {
+    return 'Type $text';
+  }
+
+  @override
+  String get phoneSkillStepSubmit => ' and submit';
+
+  @override
+  String phoneSkillStepScroll(String dir) {
+    return 'Scroll $dir';
+  }
+
+  @override
+  String phoneSkillStepKey(String key) {
+    return 'Press $key';
+  }
+
+  @override
+  String phoneSkillStepWait(String condition) {
+    return 'Wait until $condition';
+  }
+
+  @override
+  String phoneSkillStepCollect(String target) {
+    return 'Collect the items in $target';
+  }
+
+  @override
+  String phoneSkillStepCollectUntil(String target, String until) {
+    return 'Collect the items in $target until $until appears';
+  }
+
+  @override
+  String get phoneSkillStepRead => 'Read the screen';
+
+  @override
+  String get phoneSkillStepOptional => ' (if present)';
+
+  @override
+  String phoneSkillStepExpect(String condition) {
+    return 'Then: $condition';
+  }
+
+  @override
+  String phoneSkillConditionExists(String target) {
+    return '$target appears';
+  }
+
+  @override
+  String phoneSkillConditionGone(String target) {
+    return '$target disappears';
+  }
+
+  @override
+  String phoneSkillConditionApp(String app) {
+    return '$app is open';
+  }
+
+  @override
+  String get phoneSkillConditionChanged => 'the screen changes';
+
+  @override
+  String phoneSkillConditionTextEquals(String target, String text) {
+    return '$target shows $text';
+  }
+
+  @override
+  String get phoneSkillConditionOr => ' or ';
+
+  @override
+  String get phoneSkillConditionAnd => ' and ';
+
+  @override
+  String phoneSkillQuoted(String text) {
+    return '“$text”';
+  }
+
+  @override
+  String get phoneSkillTargetAny => 'a control';
+
+  @override
+  String get phoneSkillTargetFocused => 'the focused field';
+
+  @override
+  String phoneSkillTargetWithin(String target, String container) {
+    return '$target in $container';
+  }
+
+  @override
+  String phoneSkillTargetIndex(String target, int n) {
+    return '$target #$n';
+  }
+
+  @override
+  String get phoneSkillRoleButton => 'button';
+
+  @override
+  String get phoneSkillRoleInput => 'text field';
+
+  @override
+  String get phoneSkillRoleList => 'list';
+
+  @override
+  String get phoneSkillRoleTab => 'tab';
+
+  @override
+  String get phoneSkillRoleSwitch => 'switch';
+
+  @override
+  String get phoneSkillRoleCheckbox => 'checkbox';
+
+  @override
+  String get phoneSkillRoleImage => 'image';
+
+  @override
+  String get phoneSkillRoleLink => 'link';
+
+  @override
+  String get phoneSkillDirUp => 'up';
+
+  @override
+  String get phoneSkillDirDown => 'down';
+
+  @override
+  String get phoneSkillDirLeft => 'left';
+
+  @override
+  String get phoneSkillDirRight => 'right';
+
+  @override
+  String get phoneSkillKeyBack => 'Back';
+
+  @override
+  String get phoneSkillKeyHome => 'Home';
+
+  @override
+  String get phoneSkillKeyEnter => 'Enter';
+
+  @override
+  String phoneSkillConditionGroup(String text) {
+    return '($text)';
+  }
+
+  @override
+  String phoneSkillStepPageCap(int pages) {
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: ', up to $pages pages',
+      one: ', up to 1 page',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String phoneSkillStepScrollIn(String target, String dir) {
+    return 'Scroll $dir in $target';
+  }
+
+  @override
+  String get phoneSkillScriptRemove => 'Stop replaying';
+
+  @override
+  String get phoneSkillScriptRemoveTitle => 'Stop replaying this skill?';
+
+  @override
+  String get phoneSkillScriptRemoveBody =>
+      'The script is removed and the skill stays; the model will do it step by step. To bring it back, use Restore previous version on the skill page.';
+
+  @override
+  String get phoneSkillScriptRemoveConfirm => 'Stop replaying';
+
+  @override
+  String get phoneSkillScriptRemoved => 'The model will now do it step by step';
+
+  @override
+  String get phoneSkillScriptRenameTitle => 'Parameter name';
+
+  @override
+  String get phoneSkillScriptRenameHint => 'The model passes the value under this name when replaying';
+
+  @override
+  String get phoneSkillScriptRenamed => 'Renamed';
+
+  @override
+  String get phoneSkillScriptGone => 'This skill no longer has a replay script.';
 
   @override
   String get phoneModeTitle => 'How Wenwen.ai confirms';
@@ -12705,7 +16485,7 @@ class L10nEn extends L10n {
   String get phoneUnlockOwnApp => 'Wenwen.ai itself';
 
   @override
-  String get phoneUnlockOwnAppHint => 'Tap and type inside Wenwen.ai';
+  String get phoneUnlockOwnAppHint => 'Read and open Wenwen.ai’s screens';
 
   @override
   String get phoneUnlockBusy => 'Can’t turn on while a task is running';
@@ -12738,7 +16518,7 @@ class L10nEn extends L10n {
   String get phoneUnlockConfirmSecretsTitle => 'Let AI fill in passwords and codes?';
 
   @override
-  String get phoneUnlockConfirmOwnAppTitle => 'Let AI operate Wenwen.ai itself?';
+  String get phoneUnlockConfirmOwnAppTitle => 'Let AI read Wenwen.ai itself?';
 
   @override
   String get phoneUnlockCanTitle => 'Once on, AI can';
@@ -12784,14 +16564,13 @@ class L10nEn extends L10n {
   String get phoneUnlockSecretsRisk2 => 'It could complete a payment or transfer you didn’t intend';
 
   @override
-  String get phoneUnlockOwnAppCan1 => 'Tap and type inside Wenwen.ai, including changing settings';
+  String get phoneUnlockOwnAppCan1 => 'Open Wenwen.ai’s pages; tapping and typing stay blocked';
 
   @override
   String get phoneUnlockOwnAppCan2 => 'Read conversations and settings on Wenwen.ai’s screens';
 
   @override
-  String get phoneUnlockOwnAppRisk1 =>
-      'Malicious instructions could lead AI to approve its own requests or turn confirmations off';
+  String get phoneUnlockOwnAppRisk1 => 'Text on these screens could carry instructions that mislead the AI';
 
   @override
   String get phoneUnlockOwnAppRisk2 => 'What’s on these screens is sent to the model';
@@ -13274,6 +17053,23 @@ class L10nEn extends L10n {
   String get pluginsSettingsReadOnly => 'This host’s settings are read-only';
 
   @override
+  String get pluginsImportLocal => 'Import from local file';
+
+  @override
+  String pluginsImportLocalConfirm(String name, String version) {
+    return 'Package: $name · Version: $version\n\nCode runs in this phone’s local engine. Only install packages you trust.';
+  }
+
+  @override
+  String get pluginsImportLocalInvalid => 'Choose a .tgz Wenwen.ai plugin built with npm pack.';
+
+  @override
+  String get pluginsImportLocalTooLarge => 'Package too large: max 32 MB compressed, 128 MB unpacked.';
+
+  @override
+  String get pluginsImportLocalReadFailed => 'Couldn’t read or save the package. Pick the file again.';
+
+  @override
   String get pluginsImportLocalOnly => 'Can only import to this phone';
 
   @override
@@ -13293,6 +17089,10 @@ class L10nEn extends L10n {
 
   @override
   String get pluginsAfterRestart => 'Takes effect after restart';
+
+  @override
+  String get pluginsPhoneSkillNotCarried =>
+      'Files imported. Phone skills don’t carry over; this phone has to learn it again';
 
   @override
   String get pluginsSettingsChanged => 'Settings just changed';
@@ -13346,7 +17146,7 @@ class L10nEn extends L10n {
 
   @override
   String get pluginsOfficialToggleOnly =>
-      'Official components can only be turned on or off, and apply to all chats on this host';
+      'Official components can only be toggled, and apply to all chats on this host';
 
   @override
   String get pluginsOfficial => 'Official';
@@ -13392,7 +17192,7 @@ class L10nEn extends L10n {
   @override
   String pluginsMarketCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count plugins', one: '1 plugin');
-    return '$_temp0 · from dshfind';
+    return '$_temp0 · from Plugin Hub';
   }
 
   @override
@@ -13448,7 +17248,7 @@ class L10nEn extends L10n {
 
   @override
   String pluginsRestartExplanation(String name) {
-    return 'Restart the engine to apply “$name”. Replies in progress will be interrupted.';
+    return 'Restart the engine to apply “$name”. Any active reply will stop.';
   }
 
   @override
@@ -13462,7 +17262,7 @@ class L10nEn extends L10n {
 
   @override
   String pluginsBuildScriptWarning(String host) {
-    return 'Scripts run with Wenwen.ai’s permissions on $host and can read and write files and access the internet. Only allow this if you trust the plugin.';
+    return 'Scripts run with Wenwen.ai’s permissions on $host and can read/write files or access the network.\n\nAllow only if you trust this plugin.';
   }
 
   @override
@@ -13483,7 +17283,7 @@ class L10nEn extends L10n {
 
   @override
   String pluginsUninstallExplanation(String host) {
-    return 'The plugin will be removed from $host. Its data and settings will stay.';
+    return 'Removes the plugin from $host. Its data and settings stay.';
   }
 
   @override
@@ -13905,32 +17705,31 @@ class L10nEn extends L10n {
 
   @override
   String get pluginsNotificationSettingsFailed =>
-      'Couldn’t open system settings. Turn on notifications in Settings → Apps → Wenwen.ai → Notifications.';
+      'Couldn’t open system settings. Enable notifications in Settings › Apps › Wenwen.ai › Notifications.';
 
   @override
   String get pluginsSystemNotificationsOff => 'System notifications are off';
 
   @override
-  String get pluginsBackgroundNoAlerts => 'You won’t get alerts while the app is in the background';
+  String get pluginsBackgroundNoAlerts => 'No alerts while in the background';
 
   @override
   String get pluginsApprovalNotificationsOff => '“Needs approval” notifications are off';
 
   @override
-  String get pluginsBackgroundNoApprovalAlerts => 'You won’t get approval alerts while the app is in the background';
+  String get pluginsBackgroundNoApprovalAlerts => 'No approval alerts while in the background';
 
   @override
   String get pluginsDoneNotificationsOff => '“Turn ended” notifications are off';
 
   @override
-  String get pluginsBackgroundNoDoneAlerts =>
-      'You won’t get completion or error alerts while the app is in the background';
+  String get pluginsBackgroundNoDoneAlerts => 'No completion or error alerts while in the background';
 
   @override
   String get pluginsTurnOn => 'Turn on';
 
   @override
-  String get pluginsNotificationsDescription => 'Get alerts when chats finish or need you';
+  String get pluginsNotificationsDescription => 'Get alerts when chats finish or need input';
 
   @override
   String get pluginsAllowNotifications => 'Allow notifications';
@@ -14117,7 +17916,7 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get pluginsLocalPluginUnshareable => 'This plugin was installed locally and can’t be shared';
+  String get pluginsLocalPluginUnshareable => 'Locally installed plugins can’t be shared';
 
   @override
   String get pluginsSharePlugin => 'Share plugin';
@@ -14220,12 +18019,12 @@ class L10nEn extends L10n {
 
   @override
   String pluginsUpdateCurrentWarning(String to) {
-    return 'The current version will be uninstalled, then $to installed. If installation fails, the plugin will need to be reinstalled.';
+    return 'Uninstalls the current version before installing $to.\n\nIf it fails, the plugin will be removed and must be reinstalled.';
   }
 
   @override
   String pluginsUpdateVersionWarning(String from, String to) {
-    return '$from will be uninstalled, then $to installed. If installation fails, the plugin will need to be reinstalled.';
+    return 'Uninstalls $from before installing $to.\n\nIf it fails, the plugin will be removed and must be reinstalled.';
   }
 
   @override
@@ -14262,24 +18061,24 @@ class L10nEn extends L10n {
 
   @override
   String pluginsRelayCommandInstruction(String host) {
-    return 'DSH Remote only supports turning plugins on or off. Run this in a terminal on $host:';
+    return 'Over Wenwen.ai Remote relay, plugins can only be toggled. Run this in a terminal on $host:';
   }
 
   @override
   String get pluginsPermissionLocalThirdParty =>
-      'Plugins run with Wenwen.ai’s permissions: they can read and write files, run commands, and read API keys and phone storage you’ve granted access to. They aren’t restricted by the workspace sandbox. Provided by a third party and not reviewed by Wenwen.ai.';
+      'Runs with Wenwen.ai’s permissions outside the workspace sandbox: can read/write files, run commands, and access API keys and granted phone storage.\nThird-party plugin — not reviewed by DSH.';
 
   @override
   String get pluginsPermissionLocalTrusted =>
-      'Plugins run with Wenwen.ai’s permissions: they can read and write files, run commands, and read API keys and phone storage you’ve granted access to. They aren’t restricted by the workspace sandbox. Only install plugins you trust.';
+      'Runs with Wenwen.ai’s permissions outside the workspace sandbox: can read/write files, run commands, and access API keys and granted phone storage.\nOnly install plugins you trust.';
 
   @override
   String get pluginsPermissionRemoteThirdParty =>
-      'Plugins run with Wenwen.ai’s permissions: they can read and write files, run commands, and read API keys. They aren’t restricted by the workspace sandbox. Provided by a third party and not reviewed by Wenwen.ai.';
+      'Runs with Wenwen.ai’s permissions outside the workspace sandbox: can read/write files, run commands, and access API keys.\nThird-party plugin — not reviewed by DSH.';
 
   @override
   String get pluginsPermissionRemoteTrusted =>
-      'Plugins run with Wenwen.ai’s permissions: they can read and write files, run commands, and read API keys. They aren’t restricted by the workspace sandbox. Only install plugins you trust.';
+      'Runs with Wenwen.ai’s permissions outside the workspace sandbox: can read/write files, run commands, and access API keys.\nOnly install plugins you trust.';
 
   @override
   String pluginsSelectedQrCount(int count) {
@@ -14821,6 +18620,182 @@ class L10nEn extends L10n {
   }
 
   @override
+  String get pullRequestRowTitle => 'PR';
+
+  @override
+  String get pullRequestDraft => 'Draft';
+
+  @override
+  String get pullRequestMerged => 'Merged';
+
+  @override
+  String get pullRequestClosed => 'Closed';
+
+  @override
+  String get pullRequestOpen => 'Open';
+
+  @override
+  String pullRequestChecksShort(int passed, int total) {
+    return 'CI $passed/$total';
+  }
+
+  @override
+  String get pullRequestConflicts => 'Conflicts';
+
+  @override
+  String get pullRequestChangesRequested => 'Changes requested';
+
+  @override
+  String get pullRequestApproved => 'Approved';
+
+  @override
+  String get pullRequestReviewRequired => 'Review required';
+
+  @override
+  String get pullRequestSignInValue => 'Sign in to see';
+
+  @override
+  String get pullRequestNoAccessValue => 'No access';
+
+  @override
+  String get pullRequestRateLimitedValue => 'GitHub rate limit';
+
+  @override
+  String get pullRequestCiFailing => 'Some checks failed';
+
+  @override
+  String get pullRequestCiRunning => 'Checks running';
+
+  @override
+  String get pullRequestCiPassing => 'All checks passed';
+
+  @override
+  String get pullRequestCiCancelled => 'A check was cancelled';
+
+  @override
+  String get pullRequestChecks => 'Checks';
+
+  @override
+  String pullRequestChecksFailed(int count) {
+    return '$count failed';
+  }
+
+  @override
+  String pullRequestChecksRunning(int count) {
+    return '$count running';
+  }
+
+  @override
+  String pullRequestChecksPassed(int count) {
+    return '$count passed';
+  }
+
+  @override
+  String pullRequestChecksCancelled(int count) {
+    return '$count cancelled';
+  }
+
+  @override
+  String pullRequestChecksSkipped(int count) {
+    return '$count skipped';
+  }
+
+  @override
+  String get pullRequestChecksNone => 'No checks on this commit';
+
+  @override
+  String get pullRequestChecksTruncated => 'Only the first 100 are listed';
+
+  @override
+  String pullRequestChecksShowRest(int count) {
+    return '$count more';
+  }
+
+  @override
+  String get pullRequestChecksHideRest => 'Show less';
+
+  @override
+  String get pullRequestReview => 'Review';
+
+  @override
+  String get pullRequestReviewNone => 'No reviews yet';
+
+  @override
+  String get pullRequestReviewWaiting => 'Waiting for review';
+
+  @override
+  String get pullRequestMerge => 'Merge';
+
+  @override
+  String get pullRequestMergeReady => 'Ready to merge';
+
+  @override
+  String get pullRequestMergeConflicts => 'Has conflicts to resolve';
+
+  @override
+  String get pullRequestMergeBlocked => 'Blocked by branch protection';
+
+  @override
+  String pullRequestMergeBehind(String base) {
+    return 'Behind $base';
+  }
+
+  @override
+  String get pullRequestMergeUnknown => 'GitHub is still checking';
+
+  @override
+  String get pullRequestOpenOnGitHub => 'Open on GitHub';
+
+  @override
+  String get pullRequestOpenFailed => 'Couldn\'t open the browser';
+
+  @override
+  String get pullRequestRefresh => 'Refresh';
+
+  @override
+  String get pullRequestStale => 'Can\'t reach GitHub right now. This is what it said last.';
+
+  @override
+  String pullRequestRateLimited(String time) {
+    return 'Without a sign-in, GitHub allows 60 requests an hour per network; more at $time. Signed in, it’s 5000 an hour.';
+  }
+
+  @override
+  String pullRequestSignInNeeded(String repo) {
+    return '$repo may be private. Sign in to GitHub to see its pull request and checks.';
+  }
+
+  @override
+  String pullRequestNoAccess(String login, String repo) {
+    return 'The GitHub account @$login can\'t see $repo. An organization may need to approve this app on GitHub first, or use an account with access.';
+  }
+
+  @override
+  String get pullRequestSignIn => 'Sign in to GitHub';
+
+  @override
+  String get pullRequestSwitchAccount => 'Use another account';
+
+  @override
+  String pullRequestSignedIn(String login) {
+    return 'Checked as @$login on GitHub';
+  }
+
+  @override
+  String get pullRequestAnonymous =>
+      'Not signed in to GitHub: public repositories only, and GitHub allows 60 requests an hour per network';
+
+  @override
+  String get pullRequestSignOut => 'Sign out';
+
+  @override
+  String get pullRequestSignInTitle => 'Sign in to GitHub for PRs';
+
+  @override
+  String get pullRequestSignInLead =>
+      'Signed in, private repositories\' pull requests and CI show too. GitHub\'s repo scope also allows writing; the app only uses it to read pull requests, checks and reviews. The token stays on this device and only goes to api.github.com. Revoke it any time in GitHub\'s Settings › Applications.';
+
+  @override
   String get readListUpdating => 'Updating · previous results';
 
   @override
@@ -14840,11 +18815,11 @@ class L10nEn extends L10n {
 
   @override
   String get remoteManagedHelp =>
-      'Start or reuse app-managed Wenwen.ai. A live instance that cannot be reused is never replaced automatically.';
+      'Starts or reuses app-managed DSH. Never auto-replaces a live instance that can’t be reused.';
 
   @override
   String get remoteAttachOnlyHelp =>
-      'Forward only to a fixed port on remote 127.0.0.1. Never start, stop or restart Wenwen.ai.';
+      'Forwards to a fixed port on remote 127.0.0.1 only—never starts, stops, or restarts DSH.';
 
   @override
   String get remoteDshPort => 'Remote Wenwen.ai port';
@@ -14854,29 +18829,29 @@ class L10nEn extends L10n {
 
   @override
   String get remoteDshTokenHelp =>
-      'Enter the token from the existing instance’s launch URL. It stays in secure storage on this phone.';
+      'Paste the token from the existing instance’s launch URL. Stored securely on this phone only.';
 
   @override
   String get remoteAttachWorkingDirectoryHelp =>
-      'Existing instances are not probed for a home directory. Use a remote absolute path, or leave empty for Wenwen.ai’s default.';
+      'Existing instances aren’t probed for a home folder. Enter a remote absolute path, or leave blank for Wenwen.ai’s default.';
 
   @override
   String get remoteSshCompression => 'SSH compression';
 
   @override
   String get remoteSshCompressionHelp =>
-      'On by default. Negotiate compression after authentication; use uncompressed transport if unsupported.';
+      'On by default. Enables compression after auth, falling back to uncompressed if unsupported.';
 
   @override
   String get remoteRestartManaged => 'Restart managed Wenwen.ai';
 
   @override
   String get remoteRestartManagedWarning =>
-      'This stops the remote Wenwen.ai recorded by the app and starts it again. Other clients and active chats may be interrupted. Continue only after checking nobody else is using it. Normal connection tests never do this.';
+      'Stops and restarts the remote Wenwen.ai tracked by the app, which may interrupt other clients and active chats.\n\nMake sure no one else is using it first. Regular connection tests never do this.';
 
   @override
   String get remoteErrSharedInstance =>
-      'Remote managed Wenwen.ai is still running, but its start command differs or its launch log is missing. To protect shared use, it was not restarted. Check the settings, use Attach only, or explicitly choose Restart managed Wenwen.ai in Edit host.';
+      'Managed Wenwen.ai is running on the host, but its start command differs or its launch log is missing.\n\nIt wasn’t auto-restarted to protect shared use. Check settings, switch to “Attach only”, or choose “Restart managed Wenwen.ai” in Edit host.';
 
   @override
   String get remoteErrAttachSettings => 'Enter a valid remote Wenwen.ai port and launch token';
@@ -14885,7 +18860,7 @@ class L10nEn extends L10n {
   String get remoteDshAttached => 'Connected to existing Wenwen.ai';
 
   @override
-  String get remoteStartupSection => 'On launch';
+  String get remoteConnectionSettings => 'Connection settings';
 
   @override
   String get remoteAutoConnectOnStartup => 'Connect to the last host';
@@ -14936,11 +18911,11 @@ class L10nEn extends L10n {
 
   @override
   String remoteErrHostRemoved(String name) {
-    return '$name is no longer in your DSH Remote account';
+    return '$name is no longer in your Wenwen.ai Remote account';
   }
 
   @override
-  String get remoteErrRelaySignInExpired => 'DSH Remote sign-in expired';
+  String get remoteErrRelaySignInExpired => 'Wenwen.ai Remote sign-in expired';
 
   @override
   String get remoteErrIdentityKeyChanged => 'Host identity key has changed';
@@ -14955,7 +18930,7 @@ class L10nEn extends L10n {
   String get remoteErrHostRejected => 'Host declined the connection';
 
   @override
-  String get remoteErrHostNotOwned => 'Host isn’t in your DSH Remote account';
+  String get remoteErrHostNotOwned => 'Host isn’t in your Wenwen.ai Remote account';
 
   @override
   String get remoteErrUpdateNeeded => 'Version mismatch. Update Wenwen.ai and the host’s remote plugin';
@@ -15011,7 +18986,7 @@ class L10nEn extends L10n {
 
   @override
   String get remoteErrDshMissing =>
-      'dsh isn’t installed on the host. Install it and retry, or enter its full path as the start command.';
+      'dsh isn’t installed on this host. Install it first, or enter its full path as the start command.';
 
   @override
   String get remoteStartCommandExample => 'Example start command: ~/.nvm/versions/node/v22.0.0/bin/dsh web';
@@ -15056,7 +19031,7 @@ class L10nEn extends L10n {
 
   @override
   String get remoteErrDshTokenRejected =>
-      'Remote Wenwen.ai rejected the token; it was not restarted. Check the token, or explicitly restart the managed instance in Edit host.';
+      'Remote Wenwen.ai rejected the token and wasn’t auto-restarted. Check the token, or manually restart the managed instance in Edit host.';
 
   @override
   String get remoteErrDshSignIn => 'Couldn’t sign in to remote Wenwen.ai';
@@ -15618,7 +19593,7 @@ class L10nEn extends L10n {
 
   @override
   String remoteHostKeyFirstConnection(String name, String address) {
-    return 'First connection to “$name” ($address). Check the fingerprint to confirm it’s your host.';
+    return 'First time connecting to “$name” ($address). Verify the fingerprint to confirm it’s your host.';
   }
 
   @override
@@ -15629,12 +19604,12 @@ class L10nEn extends L10n {
 
   @override
   String remoteRelayKeyChangedBody(String name) {
-    return 'The identity key for “$name” has changed. Continue only if you’ve reinstalled the remote plugin on this host. Someone may be impersonating it.';
+    return 'The identity key for “$name” has changed.\n\nContinue only if you reinstalled its remote plugin—otherwise someone may be impersonating this host.';
   }
 
   @override
   String remoteRelayKeyFirstBody(String name) {
-    return 'First connection to “$name”. Check that the identity fingerprint matches the one shown by the host’s remote plugin before continuing.';
+    return 'First connection to “$name”. Make sure the fingerprint matches the host’s remote plugin before continuing.';
   }
 
   @override
@@ -15667,7 +19642,7 @@ class L10nEn extends L10n {
 
   @override
   String get remoteRelaySwitchWarning =>
-      'DSH Remote connects to one host at a time. Switching disconnects the previous host.';
+      'Wenwen.ai Remote connects to one host at a time. Switching disconnects the previous host.';
 
   @override
   String get remoteConnectComputer => 'Connect a computer or server';
@@ -15676,7 +19651,7 @@ class L10nEn extends L10n {
   String get remoteManageHosts => 'Manage remote hosts';
 
   @override
-  String get remoteConnectionMethods => 'Via SSH or DSH Remote';
+  String get remoteConnectionMethods => 'Via SSH or Wenwen.ai Remote';
 
   @override
   String get remoteRelayLoginRequired => 'Enter the server address, email and password';
@@ -15689,7 +19664,7 @@ class L10nEn extends L10n {
 
   @override
   String get remoteSelfHostedSignInHelp =>
-      'Enter your server address. Sign in with email and password, or use this server to choose another sign-in method.';
+      'Enter your server URL to sign in with email and password, or switch to it first for other sign-in options.';
 
   @override
   String get remoteUseServer => 'Use this server';
@@ -15723,9 +19698,6 @@ class L10nEn extends L10n {
 
   @override
   String get remoteSshDirect => 'No third-party server';
-
-  @override
-  String get remoteOtherMethods => 'Other methods';
 
   @override
   String get remoteWebConsole => 'Web remote console';
@@ -15787,6 +19759,11 @@ class L10nEn extends L10n {
   String get remoteSwitchWarning => 'Connects to one host at a time. Switching disconnects the previous host.';
 
   @override
+  String remoteHostOfflineHint(String name) {
+    return '“$name” is offline. Start Wenwen.ai on that computer and try again.';
+  }
+
+  @override
   String get remoteRefreshHosts => 'Refresh hosts';
 
   @override
@@ -15802,14 +19779,14 @@ class L10nEn extends L10n {
   String get remoteRelaySetupHelp => 'Install the remote plugin in the host’s Wenwen.ai and sign in';
 
   @override
-  String get remoteRelaySignOutTitle => 'Sign out of DSH Remote?';
+  String get remoteRelaySignOutTitle => 'Sign out of Wenwen.ai Remote?';
 
   @override
   String get remoteRelaySignOutBody =>
-      'This phone will be removed from your account. Wenwen.ai and chats on the host stay. You can sign in again anytime.';
+      'Removes this phone from your account. Wenwen.ai and chats on your hosts stay intact, and you can sign in again anytime.';
 
   @override
-  String get remoteRelaySignInTitle => 'Sign in to DSH Remote';
+  String get remoteRelaySignInTitle => 'Sign in to Wenwen.ai Remote';
 
   @override
   String get remoteRelaySignInHelp => 'No network setup. End-to-end encrypted connection.';
@@ -15851,7 +19828,7 @@ class L10nEn extends L10n {
 
   @override
   String get remoteHostKeyResetBody =>
-      'Only do this if the host was reinstalled or replaced. You’ll be asked to check the fingerprint next time you connect.';
+      'Only reset if the host was reinstalled or replaced. You’ll verify its fingerprint again on next connect.';
 
   @override
   String get remoteReset => 'Reset';
@@ -15863,7 +19840,7 @@ class L10nEn extends L10n {
 
   @override
   String get remoteDeleteHostBody =>
-      'This host’s settings and the password and private key saved on this phone will be deleted. Wenwen.ai and chats on the host stay.';
+      'Deletes this host’s settings, saved password, and private key from this phone. Wenwen.ai and chats on the host stay intact.';
 
   @override
   String remoteErrReadKey(String error) {
@@ -15909,6 +19886,13 @@ class L10nEn extends L10n {
   @override
   String get remoteKeyStorageHelp =>
       'Saved only on this phone, encrypted by Android Keystore. Supports Ed25519, RSA and ECDSA.';
+
+  @override
+  String get remotePasswordStorageHelpIos => 'Saved only on this phone, encrypted by the system keychain';
+
+  @override
+  String get remoteKeyStorageHelpIos =>
+      'Saved only on this phone, encrypted by the system keychain. Supports Ed25519, RSA and ECDSA.';
 
   @override
   String get remotePrivateKey => 'Private key';
@@ -16044,7 +20028,7 @@ class L10nEn extends L10n {
   String get remoteDirectoryGo => 'Go';
 
   @override
-  String get remoteDirectoryAbsolutePath => 'Enter the full path, starting with “/”';
+  String get remoteDirectoryAbsolutePath => 'Enter the full path, like /root/workspace or C:/Users/me';
 
   @override
   String get remoteDirectoryNewFolder => 'New folder';
@@ -16305,7 +20289,7 @@ class L10nEn extends L10n {
 
   @override
   String remoteHostKeyVerifyCommand(String command) {
-    return 'Run $command on that host to see the same fingerprint. Wenwen.ai will refuse to connect if it changes.';
+    return 'Run $command on the host to verify this fingerprint. Wenwen.ai will block connections if it ever changes.';
   }
 
   @override
@@ -16382,21 +20366,19 @@ class L10nEn extends L10n {
   String get remoteNetworkFallback => 'Fallback reason';
 
   @override
-  String get remoteNetworkFallbackUnknown =>
-      'A direct connection wasn’t available; an available route was selected automatically.';
+  String get remoteNetworkFallbackUnknown => 'Direct connection failed; switched to an available route.';
 
   @override
   String get remoteNetworkFallbackWebrtcUnavailable => 'WebRTC is unavailable on this device; using Relay.';
 
   @override
-  String get remoteNetworkFallbackDirectFailed => 'LAN / P2P couldn’t connect; tried the next available route.';
+  String get remoteNetworkFallbackDirectFailed => 'LAN / P2P failed; tried fallback route.';
 
   @override
-  String get remoteNetworkFallbackDirectTimeout => 'LAN / P2P timed out; tried the next available route.';
+  String get remoteNetworkFallbackDirectTimeout => 'LAN / P2P timed out; tried fallback route.';
 
   @override
-  String get remoteNetworkFallbackDirectRecentlyFailed =>
-      'A recent direct attempt failed; using an available relay for this connection.';
+  String get remoteNetworkFallbackDirectRecentlyFailed => 'Recent direct attempt failed; using relay for now.';
 
   @override
   String get remoteNetworkFallbackTurnUnavailable => 'TURN is unavailable; using Relay.';
@@ -16411,10 +20393,33 @@ class L10nEn extends L10n {
   String get remoteNetworkFallbackPathUnverified => 'The WebRTC route type hasn’t been confirmed.';
 
   @override
-  String get remoteNetworkSnapshotHint => 'Shows the last confirmed route and latency. Refresh to check again.';
+  String get remoteNetworkSnapshotHint => 'Shows the last measured route and latency. Refresh to retest.';
 
   @override
   String get remoteNetworkObservedAt => 'Last checked';
+
+  @override
+  String get remoteHostedLoadFailed => 'Couldn’t load saved links. Please retry.';
+
+  @override
+  String get remoteHostedSaveFailed => 'Couldn’t save link changes. Please retry.';
+
+  @override
+  String get remoteHostedDeleteSaveFailed => 'Deletion didn’t save—the link is still active. Please retry.';
+
+  @override
+  String get remoteHostedUndoUnsaved =>
+      'Deletion cancelled for now, but the undo wasn’t saved and may resume after restart. Retry saving in “My shared links”.';
+
+  @override
+  String get remoteHostedUndoFailed => 'Couldn’t restore sharing—deletion may have started. Check “My shared links”.';
+
+  @override
+  String get remoteHostedCreatedUnsaved =>
+      'Link created and ready to share, but not saved locally. Keep a copy and retry saving in “My shared links”.';
+
+  @override
+  String get remoteHostedStopFailed => 'Couldn’t stop sharing—the link is still active. Please retry.';
 
   @override
   String get remoteNetworkLocalIpVersion => 'Phone ICE IP version';
@@ -16426,18 +20431,15 @@ class L10nEn extends L10n {
   String get remoteNetworkIceProtocol => 'ICE protocol';
 
   @override
-  String get remoteTransferSettings => 'Remote transfer';
-
-  @override
   String get remoteCompactHistory => 'Compact history';
 
   @override
   String get remoteErrHistoryModeChanged =>
-      'The Host no longer supports compact history. Switch to another host and back, or restart the app, to reload history.';
+      'This host no longer supports compact history. Switch hosts and back, or restart the app to reload.';
 
   @override
   String get remoteCompactHistoryHint =>
-      'Reduces historical tool details on supporting DSH Remote Hosts; live replies and approvals stay unchanged. Switch hosts or restart the app to apply. Older Hosts keep full history.';
+      'Trims tool details in older messages while keeping live replies and approvals intact.\n\nApplies after switching hosts or restarting the app; older hosts still send full history.';
 
   @override
   String get searchKwRemoteCompactHistory => 'compact slim lite history tools transfer bandwidth remote';
@@ -16447,7 +20449,7 @@ class L10nEn extends L10n {
 
   @override
   String get remotePairEntryHint =>
-      'Scan the code the Remote plugin shows on your computer. No Remote account needed; sign in to DeepSeek first.';
+      'Scan the QR code in your computer’s Remote plugin. No Remote account needed (sign in to DeepSeek first).';
 
   @override
   String get remotePairAddComputer => 'Add a computer by scanning';
@@ -16456,18 +20458,17 @@ class L10nEn extends L10n {
   String get remotePairTitle => 'Pair a computer';
 
   @override
-  String get remotePairSubtitle =>
-      'No Remote account needed. Your DeepSeek password and sign-in tokens are never sent.';
+  String get remotePairSubtitle => 'No Remote account needed; your DeepSeek password and tokens are never sent.';
 
   @override
   String get remotePairNeedsDeepSeek => 'Sign in to DeepSeek first';
 
   @override
   String get remotePairNeedsDeepSeekBody =>
-      'Pairing needs the DeepSeek account signed in on Wenwen.ai. Only its account ID goes along, to label this phone; no password, cookie or token.';
+      'Sign in to DeepSeek in Wenwen.ai first.\n\nPairing only sends your account ID to label this phone—never your password, cookie, or token.';
 
   @override
-  String get remotePairScanHint => 'Point the camera at the pairing code the Remote plugin shows on your computer';
+  String get remotePairScanHint => 'Scan the pairing QR code in your computer’s Remote plugin';
 
   @override
   String get remotePairPasteLink => 'Paste pairing link';
@@ -16476,7 +20477,7 @@ class L10nEn extends L10n {
   String get remotePairPasteEmpty => 'No pairing link on the clipboard';
 
   @override
-  String get remotePairScannerFailed => 'The QR reader is unavailable. Paste the pairing link to continue pairing.';
+  String get remotePairScannerFailed => 'QR scanner unavailable. Paste the pairing link instead.';
 
   @override
   String get remotePairFromImage => 'From photos';
@@ -16486,10 +20487,16 @@ class L10nEn extends L10n {
 
   @override
   String get remotePairCameraDenied =>
-      'No camera access. Turn it on in system settings, or use From photos or Paste pairing link.';
+      'Camera access denied. Enable it in Settings, or use “From photos” or “Paste pairing link”.';
 
   @override
-  String get remotePairCameraFailed => 'The camera didn’t open. Use From photos or Paste pairing link.';
+  String get remotePairCameraFailed => 'Couldn’t open camera. Try “From photos” or “Paste pairing link”.';
+
+  @override
+  String get remotePairSystemScan => 'Scan';
+
+  @override
+  String get remotePairSystemScanHint => 'Uses the system scanner; also supports picking a screenshot';
 
   @override
   String get remotePairReading => 'Reading the pairing code…';
@@ -16507,11 +20514,10 @@ class L10nEn extends L10n {
   String get remotePairFingerprint => 'Computer fingerprint';
 
   @override
-  String get remotePairFingerprintHint =>
-      'Check that it matches the fingerprint in the Remote plugin on your computer before you continue.';
+  String get remotePairFingerprintHint => 'Make sure this matches the fingerprint in your computer’s Remote plugin.';
 
   @override
-  String get remotePairConfirm => 'It’s this computer, pair';
+  String get remotePairConfirm => 'Yes, pair this computer';
 
   @override
   String get remotePairNotThis => 'Not this one, scan again';
@@ -16529,11 +20535,10 @@ class L10nEn extends L10n {
 
   @override
   String get remotePairCodeHint =>
-      'Type it into the Remote plugin on your computer, then click Confirm binding. Nothing more to do on the phone.';
+      'Enter it in your computer’s Remote plugin and click “Confirm binding”. Nothing else needed here.';
 
   @override
-  String get remotePairOneAttempt =>
-      'One attempt only: a wrong code ends this pairing, and you’ll need a new code on the computer.';
+  String get remotePairOneAttempt => 'One shot only: a wrong code voids this pairing, and you’ll need a new QR code.';
 
   @override
   String remotePairWaiting(String countdown) {
@@ -16556,7 +20561,7 @@ class L10nEn extends L10n {
 
   @override
   String remotePairOtherServerBody(String server) {
-    return 'This code is from $server, not the Remote server Wenwen.ai uses now. Switch to it and continue? Each server keeps its own sign-in.';
+    return 'This QR code is from $server, not your current Remote server.\n\nSwitch and continue? Both sign-ins stay saved.';
   }
 
   @override
@@ -16575,25 +20580,24 @@ class L10nEn extends L10n {
   String get remotePairErrUnsupported => 'This Remote server doesn’t support pairing by scanning yet';
 
   @override
-  String get remotePairErrExpired => 'The code expired or was already used. Show a new pairing code on the computer.';
+  String get remotePairErrExpired => 'QR code expired or already used. Generate a new one on your computer.';
 
   @override
   String get remotePairErrCodeRejected =>
-      'The computer entered a wrong code, so this pairing is over. Show a new pairing code on the computer and scan again.';
+      'Wrong code entered, so this pairing is void. Generate a new QR code on your computer.';
 
   @override
   String get remotePairErrCancelled => 'Pairing cancelled';
 
   @override
   String get remotePairErrAccountConflict =>
-      'This phone is signed in to another Remote account than the computer’s. That sign-in is kept; to switch, sign out of Remote first.';
+      'This phone is signed in to a different Remote account than your computer.\n\nYour current sign-in is unchanged. Sign out of Remote first to switch.';
 
   @override
-  String get remotePairErrIdentity =>
-      'The pairing no longer matches this computer or this phone, so it stopped. Show a new pairing code on the computer.';
+  String get remotePairErrIdentity => 'Device mismatch—pairing stopped. Generate a new QR code on your computer.';
 
   @override
-  String get remotePairErrHostLimit => 'This account already has the maximum number of computers';
+  String get remotePairErrHostLimit => 'This account has reached its computer limit';
 
   @override
   String get remotePairErrNetwork => 'Can’t reach the Remote server. Check your network and try again.';
@@ -16607,14 +20611,14 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get remotePairSwitchFailedBody => 'But switching to it didn’t work. Try again, or pick it under Remote hosts.';
+  String get remotePairSwitchFailedBody => 'Couldn’t switch to it yet. Retry or select it under “Remote hosts”.';
 
   @override
   String get remotePairDone => 'Done';
 
   @override
   String get remotePairErrPinSave =>
-      'Paired, but this phone couldn’t store the computer’s fingerprint. Show a new pairing code on the computer and scan it again.';
+      'Paired, but couldn’t save the computer’s fingerprint. Generate a new QR code and scan again.';
 
   @override
   String get stateWorkspaceFilesHint => 'Files uploaded to the current workspace:';
@@ -16638,6 +20642,51 @@ class L10nEn extends L10n {
 
   @override
   String get stateRemoteUploadTooLarge => 'The file exceeds the remote upload protocol\'s size limit';
+
+  @override
+  String get remoteWebTitle => 'Wenwen.ai Web';
+
+  @override
+  String get remoteWebOpening => 'Opening Wenwen.ai Web…';
+
+  @override
+  String get remoteWebFailed => 'Couldn’t open Wenwen.ai Web';
+
+  @override
+  String get remoteWebRefresh => 'Refresh home page';
+
+  @override
+  String get remoteWebBusy => 'Too many people are using this right now. Please try again later.';
+
+  @override
+  String get remoteWebPairingRequired => 'Connection authorization expired. Reconnect or pair the Host again.';
+
+  @override
+  String get remoteWebHostNotReady =>
+      'The Host web page is not ready. Start Wenwen.ai Web and update the Remote plugin to 0.6.6 or later.';
+
+  @override
+  String get remoteWebReconnect => 'Disconnected. Reconnect to the Host before reopening.';
+
+  @override
+  String get remoteWebUnsafeUrl =>
+      'The web address could not be verified. Opening was stopped. Check the Host configuration.';
+
+  @override
+  String get remoteWebExchangeRejected => 'Access verification failed. Try again.';
+
+  @override
+  String get remoteWebSessionExpired => 'The web connection expired. Try again.';
+
+  @override
+  String get remoteWebPlatformUnavailable =>
+      'This platform does not yet support this web entry. Use the native remote interface.';
+
+  @override
+  String get remoteWebTryAgain => 'Temporarily unable to open the page. Check the Host connection and try again.';
+
+  @override
+  String get remoteWebUnavailable => 'Temporarily unable to open. Please try again later.';
 
   @override
   String get riskDontShowAgain => 'Don’t show again';
@@ -16669,7 +20718,7 @@ class L10nEn extends L10n {
 
   @override
   String get riskPetOverlayBody =>
-      'Turn on “Display over other apps” for Wenwen.ai in system settings so your pet can appear outside the app.';
+      'Allow “Display over other apps” for Wenwen.ai in settings so your pet can appear over other apps.';
 
   @override
   String get riskPetOverlayAction => 'Open settings';
@@ -16729,23 +20778,23 @@ class L10nEn extends L10n {
 
   @override
   String get phoneRuntimeUpgradeBase =>
-      'The new engine cannot be confirmed compatible with your Linux environment, so the update stopped. Your environment and installed tools were not deleted. Make a full backup and contact the maintainer for migration; do not reset or uninstall the app.';
+      'Update paused: the new engine may not match your Linux environment. Everything you installed is intact.\n\nMake a full backup and contact the maintainer to migrate—don’t reset or uninstall the app.';
 
   @override
   String get phoneRuntimeUpgradeManifest =>
-      'The runtime update manifest could not be safely identified. The update stopped and your environment was kept. Check the APK and contact the maintainer; do not reset the environment.';
+      'Couldn’t verify the runtime update manifest. Update paused and your environment is intact. Check the APK and contact the maintainer—don’t reset.';
 
   @override
   String get phoneRuntimeUpgradeInterrupted =>
-      'The runtime upgrade is incomplete. Your data and recovery state were kept. Retry installation. If it still fails, export diagnostics and contact the maintainer; do not reset or delete recovery directories.';
+      'Runtime upgrade was interrupted; your data and recovery files are safe. Try installing again—if it still fails, export diagnostics for the maintainer without resetting or deleting recovery folders.';
 
   @override
   String get phoneRuntimeUpgradeSymlink =>
-      'A system path was replaced by a custom link, so the environment cannot be updated safely. Your environment was kept. Back it up and contact the maintainer.';
+      'Update paused because a system path uses a custom symlink. Your environment is intact—back it up and contact the maintainer.';
 
   @override
   String get phoneRuntimeUpgradeRunning =>
-      'The engine or a leftover process has not been confirmed stopped. The update has not started. Stop the local engine and wait for cleanup before retrying; do not reset the environment.';
+      'Engine or leftover processes are still stopping, so the update hasn’t started. Stop the local engine, wait for cleanup, and retry—no need to reset.';
 
   @override
   String get schemaDocumentationTitle => 'Field descriptions';
@@ -16785,19 +20834,25 @@ class L10nEn extends L10n {
   String get searchNeedsAnimations => 'Available with animations on';
 
   @override
+  String get searchNeedsWorkshop => 'This build doesn\'t include the Workshop';
+
+  @override
   String get searchNeedsChat => 'Available with a chat open';
 
   @override
   String get searchKwTheme => 'appearance,colors,colours,accent,icons';
 
   @override
-  String get searchKwPets => 'pet,pets,companion,whale,overlay';
+  String get searchKwPets => 'pet,muse,mascot,overlay,companion';
 
   @override
   String get searchKwPerformance => 'battery,smooth,lag,lite,full,speed';
 
   @override
-  String get searchKwVoice => 'speech recognition,dictation,microphone,mic,voice';
+  String get searchKwVoice => 'speech recognition,dictation,microphone,mic,voice,read aloud,voice call,call,TTS,speech';
+
+  @override
+  String get searchKwVoiceReading => 'read aloud,reading voice,TTS,voice,Stella,Tide,speech';
 
   @override
   String get searchKwNotifications => 'alerts,push,banner,sound';
@@ -16864,7 +20919,7 @@ class L10nEn extends L10n {
   String get searchKwAccount => 'account,balance,top up,sign in,sign out,api key,usage,DeepSeek';
 
   @override
-  String get searchKwRemote => 'remote,ssh,computer,server,DSH Remote,connect';
+  String get searchKwRemote => 'remote,ssh,computer,server,Wenwen.ai Remote,connect';
 
   @override
   String get searchKwPermission => 'permissions,approval,don\'t ask,read only,full access,auto-run commands';
@@ -16960,6 +21015,9 @@ class L10nEn extends L10n {
   String get searchKwPetOverlayFraming => 'framing,full body,half body';
 
   @override
+  String get searchKwWorkshop => 'workshop,download pets,download companions,share pets,submit';
+
+  @override
   String get searchKwBlur => 'blur,glass,frosted';
 
   @override
@@ -16995,6 +21053,12 @@ class L10nEn extends L10n {
 
   @override
   String get searchKwPhoneAutoCollapse => 'floating bar,collapse,bubble';
+
+  @override
+  String get searchKwPhoneEdgeGlow => 'edge glow,glow,light,effect,border';
+
+  @override
+  String get searchKwPhoneSystemIsland => 'island,dynamic island,live updates,floating bar,capsule';
 
   @override
   String get searchKwPhoneReturn => 'return,come back';
@@ -17090,7 +21154,7 @@ class L10nEn extends L10n {
   String get searchKwPrivacy => 'privacy,data,logs,sharing,statistics';
 
   @override
-  String get searchKwAbout => 'about,version,update,licenses';
+  String get searchKwAbout => 'about,version,update,license,Wenwen.ai,wenwenai';
 
   @override
   String get searchKwPhoneConfirmEntry => 'confirmation,phone control,don\'t ask';
@@ -17127,11 +21191,11 @@ class L10nEn extends L10n {
 
   @override
   String get selfUpdateSecurityNote =>
-      'Every route remains subject to APK signatures and Android/vendor security policies. Skipping scans is not guaranteed. Root is unsupported; routes never switch automatically after a failure.';
+      'All routes follow APK signature and system security rules; scans may still run. Root isn’t supported, and failed routes won’t switch automatically.';
 
   @override
   String get selfUpdateNativeConfirm =>
-      'Only a verified update for this app is installed, with native confirmation still required. Authorizing Shizuku does not approve installation. Phone control and AI Shell can remain off.';
+      'Installs only verified updates for this app, with system confirmation still required. Authorizing Shizuku doesn’t approve installation, and Phone control can stay off.';
 
   @override
   String get selfUpdateAuthorize => 'Request Shizuku authorization for updates';
@@ -17152,11 +21216,11 @@ class L10nEn extends L10n {
 
   @override
   String get selfUpdateUnsupportedIdentity =>
-      'Only shell UID 2000 is supported; root and other identities are unsupported';
+      'Supports shell UID 2000 only; root and other identities aren’t supported';
 
   @override
   String get selfUpdateAdbHint =>
-      'Use this phone\'s paired wireless-debugging identity; connection starts only when you press Install. If unpaired, open the existing Android Shell pairing page without enabling Phone control or AI Shell. Pairing codes and ports are not saved or logged.';
+      'Uses this phone’s wireless-debugging pairing and connects only on Install—no need to enable Phone control or AI Shell. Pairing codes and ports are never saved or logged.';
 
   @override
   String get selfUpdatePairing => 'Open Android Shell pairing guidance';
@@ -17172,14 +21236,14 @@ class L10nEn extends L10n {
 
   @override
   String get selfUpdatePendingMessage =>
-      'The installation may still be running. There is no automatic retry or route switch. Check system prompts, then read the actual installed state.';
+      'Installation may still be running (no auto-retry or route switch). Check system prompts, then refresh the installed status.';
 
   @override
   String get selfUpdateUnknownTitle => 'Installation outcome unknown';
 
   @override
   String get selfUpdateUnknownMessage =>
-      'A timeout, lost connection, or exited process does not prove failure. There is no automatic retry or route switch. Read the actual installed state first.';
+      'A timeout or disconnect doesn’t mean it failed (no auto-retry or route switch). Check the actual installed status first.';
 
   @override
   String get selfUpdateReadResult => 'Read actual installed state';
@@ -17189,7 +21253,7 @@ class L10nEn extends L10n {
 
   @override
   String selfUpdateVerifiedVersion(String version, int code) {
-    return 'Current version $version (build $code), verified by the native layer.';
+    return 'Verified at $version (build $code).';
   }
 
   @override
@@ -17197,7 +21261,7 @@ class L10nEn extends L10n {
 
   @override
   String get selfUpdateFailedMessage =>
-      'The native layer reported this installation failed. Check system prompts and the error code, then explicitly choose an installation route.';
+      'Installation failed. Check the system prompt and error code, then pick an installation route to retry.';
 
   @override
   String selfUpdateErrorCode(String code) {
@@ -17209,7 +21273,109 @@ class L10nEn extends L10n {
 
   @override
   String get selfUpdateEndWaitingNote =>
-      'End this wait only after confirming the system is no longer installing. Clearing the record does not cancel a system installation or retry/switch routes. Native confirmation is required again.';
+      'Only end waiting once the system is done. This clears our wait state without cancelling the system install or auto-retrying; reinstalling still needs confirmation.';
+
+  @override
+  String get backupRecordFailed =>
+      'Couldn’t save the restore record locally. Note the conversation ID above and check the target host—don’t import again.';
+
+  @override
+  String get backupSearchKeywords => 'backup,restore,migrate,copy conversations,sync';
+
+  @override
+  String get backupTitle => 'Conversation backups';
+
+  @override
+  String get backupHint =>
+      'Save chats to this phone and restore them to any host’s workspace. Restoring creates a new chat without attachments, source files, or cross-chat links.';
+
+  @override
+  String get backupCancelled => 'Cancelled. Previously saved backups are still ready to use.';
+
+  @override
+  String get backupUnknown =>
+      'Restore outcome unknown (won’t auto-retry). Reconnect to the target host to check, or verify there directly.';
+
+  @override
+  String backupFailed(String code) {
+    return 'Failed ($code). Check your connection or storage and try again.';
+  }
+
+  @override
+  String backupSaved(int count) {
+    return 'Saved $count backups.';
+  }
+
+  @override
+  String backupSavedCloseFailed(int count) {
+    return 'Saved $count backups. The source export session didn’t close cleanly and will release on disconnect or idle.';
+  }
+
+  @override
+  String backupRestoreConfirm(String title, String workspace) {
+    return 'Restore “$title” into “$workspace”? Creates a new chat without overwriting existing history.';
+  }
+
+  @override
+  String backupRestored(String id) {
+    return 'Restored. New conversation: $id';
+  }
+
+  @override
+  String backupRestoredDetached(String id) {
+    return 'Restored, but not linked to the workspace (ID: $id). Find it on the target host—don’t import again.';
+  }
+
+  @override
+  String get backupOriginalDevice => 'Reconnect with the original Remote device identity to check the result.';
+
+  @override
+  String get backupStorageFailed =>
+      'Can’t read backups. Check app storage and system keys; existing backups are untouched.';
+
+  @override
+  String get backupConnectHost => 'Connect a paired Remote host to back up or restore.';
+
+  @override
+  String get backupNoWorkspace => 'Loading host workspaces… Create one on the host if none exist.';
+
+  @override
+  String get backupWorkspace => 'Entire workspace';
+
+  @override
+  String get backupToPhone => 'Back up to phone';
+
+  @override
+  String get backupExportUnsupported => 'This host doesn’t support export yet. Update its Remote plugin.';
+
+  @override
+  String get backupImportUnsupported => 'This host doesn’t support restore yet. Update its Remote plugin.';
+
+  @override
+  String get backupPending => 'Restores to check';
+
+  @override
+  String get backupCheck => 'Check';
+
+  @override
+  String get backupAcknowledge => 'Checked on the target';
+
+  @override
+  String get backupAcknowledgeConfirm =>
+      'Already verified on the target? Clearing this lets you import again manually, which may create a duplicate chat.';
+
+  @override
+  String get backupOnPhone => 'Backups on this phone';
+
+  @override
+  String get backupEmpty => 'No backups yet. They live only on this phone and are removed if you uninstall the app.';
+
+  @override
+  String get backupRestore => 'Restore to current workspace';
+
+  @override
+  String get backupDeleteConfirm =>
+      'Delete this local backup and its restore records? The chat on your host stays safe.';
 
   @override
   String get shellDeletePermanently => 'Delete permanently';
@@ -17221,12 +21387,11 @@ class L10nEn extends L10n {
   String get shellDeleteChecking => 'Checking whether this host supports permanent deletion…';
 
   @override
-  String get shellDeleteUnsupported =>
-      'This host does not support safe permanent deletion. Archive is still available.';
+  String get shellDeleteUnsupported => 'Permanent deletion isn’t supported on this host. Use Archive instead.';
 
   @override
   String get shellDeleteUnavailable =>
-      'Safe permanent deletion is unavailable. Reconnect or update this host; nothing was archived instead.';
+      'Permanent deletion is unavailable. Reconnect or update the host (nothing was archived).';
 
   @override
   String shellDeleteChatConfirmation(String title) {
@@ -17246,11 +21411,10 @@ class L10nEn extends L10n {
 
   @override
   String get shellDeleteWarning =>
-      'The selected chat history will be permanently deleted from this host. This cannot be undone and is not archive.\n\nWorking directories, generated files, forks, shared attachments and published cloud shares are kept. Cloud shares must be removed separately. Subagent chats are deleted along with the chat. The host refuses a running chat or one with scheduled tasks.';
+      'Permanently deletes the selected chats and their subagent chats. This can’t be undone.\n\nWorking folders, files, forks, shared attachments, and cloud shares stay intact (remove cloud shares separately). Running or scheduled chats will be skipped.';
 
   @override
-  String get shellDeleteOwnerChanged =>
-      'The host or connection changed. Cancel and start deletion again; the old confirmation is no longer valid.';
+  String get shellDeleteOwnerChanged => 'Host or connection changed. Cancel and start deletion again.';
 
   @override
   String get shellDeletingChats => 'Deleting chats…';
@@ -17279,37 +21443,34 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get shellDeleteRunning =>
-      'Stop running work before deleting. The host also checks active tasks and schedules.';
+  String get shellDeleteRunning => 'Stop running work first (including active and scheduled tasks).';
 
   @override
-  String get shellDeleteRelated => 'This chat still has scheduled tasks. The host refused deletion to protect them.';
+  String get shellDeleteRelated => 'Blocked by host: this chat still has scheduled tasks.';
 
   @override
-  String get shellDeleteWriterHeld => 'Another process is using this chat. Close it there and try again.';
+  String get shellDeleteWriterHeld => 'Another process is using this chat. Close it there and retry.';
 
   @override
-  String get shellDeleteNotFound => 'The chat no longer exists on this host. Refresh the list.';
+  String get shellDeleteNotFound => 'This chat is no longer on the host. Refresh the list.';
 
   @override
-  String get shellDeleteConnectionLost =>
-      'The connection was lost and the deletion result is unconfirmed. Refresh the chat list before taking further action.';
+  String get shellDeleteConnectionLost => 'Connection lost—deletion unconfirmed. Refresh the chat list first.';
 
   @override
-  String get shellDeleteArchivePending => 'An archive operation is pending. Finish or undo it before deleting.';
+  String get shellDeleteArchivePending => 'Archive is pending. Finish or undo it before deleting.';
 
   @override
-  String get shellDeleteInventoryChanged => 'The chat list changed. Refresh and select the chats again.';
+  String get shellDeleteInventoryChanged => 'The chat list changed. Refresh and select again.';
 
   @override
-  String get shellDeleteProtocolError =>
-      'The deletion result is unconfirmed. Refresh the chat list before taking further action.';
+  String get shellDeleteProtocolError => 'Deletion unconfirmed. Refresh the chat list to check.';
 
   @override
-  String get shellDeleteNotAttempted => 'Not attempted. Check the chat list before trying again.';
+  String get shellDeleteNotAttempted => 'Not deleted yet. Check the chat list and retry.';
 
   @override
-  String get shellDeleteFailed => 'The host could not confirm deletion. Refresh before retrying.';
+  String get shellDeleteFailed => 'Host couldn’t confirm deletion. Refresh before retrying.';
 
   @override
   String get setupAppearanceTitle => 'Choose a look';
@@ -17349,7 +21510,7 @@ class L10nEn extends L10n {
   String get setupAwaitSignIn => 'DeepSeek sign-in opens when it’s ready';
 
   @override
-  String get shellApiKeyPrefixWarning => 'DeepSeek keys usually start with sk-. Check you copied the right key.';
+  String get shellApiKeyPrefixWarning => 'DeepSeek keys usually start with sk-. Check it was copied right.';
 
   @override
   String get shellApiKeyIncompleteWarning => 'This key looks incomplete. Check you copied it all.';
@@ -17485,6 +21646,38 @@ class L10nEn extends L10n {
 
   @override
   String get shellGetStarted => 'Start';
+
+  @override
+  String get shellUsagePrivacyNotice => 'Use and privacy notice';
+
+  @override
+  String get shellUsageTermsTitle => 'Open-source license and use';
+
+  @override
+  String get shellUsageTermsBody =>
+      'Wenwen.ai is an all-in-one mobile AI agent workstation (https://wenwenai.cn). Your chosen models, remote hosts and plugins follow their own terms.';
+
+  @override
+  String get shellUsageDisclaimerTitle => 'Risks and disclaimer';
+
+  @override
+  String get shellUsageDisclaimerBody =>
+      'AI can make mistakes. Review key actions before running commands, editing files, or controlling your phone, and grant only needed permissions. Provided as is where permitted by law, without limiting your statutory rights.';
+
+  @override
+  String get shellUsagePrivacyTitle => 'Privacy notice';
+
+  @override
+  String get shellUsagePrivacyBody =>
+      'Running the engine locally doesn’t mean the model is offline. Cloud models, remote hosts, and third-party plugins may send data to those services; features like screen reading may also send screen content to your model.';
+
+  @override
+  String get shellUsagePrivacyStats =>
+      'Anonymous usage stats are on by default and never include chats, files, or account info. Turn them off in Settings › Privacy & Sharing.';
+
+  @override
+  String get shellUsagePrivacyAndroid =>
+      'Android still reports basic daily activity even with anonymous stats off. Text recognition and QR pairing use Google ML Kit, which may send its own metrics to Google regardless of this switch.';
 
   @override
   String get shellSearchChats => 'Search chats';
@@ -17782,8 +21975,7 @@ class L10nEn extends L10n {
   String get shellWorkspaceNoChats => 'No chats here yet';
 
   @override
-  String get shellWorkspaceNewChatsHint =>
-      'New chats go in this workspace. Earlier chats are not moved here automatically; find them in All chats.';
+  String get shellWorkspaceNewChatsHint => 'New chats start here. Earlier ones stay put — find them in All chats.';
 
   @override
   String get shellNewChatsHint => 'New chats appear here';
@@ -17860,7 +22052,7 @@ class L10nEn extends L10n {
   String get shellHideActivityStrip => 'Activity strip';
 
   @override
-  String get shellHideWhaleTail => 'Whale tail';
+  String get shellHideWhaleTail => 'Streaming mascot';
 
   @override
   String get shellHideTodoPill => 'To-do bar';
@@ -18254,13 +22446,13 @@ class L10nEn extends L10n {
   String get shellInstallInterfaceSkill => 'Install interface skill';
 
   @override
-  String get shellInstallInterfaceSkillMessage => 'Once installed, AI can adjust the app’s interface as you ask';
+  String get shellInstallInterfaceSkillMessage => 'Once installed, just tell AI how to tweak the interface';
 
   @override
   String get shellNoUiJson => 'No ui.json';
 
   @override
-  String get shellConfigUsingPrevious => 'Not applied, still using the previous configuration';
+  String get shellConfigUsingPrevious => 'Not applied — keeping previous config';
 
   @override
   String get shellConfigDroppedHeading => 'Not applied';
@@ -18323,12 +22515,381 @@ class L10nEn extends L10n {
   String get shellPanelNoPlugins => 'No plugin panels for this chat yet';
 
   @override
+  String shellPanelTokensUsed(String tokens) {
+    return '$tokens tokens used';
+  }
+
+  @override
+  String shellPanelMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count more', one: '1 more');
+    return '$_temp0';
+  }
+
+  @override
+  String shellPanelTodosLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count more to-dos', one: '1 more to-do');
+    return '$_temp0';
+  }
+
+  @override
   String get shellQuickPanel => 'Shortcuts';
 
   @override
   String shellQuickPanelHint(String path) {
     return 'Change these in $path';
   }
+
+  @override
+  String get speechReadAloud => 'Read aloud';
+
+  @override
+  String get speechReadAloudStop => 'Stop reading';
+
+  @override
+  String get speechReadSection => 'Read aloud';
+
+  @override
+  String get speechReadFooter => 'Used by the read-aloud key under replies, the companion room and voice calls.';
+
+  @override
+  String get speechVoiceTitle => 'Reading voice';
+
+  @override
+  String get speechVoiceHello => 'Hello, this is the reading voice.';
+
+  @override
+  String get speechVoiceDeepseek => 'DeepSeek';
+
+  @override
+  String get speechVoiceDeepseekHint =>
+      'Bills your DeepSeek account first, falling back to your API key in Settings. No setup needed';
+
+  @override
+  String get speechVoiceDeepseekFooter =>
+      'Billed per character read (see the DeepSeek platform for pricing). Code blocks, tables, and links are skipped.';
+
+  @override
+  String get speechVoiceStella => 'Stella (female)';
+
+  @override
+  String get speechVoiceTide => 'Tide (male)';
+
+  @override
+  String get speechVoiceStellaShort => 'Stella';
+
+  @override
+  String get speechVoiceTideShort => 'Tide';
+
+  @override
+  String get speechVoiceFollow => 'Same as read aloud';
+
+  @override
+  String get speechVoiceFollowHint => 'Uses the voice in Settings › Voice';
+
+  @override
+  String get speechNotSetUp => 'No reading voice set—check Settings › Voice';
+
+  @override
+  String get speechNoCredential => 'Sign in to DeepSeek or add an API key in Settings first';
+
+  @override
+  String get speechAccountUnusable => 'Your DeepSeek account can\'t use voice directly.\nAdd an API key in Settings.';
+
+  @override
+  String get speechSignIn =>
+      'DeepSeek account can\'t use speech (sign-in expired or API key required). Sign in again or add an API key';
+
+  @override
+  String get speechUnauthorized => 'The DeepSeek API key was refused. Check it in Settings';
+
+  @override
+  String get speechBalance => 'Not enough DeepSeek balance';
+
+  @override
+  String get speechRateLimited => 'Too many requests. Try again shortly';
+
+  @override
+  String get speechNothingToRead => 'This reply has no text to read';
+
+  @override
+  String get speechNotHeard => 'Didn\'t catch that. Say it again';
+
+  @override
+  String get speechTooLong => 'That recording is too long. Try shorter parts';
+
+  @override
+  String get speechBusy => 'The speech service is busy. Try again shortly';
+
+  @override
+  String get speechNetwork => 'Can\'t reach the speech service. Check the network';
+
+  @override
+  String get speechReadFailed => 'Couldn\'t read it aloud';
+
+  @override
+  String get speechListenFailed => 'Couldn\'t recognize it';
+
+  @override
+  String get speechCloudNotice => 'Audio is sent to DeepSeek. Switch to the voice model to keep it on-device.';
+
+  @override
+  String get speechCloudNotSetUp => 'No cloud recognition service is set up';
+
+  @override
+  String get speechCallTile => 'Voice call';
+
+  @override
+  String get speechCallSection => 'Voice calls';
+
+  @override
+  String get speechCallFooter =>
+      'In a call, pause after you speak and it is sent; the answer is read while it is written.';
+
+  @override
+  String get speechCallBargeIn => 'Interrupt by speaking';
+
+  @override
+  String get speechCallBargeInHint =>
+      'When you speak over the AI it goes quiet; a “yeah” lets it go on, anything else stops it';
+
+  @override
+  String get speechCallSpoken => 'Spoken answers';
+
+  @override
+  String get speechCallSpokenHint => 'The call\'s first message asks for short, conversational answers';
+
+  @override
+  String get speechCallSpeaker => 'Speakerphone by default';
+
+  @override
+  String get speechCallSpeakerHint => 'Headphones always win when connected';
+
+  @override
+  String get speechCallHint =>
+      '(This is a voice call; what I say comes through speech recognition. Please answer briefly and conversationally, without Markdown, lists, tables or code blocks.)';
+
+  @override
+  String speechCallCutNote(String heard) {
+    return '(I cut you off at “$heard”; I didn\'t hear the rest.)';
+  }
+
+  @override
+  String get speechCallCutEarly => '(I cut you off before you said anything; I didn\'t hear that answer.)';
+
+  @override
+  String get speechCallCue => 'Thinking sound';
+
+  @override
+  String get speechCallCueHint => 'A soft chime when an answer is slow to start';
+
+  @override
+  String get speechCallBackground => 'Keep call in background';
+
+  @override
+  String get speechCallBackgroundHint =>
+      'Keep talking when switching apps or locking the screen; ends if turned off or restricted by the system';
+
+  @override
+  String get speechLiveSection => 'Live captions';
+
+  @override
+  String get speechLiveName => 'Streaming recognizer';
+
+  @override
+  String get speechLiveSystemName => 'System recognizer (Mandarin)';
+
+  @override
+  String get speechLiveSystemReadyNote => 'Provided by HarmonyOS, no model to download; calls use it automatically';
+
+  @override
+  String get speechLiveSystemBusy => 'In use';
+
+  @override
+  String get speechLiveSystemBusyNote => 'Voice input or another recognition is using it; tap Retry when it is done';
+
+  @override
+  String speechLiveSystemFailedNote(String reason) {
+    return 'System recognition isn\'t available on this phone now: $reason';
+  }
+
+  @override
+  String get speechLiveSystemFooter =>
+      'Live captions and barge-in run locally on HarmonyOS.\n\nText sent to AI still uses the recognizer above (cloud uploads audio).';
+
+  @override
+  String speechLiveAbsentNote(String mb) {
+    return 'Shows words as you speak and reacts faster when you cut in. About $mb, runs locally on your phone';
+  }
+
+  @override
+  String speechLiveReadyNote(String mb) {
+    return 'Using $mb. Calls use it automatically';
+  }
+
+  @override
+  String get speechLiveBlocked => 'Off';
+
+  @override
+  String get speechLiveBlockedNote =>
+      'Live captions crashed on this phone and were turned off (calls still work). Delete and redownload to retry.';
+
+  @override
+  String get speechLiveFooter =>
+      'Live captions and barge-in run on-device.\n\nText sent to AI still uses the recognizer above (cloud uploads audio).';
+
+  @override
+  String get speechLiveDeleteTitle => 'Delete the streaming recognizer?';
+
+  @override
+  String get speechLiveDeleteBody => 'Calls will stop showing live captions. You can download it again any time.';
+
+  @override
+  String get speechCallStarting => 'Connecting';
+
+  @override
+  String get speechCallListening => 'Listening';
+
+  @override
+  String get speechCallHearing => 'You\'re speaking';
+
+  @override
+  String get speechCallThinking => 'Thinking';
+
+  @override
+  String get speechCallSpeaking => 'Speaking. Tap the light to skip';
+
+  @override
+  String get speechCallMuted => 'Muted';
+
+  @override
+  String get speechCallEnded => 'Call ended';
+
+  @override
+  String get speechCallEndPermission => 'No microphone permission';
+
+  @override
+  String get speechCallEndMicrophone => 'The microphone is busy or can\'t be opened';
+
+  @override
+  String get speechCallEndNoRecognizerSignedIn =>
+      'Can\'t recognize call audio: your signed-in account can\'t pay for DeepSeek speech on this connection (older Wenwen.ai or via Wenwen.ai Remote).\n\nAdd a DeepSeek API key in Settings, or download the voice model in Settings › Voice.';
+
+  @override
+  String get speechCallEndNoRecognizer =>
+      'Calls need speech recognition: sign in to DeepSeek, add an API key, or download the voice model.';
+
+  @override
+  String get speechCallEndBackground => 'Calls end when the app goes to the background';
+
+  @override
+  String get speechCallEndFailed => 'Recording failed; the call has ended';
+
+  @override
+  String get speechCallSendFailed => 'That didn\'t go through. Say it again';
+
+  @override
+  String get speechCallSkipHint => 'Skip this answer';
+
+  @override
+  String get speechCallTranscript => 'Captions';
+
+  @override
+  String get speechCallTranscriptHint => 'Everything said on this call';
+
+  @override
+  String get speechCallTranscriptEmpty => 'Nothing said yet. What you both say is written down here, line by line.';
+
+  @override
+  String get speechCallTranscriptCut => 'You cut in here';
+
+  @override
+  String get speechCallMute => 'Mute';
+
+  @override
+  String get speechCallUnmute => 'Unmute';
+
+  @override
+  String get speechCallHangUp => 'Hang up';
+
+  @override
+  String get speechCallSpeakerOn => 'Speaker';
+
+  @override
+  String get speechCallEarpiece => 'Earpiece';
+
+  @override
+  String get speechBackdropTitle => 'Call background';
+
+  @override
+  String get speechCallSettings => 'Call settings';
+
+  @override
+  String get speechCallPause => 'Pause before she answers';
+
+  @override
+  String get speechCallPauseQuick => 'Short';
+
+  @override
+  String get speechCallPauseNormal => 'Medium';
+
+  @override
+  String get speechCallPausePatient => 'Long';
+
+  @override
+  String get speechCallPauseHint => 'Pick Long if she cuts in while you pause; Short if she feels slow to answer.';
+
+  @override
+  String get speechCallSpeechSection => 'Voice and recognition';
+
+  @override
+  String get speechCallVoice => 'Her voice';
+
+  @override
+  String get speechCallSpeechHint => 'Changes apply from the next sentence.';
+
+  @override
+  String get speechBackdropSea => 'Deep sea';
+
+  @override
+  String get speechBackdropImage => 'My picture';
+
+  @override
+  String get speechBackdropImagePick => 'Pick a picture';
+
+  @override
+  String get speechBackdropCompanion => 'Companion';
+
+  @override
+  String get speechBackdropHint =>
+      'Pictures are softened and darkened so captions stay readable. With your companion, she speaks along with the voice.';
+
+  @override
+  String get speechBackdropHintChange =>
+      'Tap My picture again to change it. With your companion, she speaks along with the voice.';
+
+  @override
+  String get speechBackdropNoCompanion => 'Set her up in the companion room first to bring her into calls.';
+
+  @override
+  String get speechBackdropReplace => 'Change picture';
+
+  @override
+  String get speechBackdropPickFailed => 'That picture can\'t be used. Try another';
+
+  @override
+  String get speechCallVisual => 'Light';
+
+  @override
+  String get speechCallVisualRing => 'Ring';
+
+  @override
+  String get speechCallVisualMono => 'Line';
+
+  @override
+  String get speechCallVisualGlass => 'Orb';
+
+  @override
+  String get speechInsecure => 'Service URL isn\'t HTTPS—won\'t send your key.';
 
   @override
   String starPromptTitle(int hours) {
@@ -18344,10 +22905,38 @@ class L10nEn extends L10n {
 
   @override
   String get starPromptBody =>
-      'Wenwen.ai is free and open source. If it’s made your phone a little nicer to use, please give it a Star — it means so much to this WenWen Bot!';
+      'Wenwen.ai is free and open source. If it’s made your phone a little nicer to use, please give it a Star — it means so much to this Muse!';
 
   @override
   String get starPromptPlea => 'Pretty please~ It really matters!!';
+
+  @override
+  String get starPromptBody2 =>
+      'Looks like you like it here! A Star takes a few seconds, helps more people find Wenwen.ai, and keeps this Muse going!';
+
+  @override
+  String get starPromptPlea2 => 'Just one star from you~';
+
+  @override
+  String get starPromptBody3 =>
+      'Wenwen.ai is free, with no ads — Stars are how more people get to see it. If it’s helped you, would you give this Muse a star?';
+
+  @override
+  String get starPromptPlea3 => 'Waiting here with hopeful eyes~';
+
+  @override
+  String get starPromptBody4 =>
+      'I’ve been here all along. If Wenwen.ai is something you open every day now, a Star is the best thank-you its author could get.';
+
+  @override
+  String get starPromptPlea4 => 'Pretty please, just one tap~';
+
+  @override
+  String get starPromptBody5 =>
+      'This is the last time I’ll ask. Star or not, I’ll keep you company all the same. But if you’d like, a Star would make this Muse very happy!';
+
+  @override
+  String get starPromptPlea5 => 'Last time, pretty please!';
 
   @override
   String get starPromptStar => 'Star it on GitHub';
@@ -18360,6 +22949,17 @@ class L10nEn extends L10n {
 
   @override
   String get starSettingsTitle => 'Star Wenwen.ai on GitHub';
+
+  @override
+  String get starMonthTitle => 'Wenwen.ai is one month old⁠~';
+
+  @override
+  String get starMonthBody =>
+      'In its first month of public beta, Wenwen.ai shipped 20+ releases and loads of new features, and it’s still free and open source. The more Stars, the more people find it — on its one-month birthday, would you give it one?';
+
+  @override
+  String get starMonthPlea =>
+      'Over 35,000 people have starred it already — yours is the one missing⁠~ Help make AI for everyone!';
 
   @override
   String get hubStartPage => 'Start page';
@@ -18382,12 +22982,11 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get phoneStartupTokenTimeout =>
-      'Startup timed out: no startup token arrived within 180 seconds. Check the logs.';
+  String get phoneStartupTokenTimeout => 'Startup timed out (no startup token after 180 seconds). Check the logs.';
 
   @override
   String get phoneStartupPortNotReady =>
-      'The startup token arrived, but the local service port did not become ready. Check the logs.';
+      'Startup token received, but the local service port isn\'t ready. Check the logs.';
 
   @override
   String get stateDiagnosticsSubject => 'Wenwen.ai diagnostics bundle';
@@ -18511,6 +23110,9 @@ class L10nEn extends L10n {
 
   @override
   String get stateSizeLarge => 'Large';
+
+  @override
+  String get stateSizeCustom => 'Custom';
 
   @override
   String get statePetDone => 'Done';
@@ -18733,14 +23335,14 @@ class L10nEn extends L10n {
 
   @override
   String get stateChatTextOnlyModel =>
-      'Sent as files: this model doesn’t list image input. Switch models or set its Input to Text + image.';
+      'Sent as files (model doesn’t declare vision). Switch models or set its Input to “Text + image”.';
 
   @override
   String get stateAttachmentUploadFailed => 'Couldn’t upload attachment';
 
   @override
   String get stateChatImageModelRequired =>
-      'This model doesn’t list image input. Switch models or set its Input to Text + image and resend.';
+      'Model doesn’t declare vision. Switch models or set its Input to “Text + image” to send.';
 
   @override
   String get stateSendFailed => 'Couldn’t send';
@@ -18773,7 +23375,7 @@ class L10nEn extends L10n {
   String get stateChatHistoryFailed => 'Couldn’t load history';
 
   @override
-  String get stateChatBranchLastReply => 'Branch from the last reply of a finished turn';
+  String get stateChatBranchLastReply => 'Branch only from the last reply of a finished turn';
 
   @override
   String get stateChatBranchFailed => 'Couldn’t branch';
@@ -18782,7 +23384,7 @@ class L10nEn extends L10n {
   String get stateChatEarlierHistoryFailed => 'Couldn’t load earlier history';
 
   @override
-  String get stateChatNoEarlierHistory => 'There’s no history before this message. Start a new chat.';
+  String get stateChatNoEarlierHistory => 'This action needs earlier chat history, but none is available.';
 
   @override
   String get stateCommandNewDescription => 'Start a new chat';
@@ -18900,24 +23502,22 @@ class L10nEn extends L10n {
 
   @override
   String get stateChatFormatUnsupported =>
-      'This engine cannot read this chat\'s log format. Export diagnostics to investigate.';
+      'This engine can’t read this chat’s log format. Export diagnostics to check.';
 
   @override
   String get stateEngineUnsupported => 'Not supported by this engine version';
 
   @override
-  String get stateEngineServiceUnavailable =>
-      'The required engine service is not ready. Check the engine logs or export diagnostics.';
+  String get stateEngineServiceUnavailable => 'Engine service isn’t ready. Check logs or export diagnostics.';
 
   @override
-  String get stateEngineOperationUnavailable =>
-      'The engine cannot run this operation right now. Check the engine logs.';
+  String get stateEngineOperationUnavailable => 'Engine can’t run this right now. Check the engine logs.';
 
   @override
   String get stateSettingsRefreshed => 'Changed elsewhere. Refreshed.';
 
   @override
-  String get stateCredentialFromEnvironment => 'This key comes from the engine’s environment and can’t be changed here';
+  String get stateCredentialFromEnvironment => 'Provided by the engine’s environment; can’t edit here';
 
   @override
   String get stateSettingsFromFile => 'Set by configuration file';
@@ -19001,7 +23601,7 @@ class L10nEn extends L10n {
   String get stateSshHost => 'SSH host';
 
   @override
-  String get stateHostBrowserFailed => 'Couldn’t open the browser. Copy the sign-in link and open it in a browser.';
+  String get stateHostBrowserFailed => 'Couldn’t open browser. Copy the sign-in link and open it manually.';
 
   @override
   String get stateSignInFailed => 'Couldn’t sign in';
@@ -19232,7 +23832,8 @@ class L10nEn extends L10n {
   String get stateProviderKeyRejected => 'API key is invalid or lacks permission';
 
   @override
-  String get stateProviderModelsMissing => 'Model list not found. Check the Base URL.';
+  String get stateProviderModelsMissing =>
+      'Model list not found. Check the Base URL, or add models manually if unsupported.';
 
   @override
   String get stateProviderRateLimited => 'Too many requests. Try again later.';
@@ -19320,7 +23921,7 @@ class L10nEn extends L10n {
 
   @override
   String get stateTerminalDisabledOnHost =>
-      'This computer turned off the remote terminal. Turn on “Terminal” in Remote settings on the computer, then try again.';
+      'Remote terminal is off on this computer. Enable “Terminal” in its Remote settings and retry.';
 
   @override
   String get stateTileDuotone => 'Duotone';
@@ -19682,7 +24283,7 @@ class L10nEn extends L10n {
 
   @override
   String statePluginRegistryProgressUnknown(String registry, int attempt) {
-    return 'Downloading from $registry (registry $attempt/null)';
+    return 'Downloading from $registry (registry $attempt)';
   }
 
   @override
@@ -19690,6 +24291,4231 @@ class L10nEn extends L10n {
 
   @override
   String get appSlogan => 'When in doubt, ask Wenwen.ai!';
+
+  @override
+  String get statePasteEmpty => 'No text on the clipboard to paste';
+
+  @override
+  String get statePasteDenied => 'Paste wasn’t allowed. Tap Paste again.';
+
+  @override
+  String get statePasteBusy => 'The paste prompt is still closing. Finish or cancel it, then retry.';
+
+  @override
+  String get statePasteFailed => 'Couldn’t read clipboard. Retry or type it in.';
+
+  @override
+  String get systemActionsTitle => 'System actions';
+
+  @override
+  String get systemActionsSubtitle => 'Let the AI open apps and system pages for you. Turn it off anytime';
+
+  @override
+  String get systemActionsReady => 'On';
+
+  @override
+  String get systemActionsWaitingEngine => 'On, waiting for the local engine';
+
+  @override
+  String get systemActionsOffScreen => 'On, works once you\'re back in Wenwen.ai';
+
+  @override
+  String get systemActionsConnecting => 'Connecting';
+
+  @override
+  String get systemActionsUnavailable => 'On, can\'t connect right now, retrying';
+
+  @override
+  String get systemActionsUnsupported => 'Not available in this version';
+
+  @override
+  String get systemActionsToggleFailed => 'Couldn\'t save. Try again';
+
+  @override
+  String get systemActionsRemoteTitle => 'You\'re connected to a remote host';
+
+  @override
+  String get systemActionsRemoteHint => 'System actions only work in the local engine\'s chats';
+
+  @override
+  String get systemActionsOnScreenTitle => 'Only works with Wenwen.ai on screen';
+
+  @override
+  String get systemActionsOnScreenBody =>
+      'The system blocks background apps from running these. After opening another app, the AI pauses until you return to Wenwen.ai.';
+
+  @override
+  String get systemActionsCanTitle => 'What it can do';
+
+  @override
+  String get systemActionsCanOpen => 'Open an app or link';
+
+  @override
+  String get systemActionsCanOpenHint => 'Apps by package name, not by display name';
+
+  @override
+  String get systemActionsCanPages => 'Calendar, dialer, share, navigation';
+
+  @override
+  String get systemActionsCanPagesHint => 'Opens the system page; the last step is yours';
+
+  @override
+  String get systemActionsCanSettings => 'Some system settings pages';
+
+  @override
+  String get systemActionsCanSettingsHint => 'Mobile network, display, sound, NFC and this app\'s notifications';
+
+  @override
+  String get systemActionsCanNotify => 'Send a notification';
+
+  @override
+  String get systemActionsCanNotifyHint => 'Sending it doesn\'t mean you\'ve seen it';
+
+  @override
+  String get systemActionsCanClipboard => 'Write the clipboard';
+
+  @override
+  String get systemActionsCanClipboardHint => 'Write only, never read';
+
+  @override
+  String get systemActionsCanHandoff => 'Hand back to you';
+
+  @override
+  String get systemActionsCanHandoffHint => 'You handle sign-in or codes, then tap “Continue”';
+
+  @override
+  String get systemActionsCannotTitle => 'What it can\'t do';
+
+  @override
+  String get systemActionsCannotScreen => 'See the screen or tap inside other apps';
+
+  @override
+  String get systemActionsCannotScreenHint => 'The system doesn\'t allow it';
+
+  @override
+  String get systemActionsCannotOther => 'Read the clipboard, find apps by name, SMS';
+
+  @override
+  String get systemActionsCannotOtherHint => 'No reliable system API; the AI will report it as unsupported';
+
+  @override
+  String get systemActionsConfirmTitle => 'Confirmation';
+
+  @override
+  String get systemActionsConfirmValue => 'Follows permissions';
+
+  @override
+  String get systemActionsConfirmHint =>
+      'Follows chat permissions: asks each time by default, skipped under Full access';
+
+  @override
+  String get systemActionsPermissionNote =>
+      'System actions use these permissions too: skipped under Full access, otherwise asks each time.';
+
+  @override
+  String get systemActionsLogHint => 'Records what ran and how it ended, not the content';
+
+  @override
+  String get systemActionsLogEmptyHint => 'System actions the AI uses are listed here';
+
+  @override
+  String get systemActionsOpenedUi => 'Page opened';
+
+  @override
+  String get systemActionsResultUnknown => 'Outcome unknown';
+
+  @override
+  String get systemActionsNotSupported => 'Not supported';
+
+  @override
+  String get systemActionsNotRun => 'Didn\'t run';
+
+  @override
+  String get systemActionsDisclosureTitle => 'Before turning on system actions';
+
+  @override
+  String get systemActionsDisclosureIntro =>
+      'Once on, the AI can open apps and system pages from chat. Here’s what to know:';
+
+  @override
+  String get systemActionsDisclosureWhatTitle => 'What it does';
+
+  @override
+  String get systemActionsDisclosureWhatBody =>
+      'Opens apps, links, and calendar, dialer, share, or navigation pages; sends notifications, writes the clipboard, and hands steps back to you.\n\nIf system reminders are enabled in this version, it can also set alarms and timers.';
+
+  @override
+  String get systemActionsDisclosureWhenTitle => 'When';
+
+  @override
+  String get systemActionsDisclosureWhenBody =>
+      'Only when needed in chat while Wenwen.ai is on screen. Asks each time by default, except in Full access chats.';
+
+  @override
+  String get systemActionsDisclosureWhoTitle => 'Who gets what';
+
+  @override
+  String get systemActionsDisclosureWhoBody => 'Action outcomes return to the chat and go to your selected model.';
+
+  @override
+  String get systemActionsDisclosureNeverTitle => 'What it never does';
+
+  @override
+  String get systemActionsDisclosureNeverBody =>
+      'Never reads your screen or clipboard, or taps other apps. You always confirm the final step for calls, shares, and calendar events.';
+
+  @override
+  String get systemActionsDisclosureStopTitle => 'How to stop';
+
+  @override
+  String get systemActionsDisclosureStopBody => 'Turn it off here anytime, or tap “Stop” on any hand-back prompt.';
+
+  @override
+  String get systemActionsHandoffTitle => 'Your turn';
+
+  @override
+  String get systemActionsHandoffNote =>
+      'Return to Wenwen.ai and tap “Continue” when done. This only confirms you’re ready—the AI can’t see what happened in other apps.';
+
+  @override
+  String get systemActionsHandoffFailed => 'That didn’t go through. Tap again if the prompt is still visible.';
+
+  @override
+  String get systemActionsResultOpened => 'Page opened; couldn’t verify whether the action was completed there.';
+
+  @override
+  String get systemActionsResultContinued =>
+      'You tapped “Continue”—this only records your confirmation, not completion in another app.';
+
+  @override
+  String get systemActionsResultNotified => 'The notification was sent. Whether you saw it isn\'t known.';
+
+  @override
+  String get systemActionsResultReminder =>
+      'Handed to system reminders—the system will trigger it without starting the engine.';
+
+  @override
+  String get systemActionsResultClipboard => 'The text is on the clipboard.';
+
+  @override
+  String get systemActionsResultUnknownDetail =>
+      'The system call may have run with an unknown result. It won’t auto-retry—please check the actual state.';
+
+  @override
+  String get systemActionsResultUnsupported => 'HarmonyOS doesn\'t support this action. Nothing ran.';
+
+  @override
+  String get systemActionsResultOffScreen => 'Wenwen.ai wasn\'t on screen. Nothing ran.';
+
+  @override
+  String get systemActionsResultUnavailable =>
+      'System actions are off or unreachable, so nothing ran. Check Settings → System actions.';
+
+  @override
+  String get systemActionsResultStopped => 'Stopped.';
+
+  @override
+  String get systemActionsResultTimeout => 'Timed out with no outcome.';
+
+  @override
+  String get systemActionsResultNotRun => 'Nothing ran.';
+
+  @override
+  String get catalogSystemActions => 'System actions';
+
+  @override
+  String get catalogSystemActionsSummary => 'Open apps and system pages';
+
+  @override
+  String get searchKwSystemActions =>
+      'phone control,control phone,open app,open link,calendar,dialer,share,navigation,notification,clipboard,hand back,alarm,timer';
+
+  @override
+  String get tavernTitle => 'Tavern';
+
+  @override
+  String get tavernImport => 'Import';
+
+  @override
+  String get tavernEmptyTitle => 'No characters yet';
+
+  @override
+  String get tavernEmptyMessage => 'Import chat history or add a character card';
+
+  @override
+  String get tavernContinue => 'Continue';
+
+  @override
+  String get tavernCharacters => 'Characters';
+
+  @override
+  String tavernImported(String name) {
+    return 'Imported “$name”';
+  }
+
+  @override
+  String get tavernImportLorebook => 'This is a lorebook, not a character card';
+
+  @override
+  String get tavernImportFailed => 'Couldn\'t read this card';
+
+  @override
+  String get tavernCharacterGone => 'This character is gone';
+
+  @override
+  String get tavernDeleteCharacter => 'Delete character';
+
+  @override
+  String tavernDeleteCharacterTitle(String name) {
+    return 'Delete “$name”?';
+  }
+
+  @override
+  String get tavernDeleteCharacterMessage => 'Its chats are deleted too.';
+
+  @override
+  String get tavernGreeting => 'Greeting';
+
+  @override
+  String tavernGreetingOf(int index, int count) {
+    return 'Greeting $index/$count';
+  }
+
+  @override
+  String get tavernStart => 'Start';
+
+  @override
+  String get tavernContinueLast => 'Continue where you left off';
+
+  @override
+  String get tavernStartNew => 'New chat from this greeting';
+
+  @override
+  String get tavernChats => 'Chats';
+
+  @override
+  String tavernMessageCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count messages', one: '1 message');
+    return '$_temp0';
+  }
+
+  @override
+  String get tavernCreatorNotes => 'Creator\'s notes';
+
+  @override
+  String get tavernDefinition => 'Definition';
+
+  @override
+  String tavernComposerHint(String name) {
+    return 'Say something to $name…';
+  }
+
+  @override
+  String get tavernReplying => 'Replying…';
+
+  @override
+  String get tavernReady => 'Ready';
+
+  @override
+  String get tavernPreviewStatus => 'Preview · sample replies';
+
+  @override
+  String get tavernRegenerate => 'Regenerate';
+
+  @override
+  String get tavernContinueReply => 'Continue writing';
+
+  @override
+  String get tavernDeleteFrom => 'Delete this and everything after';
+
+  @override
+  String get tavernPrevious => 'Previous reply';
+
+  @override
+  String get tavernNext => 'Next reply';
+
+  @override
+  String get tavernErrorNoKey => 'Add a DeepSeek API key in Settings first';
+
+  @override
+  String get tavernKeyMissing => 'No DeepSeek API key yet';
+
+  @override
+  String get tavernKeyMissingAction => 'Add key';
+
+  @override
+  String get tavernErrorBadKey => 'The API key was refused; check it in Settings';
+
+  @override
+  String get tavernErrorBusy => 'The model is busy; try again in a moment';
+
+  @override
+  String get tavernErrorNetwork => 'Can\'t connect; check the network and retry';
+
+  @override
+  String get tavernErrorTooLong => 'The chat is longer than the model\'s context';
+
+  @override
+  String get tavernCutShort => 'Hit the reply limit. Tap Continue, or raise the limit in this chat’s preset.';
+
+  @override
+  String get tavernFiltered => 'The content filter stopped part of this reply.';
+
+  @override
+  String get tavernErrorBalance => 'Your DeepSeek balance is too low. Top up, then try again';
+
+  @override
+  String get tavernErrorParameters => 'The model didn\'t accept this request\'s parameters';
+
+  @override
+  String tavernErrorParametersDetail(String detail) {
+    return 'The model didn\'t accept this request\'s parameters: $detail';
+  }
+
+  @override
+  String tavernErrorDetail(String detail) {
+    return 'Something went wrong: $detail';
+  }
+
+  @override
+  String get tavernSettings => 'Tavern settings';
+
+  @override
+  String get tavernSettingsModel => 'Model';
+
+  @override
+  String get tavernModelFlash => 'Flash';
+
+  @override
+  String get tavernModelPro => 'V4 Pro';
+
+  @override
+  String get tavernThinking => 'Thinking';
+
+  @override
+  String get tavernThinkingSubtitle => 'Think before replying';
+
+  @override
+  String get tavernApiKey => 'DeepSeek API key';
+
+  @override
+  String get tavernApiKeySet => 'Set';
+
+  @override
+  String get tavernApiKeyMissing => 'Not set';
+
+  @override
+  String get tavernDeleteChat => 'Delete chat';
+
+  @override
+  String get tavernDeleteChatTitle => 'Delete this chat?';
+
+  @override
+  String get tavernDeleteChatMessage => 'It can\'t be brought back.';
+
+  @override
+  String tavernDeleteFromTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Delete these $count messages?',
+      one: 'Delete this message?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tavernDeleteFromMessage =>
+      'Deletes this message through the latest, including alternatives and branches. Can’t be undone.';
+
+  @override
+  String get tavernSwitchedBranch => 'Switched to another branch';
+
+  @override
+  String get tavernUndo => 'Undo';
+
+  @override
+  String get tavernSettingsDisplay => 'Display';
+
+  @override
+  String get tavernPresets => 'Presets';
+
+  @override
+  String get tavernPresetImport => 'Import preset';
+
+  @override
+  String get tavernPresetStDefault => 'SillyTavern default';
+
+  @override
+  String get tavernPresetStDefaultNote => 'Used when no preset is chosen';
+
+  @override
+  String get tavernPresetDefault => 'Default';
+
+  @override
+  String get tavernPresetSetDefault => 'Make default';
+
+  @override
+  String get tavernPresetUnsetDefault => 'Stop using as default';
+
+  @override
+  String get tavernPresetExport => 'Export preset';
+
+  @override
+  String get tavernPresetDelete => 'Delete preset';
+
+  @override
+  String tavernPresetDeleteTitle(String name) {
+    return 'Delete the preset “$name”?';
+  }
+
+  @override
+  String get tavernPresetDeleteMessage => 'Chats that use it switch to the default preset. It can\'t be brought back.';
+
+  @override
+  String tavernPresetImported(String name) {
+    return 'Imported “$name”';
+  }
+
+  @override
+  String tavernPresetImportedWithIssues(String name, int count) {
+    return 'Imported “$name”, with $count notes';
+  }
+
+  @override
+  String tavernPresetImportFailed(String reason) {
+    return 'Couldn\'t import: $reason';
+  }
+
+  @override
+  String get tavernPresetNotText => 'This file isn\'t text';
+
+  @override
+  String get tavernPresetsEmptyMessage => 'Import SillyTavern preset JSONs or dsh-preset-enhance share packs.';
+
+  @override
+  String get tavernPresetEnvelope => 'Share package';
+
+  @override
+  String tavernPresetCount(int count) {
+    return '$count';
+  }
+
+  @override
+  String get tavernRegex => 'Regex';
+
+  @override
+  String get tavernRegexImport => 'Import regex';
+
+  @override
+  String get tavernRegexOn => 'On';
+
+  @override
+  String get tavernRegexOff => 'Off';
+
+  @override
+  String get tavernRegexEnable => 'Turn on';
+
+  @override
+  String get tavernRegexDisable => 'Turn off';
+
+  @override
+  String get tavernRegexExport => 'Export regex';
+
+  @override
+  String get tavernRegexDelete => 'Delete regex';
+
+  @override
+  String tavernRegexDeleteTitle(String name) {
+    return 'Delete the regex “$name”?';
+  }
+
+  @override
+  String tavernRegexImported(int count) {
+    return 'Imported $count regex scripts';
+  }
+
+  @override
+  String get tavernRegexIncompatible => 'Can\'t run here; skipped';
+
+  @override
+  String get tavernRegexEmpty => 'No global regex yet';
+
+  @override
+  String get tavernRegexEmptyMessage => 'Regex JSON exported from SillyTavern, one script or a list, can be imported.';
+
+  @override
+  String get tavernRegexUnnamed => 'Untitled';
+
+  @override
+  String tavernRegexCount(int count) {
+    return '$count';
+  }
+
+  @override
+  String get tavernLorebooks => 'Lorebooks';
+
+  @override
+  String get tavernLorebookImport => 'Import lorebook';
+
+  @override
+  String get tavernLorebookGlobal => 'Global';
+
+  @override
+  String get tavernLorebookBindGlobal => 'Use in every chat';
+
+  @override
+  String get tavernLorebookUnbindGlobal => 'Stop using in every chat';
+
+  @override
+  String get tavernLorebookExport => 'Export lorebook';
+
+  @override
+  String get tavernLorebookDelete => 'Delete lorebook';
+
+  @override
+  String tavernLorebookDeleteTitle(String name) {
+    return 'Delete the lorebook “$name”?';
+  }
+
+  @override
+  String get tavernLorebookDeleteMessage => 'Wherever it is bound, it is skipped. It can\'t be brought back.';
+
+  @override
+  String tavernLorebookImported(String name, int count) {
+    return 'Imported “$name”, $count entries';
+  }
+
+  @override
+  String get tavernLorebooksEmpty => 'No standalone lorebooks yet';
+
+  @override
+  String get tavernLorebooksEmptyMessage => 'Lorebook JSON exported from SillyTavern can be imported.';
+
+  @override
+  String tavernLorebookCount(int count) {
+    return '$count';
+  }
+
+  @override
+  String get tavernPresetEdit => 'Edit preset';
+
+  @override
+  String get tavernPresetParams => 'Numbers';
+
+  @override
+  String get tavernPresetPrompts => 'Prompts, in the order they\'re sent';
+
+  @override
+  String get tavernPresetMarker => 'Placeholder';
+
+  @override
+  String get tavernPresetPromptsEmpty => 'This preset sets no prompt order; SillyTavern\'s default order is used.';
+
+  @override
+  String get tavernReport => 'Import check';
+
+  @override
+  String get tavernVerdictUsable => 'Works';
+
+  @override
+  String get tavernVerdictPartial => 'Partly works';
+
+  @override
+  String get tavernVerdictPreserve => 'Kept, not run';
+
+  @override
+  String tavernReportChecked(String time) {
+    return 'Checked $time';
+  }
+
+  @override
+  String get tavernReportStale => 'Changed since this check';
+
+  @override
+  String get tavernReportRecheck => 'Check again';
+
+  @override
+  String get tavernReportNone => 'Not checked yet';
+
+  @override
+  String get tavernReportNoneMessage => 'This was imported before checks existed; check it now.';
+
+  @override
+  String get tavernReportCheckNow => 'Check now';
+
+  @override
+  String get tavernReportRender0 => 'Suggested display: native';
+
+  @override
+  String get tavernReportRender1 => 'Suggested display: a web view in the message';
+
+  @override
+  String get tavernReportRender2 => 'Suggested display: a whole-page canvas';
+
+  @override
+  String get tavernReportCounts => 'Contains';
+
+  @override
+  String get tavernReportFindings => 'Not run, or worth a look';
+
+  @override
+  String get tavernReportNoFindings => 'Nothing to look at';
+
+  @override
+  String get tavernPresetForChat => 'This chat\'s preset';
+
+  @override
+  String get tavernPresetFollow => 'Default';
+
+  @override
+  String tavernPresetFollowDefault(String name) {
+    return 'Default ($name)';
+  }
+
+  @override
+  String get tavernPresetPickerEmpty => 'Import presets in Library › Presets to give this chat another.';
+
+  @override
+  String get tavernSectionShelf => 'Shelf';
+
+  @override
+  String get tavernSectionChats => 'Chats';
+
+  @override
+  String get tavernSectionLibrary => 'Library';
+
+  @override
+  String get tavernSectionMe => 'Me';
+
+  @override
+  String get tavernNoChats => 'No chats yet';
+
+  @override
+  String get tavernNoChatsMessage => 'Pick a character from the shelf to start your first story.';
+
+  @override
+  String get tavernSettingsGeneration => 'Generation';
+
+  @override
+  String get tavernMaxContext => 'Context limit';
+
+  @override
+  String get tavernMaxReply => 'Reply limit';
+
+  @override
+  String get tavernTemperature => 'Temperature';
+
+  @override
+  String get tavernGenerationNote =>
+      'Longer context remembers more but costs more per turn (in tokens). Edits the default preset; chats with their own keep theirs.';
+
+  @override
+  String get tavernLayout => 'Layout';
+
+  @override
+  String get tavernLayoutBubble => 'Bubbles';
+
+  @override
+  String get tavernLayoutNovel => 'Novel';
+
+  @override
+  String get tavernYou => 'You';
+
+  @override
+  String get tavernSearchHint => 'Search characters, creators, tags';
+
+  @override
+  String get tavernAllTags => 'All';
+
+  @override
+  String get tavernNoMatch => 'No matching characters';
+
+  @override
+  String get tavernLayoutVisualNovel => 'Visual novel';
+
+  @override
+  String get tavernCharacterDetails => 'Character details';
+
+  @override
+  String get tavernChatLayout => 'Layout for this chat';
+
+  @override
+  String get tavernFollowSettings => 'Follow tavern settings';
+
+  @override
+  String get tavernLog => 'Backlog';
+
+  @override
+  String get tavernEditCharacter => 'Edit character';
+
+  @override
+  String get tavernNameNeeded => 'A name is needed';
+
+  @override
+  String get tavernFieldsBasics => 'Basics';
+
+  @override
+  String get tavernFieldNickname => 'Nickname';
+
+  @override
+  String get tavernFieldNicknameHelp => 'If set, chats call the character this';
+
+  @override
+  String get tavernFieldTags => 'Tags';
+
+  @override
+  String get tavernFieldTagsHelp => 'Separate with commas';
+
+  @override
+  String get tavernFieldCreator => 'Creator';
+
+  @override
+  String get tavernFieldVersion => 'Version';
+
+  @override
+  String get tavernFieldDescription => 'Description';
+
+  @override
+  String get tavernFieldPersonality => 'Personality';
+
+  @override
+  String get tavernFieldScenario => 'Scenario';
+
+  @override
+  String tavernGreetingNumber(int n) {
+    return 'Greeting $n';
+  }
+
+  @override
+  String get tavernFieldGreetingsNote => 'A new chat can start from any of these.';
+
+  @override
+  String get tavernAddGreeting => 'Add a greeting';
+
+  @override
+  String get tavernMoreFields => 'More fields';
+
+  @override
+  String get tavernMoreFieldsSubtitle => 'Example dialogue, system prompt, post-history instructions';
+
+  @override
+  String get tavernFieldExamples => 'Example dialogue';
+
+  @override
+  String get tavernFieldExamplesHelp => 'Start each example with a <START> line';
+
+  @override
+  String get tavernFieldPrompts => 'Prompts';
+
+  @override
+  String get tavernFieldPromptsNote =>
+      'When set, these replace the matching part of the preset; leave empty to use the preset\'s.';
+
+  @override
+  String get tavernFieldSystemPrompt => 'System prompt';
+
+  @override
+  String get tavernFieldPostHistory => 'Post-history instructions';
+
+  @override
+  String get tavernFieldNotesNote => 'For people reading the card; not sent to the model.';
+
+  @override
+  String tavernEditKeeps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count extra items (lorebook, extensions…) can’t be edited here—kept intact on save; existing chats stay unchanged.',
+      one: '1 extra item (lorebook, extensions…) can’t be edited here—kept intact on save; existing chats stay unchanged.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tavernEditKeepsChats => 'Saving doesn\'t change existing chats.';
+
+  @override
+  String get tavernPersonas => 'Personas';
+
+  @override
+  String get tavernPersona => 'Persona';
+
+  @override
+  String get tavernPersonaNew => 'New persona';
+
+  @override
+  String get tavernPersonasEmpty => 'No personas yet';
+
+  @override
+  String get tavernPersonasEmptyMessage => 'A persona is who you play—add a name and short bio so characters know you.';
+
+  @override
+  String get tavernPersonasNote => 'Long-press to make one the default or delete it.';
+
+  @override
+  String get tavernPersonaUnsetDefault => 'Stop using as default';
+
+  @override
+  String get tavernPersonaSetDefault => 'Use as default';
+
+  @override
+  String tavernPersonaDeleteTitle(String name) {
+    return 'Delete “$name”?';
+  }
+
+  @override
+  String get tavernPersonaDeleteMessage =>
+      'Chats that use it switch to the default persona; what\'s already written stays.';
+
+  @override
+  String get tavernPersonaEdit => 'Edit persona';
+
+  @override
+  String get tavernPersonaPickAvatar => 'Change picture';
+
+  @override
+  String get tavernPersonaRemoveAvatar => 'Remove picture';
+
+  @override
+  String get tavernPersonaAvatarFailed => 'Couldn\'t use that picture';
+
+  @override
+  String get tavernPersonaNameHint => 'What characters call you';
+
+  @override
+  String get tavernPersonaDescriptionHelp => 'Who you are, what you\'re like, how you know the character';
+
+  @override
+  String get tavernPersonaDescriptionHint => 'e.g. The town\'s new doctor: quiet, always carrying an old leather case.';
+
+  @override
+  String get tavernPersonaDefaultSubtitle => 'Chats without their own persona use it';
+
+  @override
+  String get tavernPersonaDelete => 'Delete persona';
+
+  @override
+  String get tavernPersonaNone => 'No persona';
+
+  @override
+  String tavernPersonaAs(String name) {
+    return 'As $name';
+  }
+
+  @override
+  String get tavernPersonaForChat => 'In this chat you are';
+
+  @override
+  String get tavernPersonaFollowDefault => 'Use the default';
+
+  @override
+  String get tavernPersonasManage => 'Manage personas';
+
+  @override
+  String get tavernSettingsYou => 'You';
+
+  @override
+  String get tavernDefaultPersona => 'Default persona';
+
+  @override
+  String get tavernPersonaNotSet => 'Not set';
+
+  @override
+  String get tavernLibraryNone => 'None';
+
+  @override
+  String get tavernFieldName => 'Name';
+
+  @override
+  String get tavernOpenFailed => 'The tavern couldn\'t open';
+
+  @override
+  String get tavernOpenFailedMessage => 'Couldn’t open tavern data. Retry, or restart the app if it persists.';
+
+  @override
+  String get tavernExportPng => 'Export card (PNG)';
+
+  @override
+  String get tavernExportPngSubtitle => 'SillyTavern and other taverns can import it';
+
+  @override
+  String get tavernExportJson => 'Export as JSON';
+
+  @override
+  String get tavernExportFailed => 'Couldn\'t export this card';
+
+  @override
+  String get tavernInspectTitle => 'What this turn sent';
+
+  @override
+  String get tavernInspectMenu => 'See what was sent';
+
+  @override
+  String get tavernInspectLatest => 'What the last turn sent';
+
+  @override
+  String get tavernInspectNone => 'Nothing recorded';
+
+  @override
+  String get tavernInspectNoneMessage =>
+      'Greetings, messages from before the engine and sample replies have no record.';
+
+  @override
+  String get tavernInspectSummary => 'Summary';
+
+  @override
+  String get tavernInspectKind => 'Type';
+
+  @override
+  String get tavernTurnSend => 'Send';
+
+  @override
+  String get tavernTurnImpersonate => 'Write for me';
+
+  @override
+  String get tavernInspectStatus => 'Result';
+
+  @override
+  String get tavernInspectPreparing => 'Preparing';
+
+  @override
+  String get tavernInspectReady => 'Sent';
+
+  @override
+  String get tavernInspectCompleted => 'Done';
+
+  @override
+  String get tavernInspectFailed => 'Failed';
+
+  @override
+  String get tavernInspectPrompt => 'Prompt';
+
+  @override
+  String tavernTokens(int count) {
+    return '$count tokens';
+  }
+
+  @override
+  String tavernTokensAbout(int count) {
+    return 'about $count tokens';
+  }
+
+  @override
+  String get tavernInspectBudget => 'Context budget left';
+
+  @override
+  String get tavernInspectUsage => 'Usage the model reported';
+
+  @override
+  String get tavernInspectNoUsage => 'Not reported';
+
+  @override
+  String tavernInspectUsageValue(int prompt, int hit, int completion) {
+    return 'In $prompt (cached $hit) · out $completion';
+  }
+
+  @override
+  String get tavernInspectCost => 'Estimated cost';
+
+  @override
+  String get tavernInspectCostPeak => 'At DeepSeek\'s list prices, peak hours';
+
+  @override
+  String get tavernInspectCostOffPeak => 'At DeepSeek\'s list prices, off-peak (half price)';
+
+  @override
+  String tavernInspectSegments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count parts sent', one: '1 part sent');
+    return '$_temp0';
+  }
+
+  @override
+  String get tavernInspectSegmentsNote => 'In the order sent. Tap for the full text; long-press to copy.';
+
+  @override
+  String tavernInspectWorld(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lorebook entries matched',
+      one: '1 lorebook entry matched',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tavernInspectWorldKey(String key) {
+    return 'key “$key”';
+  }
+
+  @override
+  String tavernInspectExcluded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count parts left out',
+      one: '1 part left out',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tavernExcludeDisabled => 'Turned off';
+
+  @override
+  String get tavernExcludeTrigger => 'Not for this kind of turn';
+
+  @override
+  String get tavernExcludeHidden => 'Hidden from the model';
+
+  @override
+  String get tavernExcludeSystem => 'System message';
+
+  @override
+  String get tavernExcludeHistoryBudget => 'Over the context budget';
+
+  @override
+  String get tavernExcludeExampleBudget => 'Examples over budget';
+
+  @override
+  String get tavernRoleSystem => 'System';
+
+  @override
+  String get tavernRoleUser => 'You';
+
+  @override
+  String get tavernRoleCharacter => 'Character';
+
+  @override
+  String get tavernSourcePreset => 'Preset';
+
+  @override
+  String get tavernSourceCard => 'Card';
+
+  @override
+  String get tavernSourceWorld => 'Lorebook';
+
+  @override
+  String get tavernSourcePersona => 'Persona';
+
+  @override
+  String get tavernSourceHistory => 'Chat';
+
+  @override
+  String get tavernSourceControl => 'Control';
+
+  @override
+  String get tavernWriteForMe => 'Write it for me';
+
+  @override
+  String get tavernHide => 'Hide from the model';
+
+  @override
+  String get tavernUnhide => 'Show to the model';
+
+  @override
+  String get tavernHiddenFromModel => 'The model can\'t see this';
+
+  @override
+  String get tavernTrySample => 'Try the sample card';
+
+  @override
+  String get tavernImportChats => 'Import chats';
+
+  @override
+  String get tavernImportChatsSubtitle => 'SillyTavern .jsonl files, one or several';
+
+  @override
+  String get tavernOnlyJsonl => 'Only .jsonl chat files can be imported';
+
+  @override
+  String tavernImportChatsFailed(String detail) {
+    return 'Couldn\'t import: $detail';
+  }
+
+  @override
+  String tavernImportedChats(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Imported $count chats',
+      one: 'Imported 1 chat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tavernImportNoticesTitle => 'Notes from the import';
+
+  @override
+  String get tavernExportChat => 'Export chat';
+
+  @override
+  String get tavernExportChatFailed => 'Couldn\'t export this chat';
+
+  @override
+  String get tavernLorebook => 'Lorebook';
+
+  @override
+  String get tavernLorebookSubtitle => 'The card\'s own entries';
+
+  @override
+  String tavernLorebookEntries(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count entries', one: '1 entry');
+    return '$_temp0';
+  }
+
+  @override
+  String get tavernLorebookNote =>
+      'When a key comes up in the chat, its entry goes into the prompt; \'Always\' entries go in every time.';
+
+  @override
+  String tavernLorebookKeys(String keys) {
+    return 'Keys: $keys';
+  }
+
+  @override
+  String get tavernLorebookConstant => 'Always';
+
+  @override
+  String get tavernLorebookOff => 'Off';
+
+  @override
+  String get tavernLorebookEmpty => 'This card has no lorebook';
+
+  @override
+  String get tavernImportFromFile => 'From a file';
+
+  @override
+  String get tavernImportFromFileSubtitle => 'Cards, presets, lorebooks and more, recognized for you';
+
+  @override
+  String get tavernImportFromLink => 'From a link';
+
+  @override
+  String get tavernImportFromLinkSubtitle => 'Chub, RisuRealm, or a link to the card file';
+
+  @override
+  String get tavernLinkInvalid => 'That isn\'t a web address';
+
+  @override
+  String get tavernLinkFailed => 'Couldn\'t download it; check the connection or the link';
+
+  @override
+  String tavernLinkStatus(int status) {
+    return 'Couldn\'t download it (HTTP $status)';
+  }
+
+  @override
+  String get tavernLinkIsPage =>
+      'That’s a web page, not a card file. Chub and RisuRealm pages work directly; elsewhere, paste the .png or .json download link.';
+
+  @override
+  String get tavernLinkSiteMissing => 'The site has no such character; it may be deleted or private';
+
+  @override
+  String get tavernQuickReplies => 'Quick replies';
+
+  @override
+  String get tavernQuickRepliesEmpty => 'No quick replies yet';
+
+  @override
+  String get tavernQuickRepliesNote => 'Shown above the input: tap to send, long-press to edit before sending.';
+
+  @override
+  String get tavernQuickReplyAdd => 'Add one';
+
+  @override
+  String get tavernQuickReplyHint => 'e.g. *looks around for anyone else*';
+
+  @override
+  String tavernQuickReplyCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count lines', one: '1 line');
+    return '$_temp0';
+  }
+
+  @override
+  String get tavernEditMessage => 'Edit message';
+
+  @override
+  String get tavernBackground => 'Background picture';
+
+  @override
+  String get tavernBackgroundNone => 'None';
+
+  @override
+  String get tavernBackgroundChange => 'Change';
+
+  @override
+  String get tavernBackgroundRemove => 'Remove the picture';
+
+  @override
+  String get tavernDice => 'Roll dice';
+
+  @override
+  String get tavernDiceCount => 'Dice';
+
+  @override
+  String get tavernDiceModifier => 'Modifier';
+
+  @override
+  String get tavernDiceFewer => 'One die fewer';
+
+  @override
+  String get tavernDiceMore => 'One more die';
+
+  @override
+  String get tavernDiceModifierDown => 'Modifier −1';
+
+  @override
+  String get tavernDiceModifierUp => 'Modifier +1';
+
+  @override
+  String get tavernDiceRoll => 'Roll';
+
+  @override
+  String get tavernDiceAgain => 'Roll again';
+
+  @override
+  String get tavernDiceUse => 'Put it in the box';
+
+  @override
+  String tavernDiceLine(String notation, int total, String working) {
+    return '🎲 $notation rolled $total$working';
+  }
+
+  @override
+  String tavernDiceWorking(String working) {
+    return ' ($working)';
+  }
+
+  @override
+  String get tavernStorybook => 'Storybook';
+
+  @override
+  String get tavernStorybookMenu => 'Export as a storybook';
+
+  @override
+  String get tavernStorybookTitle => 'Title';
+
+  @override
+  String tavernStorybookDefaultTitle(String name) {
+    return 'A story with $name';
+  }
+
+  @override
+  String tavernStorybookByline(String character, String you) {
+    return '$character and $you';
+  }
+
+  @override
+  String get tavernStorybookWhole => 'The whole story';
+
+  @override
+  String tavernStorybookWholeNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count lines', one: '1 line');
+    return '$_temp0; hidden messages are left out.';
+  }
+
+  @override
+  String get tavernStorybookEpub => 'E-book (EPUB)';
+
+  @override
+  String get tavernStorybookText => 'Plain text (TXT)';
+
+  @override
+  String get tavernStorybookImage => 'Long image';
+
+  @override
+  String get tavernStorybookLatest => 'The latest';
+
+  @override
+  String tavernStorybookLines(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count lines', one: '1 line');
+    return '$_temp0';
+  }
+
+  @override
+  String get tavernStorybookSave => 'Save to photos';
+
+  @override
+  String get tavernStorybookShare => 'Share the image';
+
+  @override
+  String tavernStorybookEarlier(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count earlier lines are',
+      one: '1 earlier line is',
+    );
+    return '$_temp0 left out of the image; export the e-book for all of it.';
+  }
+
+  @override
+  String tavernStorybookEarlierShort(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count lines', one: '1 line');
+    return '… $_temp0 before this …';
+  }
+
+  @override
+  String get tavernStorybookMadeWith => 'Written in the Wenwen.ai tavern';
+
+  @override
+  String get tavernStorybookContents => 'Contents';
+
+  @override
+  String tavernStorybookChapter(int n) {
+    return 'Chapter $n';
+  }
+
+  @override
+  String get tavernStorybookSaved => 'Saved to photos';
+
+  @override
+  String get tavernStorybookFailed => 'Couldn’t export it; try again';
+
+  @override
+  String get tavernLive2d => 'Live2D model';
+
+  @override
+  String get tavernLive2dSubtitle => 'Stands in for the card picture in the visual novel layout';
+
+  @override
+  String get tavernLive2dNone => 'None';
+
+  @override
+  String get tavernLive2dSet => 'Imported';
+
+  @override
+  String get tavernLive2dImported => 'Imported. Switch the chat to the visual novel layout to see her.';
+
+  @override
+  String get tavernLive2dReplace => 'Replace it';
+
+  @override
+  String get tavernLive2dRemove => 'Remove the model';
+
+  @override
+  String get tavernLive2dNoRuntime =>
+      'No Live2D runtime yet—set up a character in Companion or import a full pack first.';
+
+  @override
+  String get tavernTextSize => 'Text size';
+
+  @override
+  String get tavernTextSmall => 'S';
+
+  @override
+  String get tavernTextMedium => 'M';
+
+  @override
+  String get tavernTextLarge => 'L';
+
+  @override
+  String get tavernTextHuge => 'XL';
+
+  @override
+  String get tavernLineHeight => 'Line spacing';
+
+  @override
+  String get tavernLineTight => 'Tight';
+
+  @override
+  String get tavernLineNormal => 'Normal';
+
+  @override
+  String get tavernLineLoose => 'Loose';
+
+  @override
+  String get tavernReadingSample =>
+      '*She pushes a clay cup across to you; the firelight jumps in her eyes.*\n\n\"Still on the road this late? The snow won\'t stop tonight. If you\'re travelling, wait for daylight.\"';
+
+  @override
+  String get tavernPalette => 'Colours';
+
+  @override
+  String get tavernPalettePlain => 'Plain';
+
+  @override
+  String get tavernPaletteEmber => 'Warm';
+
+  @override
+  String get tavernPaletteOcean => 'Cool';
+
+  @override
+  String get tavernPaletteRose => 'Rose';
+
+  @override
+  String get tavernTextSpeed => 'Text speed';
+
+  @override
+  String get tavernTextSlow => 'Slow';
+
+  @override
+  String get tavernTextNormal => 'Medium';
+
+  @override
+  String get tavernTextFast => 'Fast';
+
+  @override
+  String get tavernTextInstant => 'Instant';
+
+  @override
+  String get tavernVnAuto => 'Auto';
+
+  @override
+  String get tavernVnSkip => 'Skip';
+
+  @override
+  String get tavernStage => 'Stage';
+
+  @override
+  String get tavernStageSession => 'This chat';
+
+  @override
+  String get tavernSessionUsing => 'In use';
+
+  @override
+  String get tavernSessionLook => 'Look';
+
+  @override
+  String get tavernSessionMore => 'More';
+
+  @override
+  String get tavernAudio => 'Music and sound';
+
+  @override
+  String get tavernAudioBgm => 'Music';
+
+  @override
+  String get tavernAudioAmbient => 'Sound effects';
+
+  @override
+  String get tavernAudioNothing => 'Not playing';
+
+  @override
+  String get tavernAudioPlay => 'Play';
+
+  @override
+  String get tavernAudioPause => 'Pause';
+
+  @override
+  String get tavernAudioMode => 'Play mode';
+
+  @override
+  String get tavernAudioModeOne => 'One';
+
+  @override
+  String get tavernAudioModeAll => 'All';
+
+  @override
+  String get tavernAudioModeShuffle => 'Shuffle';
+
+  @override
+  String get tavernAudioModeOnce => 'Once';
+
+  @override
+  String get tavernAudioVolume => 'Volume';
+
+  @override
+  String get tavernAudioAllow => 'Let the card play';
+
+  @override
+  String get tavernAudioAdd => 'Add background music';
+
+  @override
+  String get tavernAudioAddTitle => 'Link to the music';
+
+  @override
+  String get tavernAudioAddNote => 'Paste a direct audio URL (mp3, ogg…) to add it to this chat’s BGM list.';
+
+  @override
+  String get tavernAudioAddConfirm => 'Add';
+
+  @override
+  String get tavernAudioAddInvalid => 'Starts with http:// or https://';
+
+  @override
+  String get tavernStageState => 'State';
+
+  @override
+  String get tavernStageDirector => 'Director';
+
+  @override
+  String get tavernStageTurn => 'This turn';
+
+  @override
+  String get tavernStageStateEmpty => 'This card keeps no state yet';
+
+  @override
+  String get tavernStageStateNote => 'When a card defines its state, relations, numbers and belongings show here.';
+
+  @override
+  String get tavernStageDirectorEmpty => 'No director yet';
+
+  @override
+  String get tavernStageDirectorNote =>
+      'The director reads the story, leaves the next turn a hint and offers three suggestions over the box.';
+
+  @override
+  String get tavernStageTurnNone => 'No turn to look at yet';
+
+  @override
+  String get tavernStageTokensIn => 'Prompt';
+
+  @override
+  String get tavernStageCache => 'Cache hit';
+
+  @override
+  String get tavernStageTokensOut => 'Reply';
+
+  @override
+  String get tavernStageWorld => 'Lorebook entries this turn';
+
+  @override
+  String get tavernStageWorldNone => 'No entry came up this turn';
+
+  @override
+  String get tavernStageInspect => 'See the whole inspection';
+
+  @override
+  String get tavernLorebookNone => 'None';
+
+  @override
+  String get tavernLorebooksBound => 'Bound lorebooks';
+
+  @override
+  String get tavernLorebooksBoundCharacter => 'Used in every chat with this character';
+
+  @override
+  String get tavernLorebooksBoundPersona => 'Used in every chat where you\'re this persona';
+
+  @override
+  String get tavernLorebookForChat => 'Lorebooks for this chat';
+
+  @override
+  String tavernLorebookForCharacter(String name) {
+    return 'Lorebooks for $name';
+  }
+
+  @override
+  String tavernLorebookForPersona(String name) {
+    return 'Lorebooks as $name';
+  }
+
+  @override
+  String get tavernLorebookChatNote => 'This chat only. Global ones are on in every chat.';
+
+  @override
+  String get tavernLorebookCharacterNote =>
+      'Every chat with this character uses these, along with the card\'s own lorebook.';
+
+  @override
+  String get tavernLorebookPersonaNote => 'Every chat where you\'re this persona uses these.';
+
+  @override
+  String get tavernLorebookPickEmpty => 'No lorebooks in the library yet';
+
+  @override
+  String get tavernLorebookOpenLibrary => 'Import one in the library';
+
+  @override
+  String get tavernLorebookMissing => 'A deleted lorebook';
+
+  @override
+  String get tavernLorebookMissingSubtitle => 'Still bound and skipped when replying; turn off to unbind';
+
+  @override
+  String get tavernPresetOrder => 'Reorder';
+
+  @override
+  String get tavernPresetOrderNote =>
+      'Drag handles on the right to reorder. Prompts send top to bottom; disabled items stay in place.';
+
+  @override
+  String get tavernPresetPromptOff => 'Off';
+
+  @override
+  String get tavernPrefill => 'Prefill';
+
+  @override
+  String get tavernPrefillOn => 'Start the reply with this';
+
+  @override
+  String get tavernPrefillOnSubtitle => 'The model writes on from it';
+
+  @override
+  String get tavernPrefillText => 'Opening text';
+
+  @override
+  String get tavernPrefillTextEmpty => 'Not written yet';
+
+  @override
+  String get tavernPrefillTarget => 'Goes in';
+
+  @override
+  String get tavernPrefillContent => 'Reply';
+
+  @override
+  String get tavernPrefillReasoning => 'Thinking';
+
+  @override
+  String get tavernPrefillNote =>
+      '“Thinking” applies only with thinking on (otherwise goes to reply). Skipped when continuing.';
+
+  @override
+  String get tavernPresetPromptEmpty => 'Empty';
+
+  @override
+  String tavernThinkingSeconds(int seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String tavernDeletedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Deleted $count messages',
+      one: 'Deleted 1 message',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tavernDeleteFromUndoable =>
+      'From this one to the latest, with their alternatives and branches. You can undo for a few seconds after.';
+
+  @override
+  String get tavernUndoFailed => 'Couldn\'t undo';
+
+  @override
+  String get tavernShowUsage => 'Show usage and cost under each reply';
+
+  @override
+  String get tavernShowUsageSubtitle => 'Shows input/output tokens, plus peak/off-peak cost estimates for DeepSeek';
+
+  @override
+  String tavernUsageLine(int input, int output) {
+    final intl.NumberFormat inputNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String inputString = inputNumberFormat.format(input);
+    final intl.NumberFormat outputNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String outputString = outputNumberFormat.format(output);
+
+    return 'In $inputString · out $outputString';
+  }
+
+  @override
+  String tavernUsageLineCached(int input, int cached, int output) {
+    final intl.NumberFormat inputNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String inputString = inputNumberFormat.format(input);
+    final intl.NumberFormat cachedNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String cachedString = cachedNumberFormat.format(cached);
+    final intl.NumberFormat outputNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String outputString = outputNumberFormat.format(output);
+
+    return 'In $inputString ($cachedString cached) · out $outputString';
+  }
+
+  @override
+  String tavernUsageCost(String usd) {
+    return 'about $usd';
+  }
+
+  @override
+  String tavernUsageCostUnder(String usd) {
+    return 'under $usd';
+  }
+
+  @override
+  String get tavernCostAlert => 'Per-turn cost reminder';
+
+  @override
+  String get tavernCostAlertSubtitle =>
+      'Warns above the input when a DeepSeek turn’s estimated cost exceeds this (other models aren’t estimated)';
+
+  @override
+  String get tavernCostAlertOff => 'Off';
+
+  @override
+  String tavernCostAlertNotice(String cost, String line) {
+    return 'This turn cost $cost, over your reminder line of $line';
+  }
+
+  @override
+  String get tavernSearchChat => 'Search this chat';
+
+  @override
+  String get tavernSearchChatHint => 'A line, a word';
+
+  @override
+  String get tavernSearchChatIdle =>
+      'Searches all branches and hidden messages (excluding thinking). Tap any hit to read.';
+
+  @override
+  String tavernSearchChatNone(String query) {
+    return 'Nothing found for “$query”';
+  }
+
+  @override
+  String tavernSearchChatFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count found, newest first',
+      one: '1 found',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tavernDeleteOne => 'Delete just this one';
+
+  @override
+  String get tavernDeleteOneTitle => 'Delete just this message?';
+
+  @override
+  String get tavernDeleteOneMessage =>
+      'The messages after it stay, joined to the one before it. This can\'t be undone.';
+
+  @override
+  String get tavernLorebookAdd => 'Add an entry';
+
+  @override
+  String get tavernLorebookStart => 'No lorebook yet. Add an entry to inject lore whenever its keywords come up.';
+
+  @override
+  String get tavernLorebookEntryNew => 'New entry';
+
+  @override
+  String get tavernLorebookEntryEdit => 'Edit entry';
+
+  @override
+  String get tavernLorebookFieldName => 'Entry name';
+
+  @override
+  String get tavernLorebookFieldNameHelp => 'Only for you, to find it by; not sent to the model.';
+
+  @override
+  String get tavernLorebookFieldKeys => 'Keys';
+
+  @override
+  String get tavernLorebookFieldKeysHelp =>
+      'When a chat mentions any of these, the text goes into the prompt. Separate with commas.';
+
+  @override
+  String get tavernLorebookFieldSecondary => 'Secondary keys';
+
+  @override
+  String get tavernLorebookFieldSecondaryHelp => 'If filled, the entry is also checked against them as set below.';
+
+  @override
+  String get tavernLorebookFieldContent => 'Text';
+
+  @override
+  String get tavernLorebookFieldConstantSubtitle => 'Always included, keys or not';
+
+  @override
+  String get tavernLorebookFieldEnabled => 'On';
+
+  @override
+  String get tavernLorebookFieldPosition => 'Goes';
+
+  @override
+  String get tavernLorebookBeforeChar => 'Before the character';
+
+  @override
+  String get tavernLorebookAfterChar => 'After the character';
+
+  @override
+  String get tavernLorebookFieldOrder => 'Order';
+
+  @override
+  String get tavernLorebookFieldOrderHelp => 'Higher numbers come first, and go in first.';
+
+  @override
+  String get tavernLorebookEntryDelete => 'Delete this entry';
+
+  @override
+  String tavernLorebookEntryDeleteTitle(String name) {
+    return 'Delete the entry “$name”?';
+  }
+
+  @override
+  String get tavernLorebookEntryDeleteMessage => 'It goes from the card for good.';
+
+  @override
+  String get tavernNarrator => 'Narrator';
+
+  @override
+  String get tavernSendOptions => 'Other ways to send';
+
+  @override
+  String get tavernSendOnly => 'Send without a reply';
+
+  @override
+  String get tavernNarrate => 'Send as narration';
+
+  @override
+  String get tavernSendFailed => 'Couldn\'t send';
+
+  @override
+  String get tavernStateVariables => 'Variables';
+
+  @override
+  String get tavernStateVariablesNote =>
+      'Variables saved by macros like {{setvar}}, as of the current message. Tap one to see or change it.';
+
+  @override
+  String get tavernData => 'Data';
+
+  @override
+  String get tavernBackup => 'Back up the whole tavern';
+
+  @override
+  String get tavernBackupSubtitle => 'Cards, chats, presets, lorebooks, personas and settings, in one zip';
+
+  @override
+  String get tavernBackingUp => 'Backing up…';
+
+  @override
+  String tavernBackedUp(int count, String size) {
+    return 'Backed up: $count files, $size';
+  }
+
+  @override
+  String tavernBackupFailed(String error) {
+    return 'Couldn\'t back up: $error';
+  }
+
+  @override
+  String get tavernRestore => 'Restore from a backup';
+
+  @override
+  String get tavernRestoreSubtitle => 'Replace this tavern with a backup';
+
+  @override
+  String get tavernRestoreTitle => 'Replace this tavern with this backup?';
+
+  @override
+  String get tavernRestoreMessage =>
+      'Replaces all current cards, chats, presets, and settings (back up first if needed). A bad backup leaves current data untouched.';
+
+  @override
+  String get tavernRestoreAction => 'Restore';
+
+  @override
+  String get tavernRestoring => 'Restoring…';
+
+  @override
+  String tavernRestored(int count) {
+    return 'Restored: $count files';
+  }
+
+  @override
+  String tavernRestoreFailed(String error) {
+    return 'Couldn\'t restore; nothing here changed: $error';
+  }
+
+  @override
+  String get tavernLoreTest => 'Try it';
+
+  @override
+  String get tavernLoreTestTitle => 'Try the lorebook';
+
+  @override
+  String get tavernLoreTestInput => 'Say something';
+
+  @override
+  String get tavernLoreTestHint => 'A line you\'d expect to bring an entry in';
+
+  @override
+  String get tavernLoreTestNote =>
+      'Tests this line plus always-on entries only (ignores history, sticky, and cooldown). No model call.';
+
+  @override
+  String tavernLoreTestHits(int count) {
+    return 'Goes into the prompt ($count)';
+  }
+
+  @override
+  String get tavernLoreTestNone => 'This line brings in no entry.';
+
+  @override
+  String get tavernLoreTestOverflow => 'Over the lorebook budget; the later entries were left out.';
+
+  @override
+  String tavernLoreTestFailed(String error) {
+    return 'Couldn\'t try it: $error';
+  }
+
+  @override
+  String tavernLoreReasonKeys(String keys) {
+    return 'Keyword $keys';
+  }
+
+  @override
+  String get tavernLoreReasonSticky => 'Sticky, still on';
+
+  @override
+  String get tavernLoreReasonDecorator => 'Decorator';
+
+  @override
+  String tavernLoreAtDepth(int depth) {
+    return 'At depth $depth';
+  }
+
+  @override
+  String get tavernLoreNearNote => 'By the author\'s note';
+
+  @override
+  String get tavernLoreNearExamples => 'By the example dialogue';
+
+  @override
+  String get tavernLoreOutlet => 'Outlet';
+
+  @override
+  String tavernLoreOrder(String order) {
+    return 'Order $order';
+  }
+
+  @override
+  String get tavernBranches => 'Branches';
+
+  @override
+  String get tavernBranchesNote =>
+      'Each row is a branch; indented rows fork from the end of the row above. Tap to switch or rename; inactive branches can be deleted.';
+
+  @override
+  String get tavernBranchesEmpty => 'No messages in this chat yet.';
+
+  @override
+  String tavernBranchCount(int count) {
+    return '$count messages';
+  }
+
+  @override
+  String tavernBranchUntil(String text) {
+    return 'to “$text”';
+  }
+
+  @override
+  String get tavernBranchCurrent => 'Current';
+
+  @override
+  String get tavernBranchSwitch => 'Switch to this branch';
+
+  @override
+  String get tavernBranchSwitchSubtitle => 'Carries on where it last left off';
+
+  @override
+  String get tavernBranchName => 'Name this branch';
+
+  @override
+  String get tavernBranchRename => 'Rename';
+
+  @override
+  String get tavernBranchNameHint => 'e.g. The cellar route';
+
+  @override
+  String get tavernBranchNameCaption => 'Only for you, to find it again; leave empty to remove it.';
+
+  @override
+  String get tavernBranchSwitched => 'Switched to this branch';
+
+  @override
+  String tavernBranchFailed(String error) {
+    return 'Couldn\'t do that: $error';
+  }
+
+  @override
+  String get tavernCardTheme => 'Use the card\'s own look';
+
+  @override
+  String get tavernCardThemeSubtitle =>
+      'The accent, name colours, layout and background a card sets; off, this page decides';
+
+  @override
+  String get tavernShelfSort => 'Sort';
+
+  @override
+  String get tavernShelfOrderRecent => 'Recently played';
+
+  @override
+  String get tavernShelfOrderName => 'Name';
+
+  @override
+  String get tavernShelfOrderImported => 'Recently imported';
+
+  @override
+  String get tavernFavorite => 'Favorite';
+
+  @override
+  String get tavernUnfavorite => 'Remove from favorites';
+
+  @override
+  String get tavernFavorited => 'Favorite';
+
+  @override
+  String get tavernChatSearchHint => 'Search chats: who, title, last line';
+
+  @override
+  String get tavernNoChatMatch => 'No matching chats';
+
+  @override
+  String get tavernCharacterTabChats => 'Chats';
+
+  @override
+  String get tavernCharacterTabCard => 'Card';
+
+  @override
+  String get tavernCharacterTabSetup => 'Setup';
+
+  @override
+  String get tavernCharacterNoDefinition => 'This card has no definition or notes.';
+
+  @override
+  String get tavernNovelIndent => 'Indent paragraphs in 小说';
+
+  @override
+  String get tavernNovelIndentSubtitle => 'Each paragraph opens two characters in, as in a book';
+
+  @override
+  String get tavernShelfSelect => 'Select';
+
+  @override
+  String tavernShelfPicked(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String get tavernShelfExport => 'Export the selected cards';
+
+  @override
+  String tavernDeleteCharactersTitle(int count) {
+    return 'Delete these $count characters?';
+  }
+
+  @override
+  String get tavernQuickRepliesAll => 'All';
+
+  @override
+  String get tavernQuickRepliesManage => 'Manage quick replies';
+
+  @override
+  String tavernSpeakNext(String name) {
+    return 'Let $name go on';
+  }
+
+  @override
+  String get tavernSettingsConnection => 'Model & connection';
+
+  @override
+  String get tavernDefaultPreset => 'Default preset';
+
+  @override
+  String get tavernDefaultPresetPick => 'The preset new chats use';
+
+  @override
+  String tavernGenerationInPreset(String name) {
+    return 'Change $name\'s settings';
+  }
+
+  @override
+  String tavernGenerationPresetNote(String name) {
+    return 'New chats use “$name”—edit context, reply length, and temperature there. Chats with their own preset keep theirs.';
+  }
+
+  @override
+  String get tavernStorage => 'Storage';
+
+  @override
+  String get tavernStorageCounting => 'Counting…';
+
+  @override
+  String get tavernStorageCharacters => 'Character cards';
+
+  @override
+  String get tavernStorageChats => 'Chats, presets and personas';
+
+  @override
+  String get tavernStorageLive2d => 'Live2D figures';
+
+  @override
+  String get tavernStorageOther => 'Backgrounds, lorebooks, regex and settings';
+
+  @override
+  String get tavernStorageNote =>
+      'Stored on this device only—back up the tavern before switching phones or uninstalling.';
+
+  @override
+  String get tavernDefaultPresetEmpty => 'Import presets in Library › Presets to pick another.';
+
+  @override
+  String tavernQuickRepliesAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Added $count quick replies',
+      one: 'Added 1 quick reply',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tavernQuickRepliesAddedSkipped(int count, int skipped) {
+    return 'Added $count quick replies; $skipped were ST slash commands and left out';
+  }
+
+  @override
+  String get tavernImportChatNoName => 'This chat doesn\'t say whose it is; import it from the character\'s page';
+
+  @override
+  String tavernImportChatNoCharacter(String name) {
+    return 'No single “$name” on the shelf; import this chat from the character\'s page';
+  }
+
+  @override
+  String tavernImportedChatsTo(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Imported $count chats to “$name”',
+      one: 'Imported 1 chat to “$name”',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tavernImportUnknown(String name) {
+    return 'Can\'t tell what $name is';
+  }
+
+  @override
+  String tavernImportFileFailed(String name, String reason) {
+    return 'Couldn\'t import $name: $reason';
+  }
+
+  @override
+  String get tavernIslands => 'Web pages in messages';
+
+  @override
+  String get tavernIslandsSubtitle =>
+      'Renders a card’s HTML/CSS (status bars, panels) in an isolated web view; off shows plain text';
+
+  @override
+  String get tavernSettingsSafety => 'Safety';
+
+  @override
+  String get tavernIslandNoScripts => 'No card scripts in those pages';
+
+  @override
+  String get tavernSPresetExternal => 'Presets load their own SPreset';
+
+  @override
+  String get tavernSPresetExternalSubtitle =>
+      'Uses built-in SPreset without external scripts by default; turn on to load the preset’s own';
+
+  @override
+  String get tavernIslandNoScriptsSubtitle =>
+      'The card\'s own JavaScript doesn\'t run; status bars that need it stay still';
+
+  @override
+  String get tavernIslandOffline => 'Keep those pages offline';
+
+  @override
+  String get tavernIslandOfflineSubtitle =>
+      'Only pictures and fonts inside the card; nothing is loaded from the internet';
+
+  @override
+  String get tavernSessionUsage => 'This chat\'s usage';
+
+  @override
+  String tavernSessionUsageNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count replies on this branch',
+      one: '1 reply on this branch',
+    );
+    return '$_temp0, added up; replaced alternatives not counted';
+  }
+
+  @override
+  String get tavernSessionUsageNone => 'The model hasn\'t reported any usage yet';
+
+  @override
+  String tavernSessionUsageCost(String usd) {
+    return '≈ $usd at DeepSeek peak/off-peak rates (estimates run slightly high on all-day off-peak holidays)';
+  }
+
+  @override
+  String tavernStageCost(String usd) {
+    return 'About $usd at DeepSeek\'s list prices';
+  }
+
+  @override
+  String tavernSessionUsageUnpriced(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count replies used a model not on the price list and aren\'t in the cost',
+      one: '1 reply used a model not on the price list and isn\'t in the cost',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tavernComposerNoKey => 'Add a key to begin';
+
+  @override
+  String get tavernWriteOwn => 'Write your own character';
+
+  @override
+  String get tavernWriteOwnSubtitle => 'Start from a blank card';
+
+  @override
+  String get tavernNewCharacterName => 'New character';
+
+  @override
+  String get tavernSearchGoTo => 'Go to it in the chat';
+
+  @override
+  String get tavernBookmarks => 'Bookmarks';
+
+  @override
+  String get tavernBookmarkAdd => 'Bookmark';
+
+  @override
+  String get tavernBookmarkRemove => 'Remove bookmark';
+
+  @override
+  String get tavernBookmarkAdded => 'Bookmarked; find it in Stage › This chat › Bookmarks';
+
+  @override
+  String get tavernBookmarkRemoved => 'Bookmark removed';
+
+  @override
+  String get tavernBookmarksEmpty => 'No bookmarks yet';
+
+  @override
+  String get tavernBookmarksEmptyMessage => 'Long-press a message and choose Bookmark';
+
+  @override
+  String get tavernBookmarkGone => 'That line is gone; its bookmark was removed';
+
+  @override
+  String get tavernUsageStats => 'Usage';
+
+  @override
+  String get tavernUsageStatsSubtitle => 'How many tokens each chat has taken, and about what it cost';
+
+  @override
+  String get tavernUsageAllNote =>
+      'Replies on every chat\'s current line, added up; replaced alternatives aren\'t counted';
+
+  @override
+  String tavernUsageChatReplies(int count, String completion) {
+    return '$count replies · $completion out';
+  }
+
+  @override
+  String get tavernSlashNoReply => 'There\'s no reply to do that to yet';
+
+  @override
+  String get tavernRegexTest => 'Try it';
+
+  @override
+  String get tavernRegexTestFind => 'Find';
+
+  @override
+  String get tavernRegexTestReplace => 'Replace with';
+
+  @override
+  String get tavernRegexTestInput => 'Some text';
+
+  @override
+  String get tavernRegexTestHint => 'Paste a reply to try it on';
+
+  @override
+  String get tavernRegexTestNote => 'Tests this rule locally regardless of scope or toggle. No model call.';
+
+  @override
+  String get tavernRegexTestMacros => 'Macros like {{char}} are not filled in here; they are taken as written.';
+
+  @override
+  String get tavernRegexTestNone => 'No match; the text stays as it is';
+
+  @override
+  String tavernRegexTestResult(int count) {
+    return 'After ($count replaced)';
+  }
+
+  @override
+  String tavernRegexTestFailed(String reason) {
+    return 'Could not try it: $reason';
+  }
+
+  @override
+  String get tavernStateNote =>
+      'As of the current message. Tap one to see or change it; changes go back with this message.';
+
+  @override
+  String get tavernStatePreview => 'Nothing saved yet; these are the starting values.';
+
+  @override
+  String get tavernStateChanged => 'changed';
+
+  @override
+  String get tavernStateHidden => 'Spoiler · tap to see';
+
+  @override
+  String get tavernStateWhole => 'All of it';
+
+  @override
+  String get tavernStateEdit => 'Change';
+
+  @override
+  String get tavernStateEditText => 'The text is kept as written';
+
+  @override
+  String get tavernStateEditJson => 'Write JSON: a number, true / false, \"quoted text\", […], {…}';
+
+  @override
+  String get tavernStateEditBad => 'That is not valid JSON; nothing changed';
+
+  @override
+  String get tavernStateEditSaved => 'Changed';
+
+  @override
+  String get tavernStateEditSame => 'It was already that';
+
+  @override
+  String tavernStateEditRefused(String reason) {
+    return 'Not changed: $reason';
+  }
+
+  @override
+  String get tavernDirectorAuto => 'Director runs on its own';
+
+  @override
+  String get tavernDirectorAutoNote =>
+      'This chat only. Every few turns the model is asked once more, which uses a little more.';
+
+  @override
+  String get tavernDirectorRun => 'Ask the director now';
+
+  @override
+  String get tavernDirectorRunning => 'The director is thinking…';
+
+  @override
+  String get tavernDirectorBeat => 'The next beat';
+
+  @override
+  String get tavernDirectorSuggestions => 'You might…';
+
+  @override
+  String get tavernDirectorSuggestionsNote => 'Tap one to put it in the box';
+
+  @override
+  String get tavernDirectorNotes => 'The director\'s notes';
+
+  @override
+  String get tavernDirectorStale => 'Thought out for an earlier moment; kept to read.';
+
+  @override
+  String tavernDirectorFailed(String reason) {
+    return 'The last try did not work: $reason';
+  }
+
+  @override
+  String tavernDirectorRunFailed(String reason) {
+    return 'Could not do that: $reason';
+  }
+
+  @override
+  String get tavernBranchHere => 'Branch from here';
+
+  @override
+  String get tavernBranchedHere => 'Back to this message; what came after is kept in Branches';
+
+  @override
+  String get tavernBranchHereFailed => 'Could not go back to this message';
+
+  @override
+  String tavernStateItems(int count) {
+    return '$count items';
+  }
+
+  @override
+  String get tavernStateSearch => 'Search the values';
+
+  @override
+  String get tavernStateNoMatch => 'Nothing matches';
+
+  @override
+  String get tavernRuns => 'Background log';
+
+  @override
+  String get tavernRunsNote =>
+      'Logs state edits, director runs, card events, and story steps (newest first, up to 100). Tap for raw details.';
+
+  @override
+  String get tavernRunsEmpty => 'Nothing yet';
+
+  @override
+  String get tavernRunsEmptyMessage => 'Changes to the state and director runs show up here.';
+
+  @override
+  String get tavernRunUser => 'You';
+
+  @override
+  String get tavernRunModel => 'The model';
+
+  @override
+  String get tavernRunRules => 'Card rules';
+
+  @override
+  String get tavernRunStopped => 'Turn cut off';
+
+  @override
+  String get tavernRunDirector => 'Director';
+
+  @override
+  String get tavernRunDirectorFailed => 'Director failed';
+
+  @override
+  String get tavernRunEvent => 'Card event';
+
+  @override
+  String get tavernRunStory => 'Story';
+
+  @override
+  String get tavernRunSecret => 'Secret';
+
+  @override
+  String get tavernRunNotKept => 'Not kept';
+
+  @override
+  String get tavernRunGone => 'Its message is gone';
+
+  @override
+  String tavernRunMore(int count) {
+    return 'and $count more';
+  }
+
+  @override
+  String get tavernInspectCache => 'Cache';
+
+  @override
+  String get tavernInspectCacheKept => 'Same start as the last turn';
+
+  @override
+  String tavernInspectCacheBroken(int index) {
+    return 'Changed from part $index';
+  }
+
+  @override
+  String tavernInspectCacheMiss(int tokens) {
+    return 'Cache miss from here (~$tokens tokens; earlier parts matched). Usually a top lorebook entry changed.';
+  }
+
+  @override
+  String get tavernInspectCacheBreak => 'The cache breaks here';
+
+  @override
+  String get tavernPaletteSt => 'ST';
+
+  @override
+  String tavernStTheme(String name) {
+    return 'ST theme: $name';
+  }
+
+  @override
+  String get tavernStThemeNote =>
+      'With “ST” colors, quotes and *actions* use its palette (auto-adjusted if too faint).';
+
+  @override
+  String get tavernStThemeImport => 'Import an ST theme';
+
+  @override
+  String get tavernStThemeImportNote =>
+      'Takes the quote and italics colours, and its custom CSS, from a theme file exported from SillyTavern.';
+
+  @override
+  String get tavernStThemeCss => 'Use its custom CSS';
+
+  @override
+  String get tavernStThemeCssSubtitle =>
+      'Applies to the whole-page canvas under “ST” colors. Turn off if layout breaks—colors stay.';
+
+  @override
+  String get tavernStThemeRemove => 'Remove';
+
+  @override
+  String tavernStThemeImported(String name) {
+    return 'Now using the colours of the ST theme “$name”';
+  }
+
+  @override
+  String tavernStThemeNoColors(String name) {
+    return '“$name” has no quote or italics colour or custom CSS to use';
+  }
+
+  @override
+  String get tavernPromptContent => 'Content';
+
+  @override
+  String get tavernPromptRole => 'Spoken as';
+
+  @override
+  String get tavernPromptRoleSystem => 'System';
+
+  @override
+  String get tavernPromptRoleUser => 'User';
+
+  @override
+  String get tavernPromptRoleAssistant => 'Assistant';
+
+  @override
+  String get tavernPromptPosition => 'Position';
+
+  @override
+  String get tavernPromptRelative => 'In order';
+
+  @override
+  String get tavernPromptInChat => 'In chat';
+
+  @override
+  String get tavernPromptDepth => 'Depth';
+
+  @override
+  String tavernPromptDepthNote(int depth) {
+    return 'Inserts $depth messages from the end (0 = very end), like ST’s In-Chat.';
+  }
+
+  @override
+  String get tavernPromptRelativeNote => 'Sent where the preset\'s order puts it, as ST\'s Relative does.';
+
+  @override
+  String tavernPromptPlace(int depth) {
+    return 'In chat · depth $depth';
+  }
+
+  @override
+  String get tavernPromptOrder => 'Order at this depth';
+
+  @override
+  String get tavernPromptOrderNote => 'When several sit at one depth, the smaller number comes first (100 by default).';
+
+  @override
+  String get tavernPromptForbid => 'Keep the card from replacing it';
+
+  @override
+  String get tavernPromptForbidMain => 'A card\'s own system prompt won\'t replace this one.';
+
+  @override
+  String get tavernPromptForbidJailbreak => 'A card\'s own post-history instructions won\'t replace this one.';
+
+  @override
+  String get tavernLoreCommon => 'Common';
+
+  @override
+  String get tavernLoreMore => 'More';
+
+  @override
+  String get tavernLorePosAnTop => 'Before author\'s note';
+
+  @override
+  String get tavernLorePosAnBottom => 'After author\'s note';
+
+  @override
+  String get tavernLorePosExampleTop => 'Before examples';
+
+  @override
+  String get tavernLorePosExampleBottom => 'After examples';
+
+  @override
+  String get tavernLorePosOutlet => 'Outlet';
+
+  @override
+  String get tavernLoreLogic => 'How secondary keys count';
+
+  @override
+  String get tavernLoreLogicAndAny => 'Any';
+
+  @override
+  String get tavernLoreLogicAndAll => 'All';
+
+  @override
+  String get tavernLoreLogicNotAny => 'None';
+
+  @override
+  String get tavernLoreLogicNotAll => 'Not all';
+
+  @override
+  String get tavernLoreProbability => 'Chance';
+
+  @override
+  String get tavernLoreCase => 'Case-sensitive';
+
+  @override
+  String get tavernLoreWhole => 'Whole words';
+
+  @override
+  String get tavernLoreDefault => 'Default';
+
+  @override
+  String get tavernLoreYes => 'Yes';
+
+  @override
+  String get tavernLoreNo => 'No';
+
+  @override
+  String get tavernLorePosDepth => 'At depth';
+
+  @override
+  String get tavernLibraryBookOpen => 'Entries';
+
+  @override
+  String get tavernLibraryBookNote =>
+      'Changes are written back to this book; wherever it is bound uses them from the next turn.';
+
+  @override
+  String get tavernBranchDelete => 'Delete this branch';
+
+  @override
+  String get tavernBranchDeleteTitle => 'Delete this branch?';
+
+  @override
+  String tavernBranchDeleteMessage(int count) {
+    return 'Deletes $count messages on this branch and its forks (undoable briefly). Your active line stays untouched.';
+  }
+
+  @override
+  String tavernLetterFrom(String from) {
+    return 'A letter from $from';
+  }
+
+  @override
+  String get tavernLetter => 'A letter';
+
+  @override
+  String get tavernComponentMore => 'Show all';
+
+  @override
+  String get tavernComponentLess => 'Show less';
+
+  @override
+  String get tavernItemTaken => 'Got';
+
+  @override
+  String get tavernClue => 'Clue';
+
+  @override
+  String tavernPhoneFrom(String from) {
+    return 'Message from $from';
+  }
+
+  @override
+  String get tavernPhoneMessage => 'A message';
+
+  @override
+  String tavernRollCheck(String skill) {
+    return 'Check: $skill';
+  }
+
+  @override
+  String get tavernRoll => 'Roll';
+
+  @override
+  String get tavernRollSuccess => 'Success';
+
+  @override
+  String get tavernRollFailure => 'Failure';
+
+  @override
+  String get tavernGameHere => 'A mini-game goes here; it can\'t be played here yet';
+
+  @override
+  String tavernCanvasReplied(String name) {
+    return '$name replied';
+  }
+
+  @override
+  String get tavernMvuIssues => 'This card\'s variables hit a problem';
+
+  @override
+  String get tavernMvuUnfinished => 'This message\'s variables were not fully updated; its text is kept';
+
+  @override
+  String get tavernRegexEdit => 'Edit rule';
+
+  @override
+  String get tavernRegexFieldName => 'Name';
+
+  @override
+  String get tavernRegexFieldFindHelp => 'Written /pattern/flags, e.g. /(hi|bye)/gi';
+
+  @override
+  String get tavernRegexFieldReplaceHelp => '\$1 is the first group; {{match}} is the whole match';
+
+  @override
+  String get tavernRegexFieldTrim => 'Trim out first';
+
+  @override
+  String get tavernRegexFieldTrimHelp => 'One per line, cut from the match before it is replaced';
+
+  @override
+  String get tavernRegexPlacement => 'Applies to';
+
+  @override
+  String get tavernRegexPlaceUser => 'Your messages';
+
+  @override
+  String get tavernRegexPlaceAi => 'Replies';
+
+  @override
+  String get tavernRegexPlaceSlash => 'Slash commands';
+
+  @override
+  String get tavernRegexPlaceWorld => 'World info';
+
+  @override
+  String get tavernRegexPlaceReasoning => 'Reasoning';
+
+  @override
+  String get tavernRegexPhase => 'Changes';
+
+  @override
+  String get tavernRegexPhaseWrite => 'The text';
+
+  @override
+  String get tavernRegexPhaseDisplay => 'Display';
+
+  @override
+  String get tavernRegexPhasePrompt => 'Prompt';
+
+  @override
+  String get tavernRegexPhaseBoth => 'Both';
+
+  @override
+  String get tavernRegexPhaseNote =>
+      'The text: rewrites the saved message. Display: only what you see. Prompt: only what is sent to the model.';
+
+  @override
+  String get tavernRegexMinDepth => 'From depth';
+
+  @override
+  String get tavernRegexMaxDepth => 'To depth';
+
+  @override
+  String get tavernRegexDepthHelp => 'Empty means any; 0 is the newest message';
+
+  @override
+  String get tavernRegexSubstitute => 'Macros in the pattern';
+
+  @override
+  String get tavernRegexSubstituteNone => 'Leave';
+
+  @override
+  String get tavernRegexSubstituteRaw => 'Expand';
+
+  @override
+  String get tavernRegexSubstituteEscaped => 'Expand escaped';
+
+  @override
+  String get tavernRegexRunOnEdit => 'Also when a message is edited';
+
+  @override
+  String get tavernRegexFieldEnabled => 'Use this rule';
+
+  @override
+  String get tavernRegexSavedIncompatible => 'Saved. This rule can\'t run here, so it is skipped';
+
+  @override
+  String get tavernRegexGone => 'This rule is gone; go back to the list';
+
+  @override
+  String get tavernRegexDeferred => 'It uses macros; whether it runs is known only when it does';
+
+  @override
+  String get tavernRegexTryDraft => 'Try it as filled in';
+
+  @override
+  String get tavernRegexDepthAny => 'Any';
+
+  @override
+  String get tavernCanvas => 'Whole-page canvas (trial)';
+
+  @override
+  String tavernCardScriptsHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count card scripts need Whole-page canvas',
+      one: '1 card script needs Whole-page canvas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tavernCardScriptsHintAction => 'Turn on';
+
+  @override
+  String get tavernRender => 'How it shows';
+
+  @override
+  String get tavernRenderSubtitle =>
+      'Applies to this character’s 1-on-1 chats. Styling needs web view or canvas; scripts run on canvas only';
+
+  @override
+  String get tavernRenderText => 'Text';
+
+  @override
+  String get tavernRenderIslands => 'Pages';
+
+  @override
+  String get tavernRenderCanvas => 'Canvas';
+
+  @override
+  String get tavernCanvasSubtitle =>
+      'Renders the whole chat as one ST-style web page so styles span messages and card scripts run (toggle script blocking above to disable). Unused in visual novel mode.';
+
+  @override
+  String get tavernCanvasReloaded => 'The page reloaded';
+
+  @override
+  String get tavernLowPower => 'Power-saving pages';
+
+  @override
+  String get tavernLowPowerSubtitle => 'No blur or looping animations in cards\' web pages, so the phone runs smoother';
+
+  @override
+  String tavernGroupSpeaking(String name) {
+    return '$name is speaking';
+  }
+
+  @override
+  String tavernGroupThen(String names) {
+    return 'then $names';
+  }
+
+  @override
+  String get tavernGroupNoSpeakers => 'No one took this turn. Tap a name above to have them speak.';
+
+  @override
+  String get tavernGroupSpeakNext => 'Let them go on';
+
+  @override
+  String get tavernGroupNew => 'New group chat';
+
+  @override
+  String get tavernGroupMembers => 'Who\'s in it';
+
+  @override
+  String get tavernGroupMembersNote => 'In the order picked; the first one hosts.';
+
+  @override
+  String get tavernGroupHost => 'Host';
+
+  @override
+  String get tavernGroupTitle => 'Name';
+
+  @override
+  String get tavernGroupActivation => 'Taking turns';
+
+  @override
+  String get tavernGroupNatural => 'Natural';
+
+  @override
+  String get tavernGroupListOrder => 'In order';
+
+  @override
+  String get tavernGroupRandom => 'Random';
+
+  @override
+  String get tavernGroupManual => 'Manual';
+
+  @override
+  String get tavernGroupDirector => 'Director';
+
+  @override
+  String get tavernGroupNaturalNote =>
+      'As SillyTavern does: whoever is named speaks first, the rest by how talkative each is.';
+
+  @override
+  String get tavernGroupListOrderNote => 'Each turn goes down the list from the top (the muted are skipped).';
+
+  @override
+  String get tavernGroupRandomNote => 'Each turn picks one who hasn\'t spoken since your last line.';
+
+  @override
+  String get tavernGroupManualNote => 'No one speaks on their own; tap a name above the box to have them speak.';
+
+  @override
+  String get tavernGroupDirectorNote => 'The director picks who speaks next, as the story goes.';
+
+  @override
+  String get tavernGroupPickTwo => 'Pick at least two';
+
+  @override
+  String tavernGroupCreate(int count) {
+    return 'Create ($count)';
+  }
+
+  @override
+  String tavernGroupCreateFailed(String reason) {
+    return 'Couldn\'t create the group: $reason';
+  }
+
+  @override
+  String get tavernGroupTag => 'Group';
+
+  @override
+  String tavernGroupMemberCount(int count) {
+    return '$count members';
+  }
+
+  @override
+  String get tavernGroupSettings => 'Group settings';
+
+  @override
+  String get tavernGroupMaxSpeakers => 'Most per turn';
+
+  @override
+  String get tavernGroupSelfResponses => 'May answer themselves';
+
+  @override
+  String get tavernGroupSelfResponsesNote => 'Whoever spoke last may speak again this turn.';
+
+  @override
+  String tavernGroupHostNote(String name) {
+    return 'Hosted by $name: the story\'s shared state lives on that card.';
+  }
+
+  @override
+  String get tavernGroupMuted => 'Muted';
+
+  @override
+  String get tavernGroupMutedNote => 'Won\'t speak on their own; still speaks when named.';
+
+  @override
+  String get tavernGroupTalkativeness => 'Talkativeness';
+
+  @override
+  String get tavernGroupTalkativenessNote => 'In natural turns, the higher, the likelier to speak.';
+
+  @override
+  String get tavernGroupHelperModel => 'Helper model';
+
+  @override
+  String get tavernGroupHelperModelNote =>
+      'Great for side characters: auto uses DeepSeek Flash (no thinking), or the main model elsewhere.';
+
+  @override
+  String get tavernGroupMoveUp => 'Move up';
+
+  @override
+  String get tavernGroupMoveDown => 'Move down';
+
+  @override
+  String get tavernGroupRemove => 'Remove from the group';
+
+  @override
+  String get tavernGroupAdd => 'Add a character';
+
+  @override
+  String get tavernGroupNoOthers => 'Everyone on the shelf is in it';
+
+  @override
+  String get tavernGroupUnavailable => 'Card missing';
+
+  @override
+  String tavernGroupSaveFailed(String reason) {
+    return 'Couldn\'t save: $reason';
+  }
+
+  @override
+  String get tavernGroupErrorNotGroup => 'This is no longer a group chat';
+
+  @override
+  String get tavernGroupErrorCharacterNotFound => 'That character\'s card is gone';
+
+  @override
+  String get tavernGroupErrorMemberExists => 'That character is already in the group';
+
+  @override
+  String get tavernGroupErrorMemberNotFound => 'That character is no longer in the group';
+
+  @override
+  String get tavernGroupErrorInvalidMembers => 'Members can\'t repeat, and a group needs at least one character';
+
+  @override
+  String get tavernGroupErrorInvalidTalkativeness => 'Talkativeness goes from 0 to 1';
+
+  @override
+  String get tavernGroupErrorInvalidLimit => 'At least one member speaks each round';
+
+  @override
+  String get tavernGroupErrorInvalidOrder => 'That order doesn\'t match the members; open it again and reorder';
+
+  @override
+  String get tavernGroupErrorHostInUse => 'This character hosts a group chat; delete that chat first';
+
+  @override
+  String get tavernGroupErrorInvalidTitle => 'A group chat\'s name can\'t be blank';
+
+  @override
+  String tavernToolRollUnsettled(String dice) {
+    return '🎲 $dice: result not confirmed yet';
+  }
+
+  @override
+  String tavernToolRollNotDone(String dice) {
+    return '🎲 $dice: not rolled';
+  }
+
+  @override
+  String tavernToolRollPass(int target) {
+    return 'target $target, passed';
+  }
+
+  @override
+  String tavernToolRollFail(int target) {
+    return 'target $target, missed';
+  }
+
+  @override
+  String tavernToolMemory(String text) {
+    return 'Wants to remember: \"$text\"';
+  }
+
+  @override
+  String get tavernToolMemoryAccept => 'Remember';
+
+  @override
+  String get tavernToolMemoryReject => 'No';
+
+  @override
+  String get tavernToolMemoryStaged => 'Decided once this turn is written';
+
+  @override
+  String tavernToolMemoryIneligible(String reason) {
+    return 'Can\'t be decided now: $reason';
+  }
+
+  @override
+  String get tavernToolMemoryAccepted => 'Remembered';
+
+  @override
+  String get tavernToolMemoryAuto => 'Remembered by the automatic setting';
+
+  @override
+  String get tavernToolMemoryRejected => 'Not remembered';
+
+  @override
+  String get tavernToolMemoryInactive => 'This turn didn\'t finish normally; not remembered';
+
+  @override
+  String get tavernToolMemoryWaiting => 'Your last decision hasn\'t gone through yet';
+
+  @override
+  String tavernToolMemoryNotApplied(String reason) {
+    return 'Not remembered: $reason';
+  }
+
+  @override
+  String tavernToolMemoryFailed(String detail) {
+    return 'Didn\'t go through: $detail';
+  }
+
+  @override
+  String get tavernToolReasonRevision => 'it has changed; refresh and decide again';
+
+  @override
+  String get tavernToolReasonResolved => 'already decided';
+
+  @override
+  String get tavernToolReasonContext => 'the chat has changed';
+
+  @override
+  String get tavernToolReasonDeleted => 'that reply was deleted';
+
+  @override
+  String get tavernToolReasonChanged => 'that reply was edited';
+
+  @override
+  String get tavernToolReasonBranch => 'not on the current branch';
+
+  @override
+  String get tavernToolReasonInactive => 'no longer active';
+
+  @override
+  String get tavernToolReasonUnknown => 'reason unknown';
+
+  @override
+  String get tavernToolPolicy => 'Tools';
+
+  @override
+  String get tavernToolPolicyRoll => 'Let characters roll dice';
+
+  @override
+  String get tavernToolPolicyRollSubtitle => 'When a reply needs a roll, the tavern rolls it and keeps the result';
+
+  @override
+  String get tavernToolPolicyRemember => 'Let characters keep notes';
+
+  @override
+  String get tavernToolPolicyRememberSubtitle =>
+      'What a character finds worth remembering goes into memory, as set below';
+
+  @override
+  String get tavernToolPolicyMode => 'Keeping notes';
+
+  @override
+  String get tavernToolPolicyModeAsk => 'Ask me first';
+
+  @override
+  String get tavernToolPolicyModeAuto => 'Automatically';
+
+  @override
+  String get tavernToolPolicyDiagnostics =>
+      'Part of this setting couldn\'t be read; the tool it belongs to is off for now';
+
+  @override
+  String get tavernToolPolicyNote =>
+      'Active only on DeepSeek with thinking off. Takes effect next turn; cards can override.';
+
+  @override
+  String tavernToolPolicyFailed(String detail) {
+    return 'Didn\'t change: $detail';
+  }
+
+  @override
+  String get tavernChatTools => 'Tools in this chat';
+
+  @override
+  String get tavernChatToolFollow => 'As set';
+
+  @override
+  String get tavernChatToolOn => 'On';
+
+  @override
+  String get tavernChatToolOff => 'Off';
+
+  @override
+  String tavernChatToolNow(String roll, String remember) {
+    return 'In this chat: dice $roll, memories $remember';
+  }
+
+  @override
+  String get tavernChatToolHeld => 'What tavern settings turned off stays off, even if on here';
+
+  @override
+  String tavernInspectRequests(int count) {
+    return '$count requests';
+  }
+
+  @override
+  String tavernInspectUsageTotals(String prompt, String hit, String completion) {
+    return 'In $prompt (cached $hit) · out $completion';
+  }
+
+  @override
+  String get tavernReqUsagePrompt => 'In';
+
+  @override
+  String get tavernReqUsageCache => 'Cached';
+
+  @override
+  String get tavernReqUsageCompletion => 'Out';
+
+  @override
+  String tavernReqUsageLine(String field, String parts) {
+    return '$field: $parts';
+  }
+
+  @override
+  String get tavernReqUsageJoin => ', ';
+
+  @override
+  String tavernReqUsageKnown(String known) {
+    return '$known known';
+  }
+
+  @override
+  String tavernReqUsageUnknown(int count) {
+    return '$count not known';
+  }
+
+  @override
+  String tavernReqUsageMissing(int count) {
+    return '$count not reported';
+  }
+
+  @override
+  String tavernReqUsageInvalid(int count) {
+    return '$count reported wrongly';
+  }
+
+  @override
+  String get tavernToolFailBudget => 'Hit this turn’s tool limit and stopped; dice already rolled still count.';
+
+  @override
+  String get tavernToolFailBatch => 'The model asked for too many tools at once; that batch was not run';
+
+  @override
+  String get tavernToolFailProtocol => 'The model\'s tool call was malformed and was not run';
+
+  @override
+  String get tavernToolFailSnapshot => 'This model\'s reply can\'t continue with tools, so it stops here';
+
+  @override
+  String get tavernToolFailReceipt => 'A tool\'s result couldn\'t be saved; check this turn again shortly';
+
+  @override
+  String get tavernToolFailAnchor => 'The chat changed during this turn, so it did not go on';
+
+  @override
+  String get tavernToolFail => 'Something went wrong with a tool';
+
+  @override
+  String tavernToolFailDetail(String detail) {
+    return 'Something went wrong with a tool: $detail';
+  }
+
+  @override
+  String get tavernDiceUnsettled => 'The result is not confirmed yet; check again';
+
+  @override
+  String get tavernDicePending => 'Your last roll isn\'t confirmed yet';
+
+  @override
+  String get tavernDiceRecheck => 'Check again';
+
+  @override
+  String get tavernDiceForget => 'Let it go';
+
+  @override
+  String get tavernDiceBusy => 'Busy right now; roll once this turn is written';
+
+  @override
+  String get tavernDiceOff => 'Dice are turned off in tavern settings';
+
+  @override
+  String tavernDiceFailed(String detail) {
+    return 'Didn\'t roll: $detail';
+  }
+
+  @override
+  String tavernDiceNotSaved(String detail) {
+    return 'Didn\'t go through: $detail';
+  }
+
+  @override
+  String get tavernChannel => 'Channel';
+
+  @override
+  String get tavernChannelDeepSeek => 'DeepSeek';
+
+  @override
+  String get tavernChannelDeepSeekNote => 'Uses the app\'s DeepSeek key';
+
+  @override
+  String get tavernChannelAdd => 'Add a channel';
+
+  @override
+  String get tavernChannelEdit => 'Edit channel';
+
+  @override
+  String get tavernChannelsNote =>
+      'Add any OpenAI-compatible endpoint (relays, OpenRouter, local models). Keys stay in secure storage on this phone. Cost estimates cover DeepSeek only; others show tokens.';
+
+  @override
+  String get tavernChannelName => 'Name';
+
+  @override
+  String get tavernChannelNameHint => 'Leave empty to use the address';
+
+  @override
+  String get tavernChannelBaseUrlInvalid => 'Starts with http:// or https://';
+
+  @override
+  String get tavernChannelKeyOptional => 'A local server without a key can leave this empty';
+
+  @override
+  String get tavernChannelKeyKept => 'A key is saved; leave empty to keep it';
+
+  @override
+  String get tavernChannelFetchModels => 'Fetch list';
+
+  @override
+  String get tavernChannelFetching => 'Fetching…';
+
+  @override
+  String tavernChannelFetchFailed(String detail) {
+    return 'Couldn\'t get the model list ($detail). You can type the model name.';
+  }
+
+  @override
+  String get tavernChannelNoModels => 'This service lists no models. Type the model name.';
+
+  @override
+  String get tavernChannelModelHint => 'The model name your provider gives';
+
+  @override
+  String get tavernChannelModelMissing => 'Enter a model name';
+
+  @override
+  String get tavernChannelPickModel => 'Pick a model';
+
+  @override
+  String get tavernChannelSearchModels => 'Search models';
+
+  @override
+  String get tavernChannelDeepSeekApi => 'Send as DeepSeek\'s API';
+
+  @override
+  String get tavernChannelDeepSeekApiNote =>
+      'Enables DeepSeek continuation and Thinking—turn on only for DeepSeek or transparent relays.';
+
+  @override
+  String get tavernChannelDelete => 'Delete channel';
+
+  @override
+  String tavernChannelDeleteTitle(String name) {
+    return 'Delete “$name”?';
+  }
+
+  @override
+  String get tavernChannelDeleteMessage => 'Its key is deleted too. If it\'s in use, DeepSeek takes over.';
+
+  @override
+  String get tavernChannelCopyFromApp => 'Copy from the app\'s channels';
+
+  @override
+  String get tavernModelName => 'Model name';
+
+  @override
+  String get tavernNumberCustom => 'Custom';
+
+  @override
+  String get tavernNumberType => 'Enter a number';
+
+  @override
+  String tavernNumberRange(String min, String max) {
+    return 'Enter a number from $min to $max';
+  }
+
+  @override
+  String tavernNumberRangeWhole(String min, String max) {
+    return 'Enter a whole number from $min to $max';
+  }
+
+  @override
+  String get tavernTopP => 'Top P';
+
+  @override
+  String get tavernPresencePenalty => 'Presence penalty';
+
+  @override
+  String get tavernFrequencyPenalty => 'Frequency penalty';
+
+  @override
+  String get tavernPresetSampling => 'Sampling';
+
+  @override
+  String get tavernChannelHeaders => 'Request headers (optional)';
+
+  @override
+  String get tavernChannelHeadersNote =>
+      'One per line, as “Name: value”. Kept in this phone\'s secure storage, like the key.';
+
+  @override
+  String get tavernChannelHeadersInvalid => 'Write each line as “Name: value”';
+
+  @override
+  String get tavernAuxiliary => 'Helper model';
+
+  @override
+  String get tavernAuxiliaryNote => 'Used for the director, picking who speaks in a group, and secrets';
+
+  @override
+  String get tavernAuxiliaryAuto => 'Automatic';
+
+  @override
+  String get tavernAuxiliaryAutoNote => 'Follows the main channel: Flash on DeepSeek, the same model elsewhere';
+
+  @override
+  String get tavernAuxiliaryDeepSeek => 'DeepSeek Flash';
+
+  @override
+  String get tavernChannelKeyClear => 'Clear';
+
+  @override
+  String get tavernChannelKeyCleared => 'The key is cleared when you save';
+
+  @override
+  String get tavernDrafts => 'Drafts';
+
+  @override
+  String get tavernDraftsSubtitle => 'Changes wait in a draft until you pick what goes into the real one';
+
+  @override
+  String get tavernDraftsForCard => 'Change this card with AI';
+
+  @override
+  String get tavernDraftsEmpty => 'No drafts yet';
+
+  @override
+  String get tavernDraftsEmptyOwn => 'Start a draft and tell the AI how to change this card.';
+
+  @override
+  String get tavernDraftsEmptyAll =>
+      'Start one from a character\'s page, or from a file: it stays a draft, nothing is imported.';
+
+  @override
+  String get tavernDraftNew => 'New draft';
+
+  @override
+  String get tavernDraftFromFile => 'Draft from a file';
+
+  @override
+  String tavernDraftSeedUnsupported(String name) {
+    return '$name isn\'t a card or a lorebook';
+  }
+
+  @override
+  String get tavernDraft => 'Draft';
+
+  @override
+  String get tavernDraftSubtitle => 'Nothing here is in the real one yet';
+
+  @override
+  String get tavernDraftGone => 'This draft is gone';
+
+  @override
+  String get tavernDraftKindCharacter => 'Card';
+
+  @override
+  String get tavernDraftKindPreset => 'Preset';
+
+  @override
+  String tavernDraftNewSource(String name) {
+    return '$name (not saved yet)';
+  }
+
+  @override
+  String get tavernDraftGreetings => 'Other greetings';
+
+  @override
+  String tavernDraftEntry(int n) {
+    return 'Entry $n';
+  }
+
+  @override
+  String get tavernDraftNoChanges => 'No changes yet';
+
+  @override
+  String get tavernDraftNoChangesHint => 'Tell the AI below what to change';
+
+  @override
+  String get tavernDraftBefore => 'Was';
+
+  @override
+  String get tavernDraftAfter => 'Becomes';
+
+  @override
+  String get tavernDraftAbsent => '(none)';
+
+  @override
+  String get tavernDraftRemoved => 'Removed';
+
+  @override
+  String get tavernDraftAppliedChange => 'Applied';
+
+  @override
+  String tavernDraftDependsOn(int n) {
+    return 'Goes with $n earlier change(s)';
+  }
+
+  @override
+  String get tavernDraftRemoveChange => 'Take this out of the draft';
+
+  @override
+  String tavernDraftApply(int n) {
+    return 'Apply $n';
+  }
+
+  @override
+  String get tavernDraftSaveNew => 'Save as new';
+
+  @override
+  String get tavernDraftSavedNew => 'Saved as new';
+
+  @override
+  String get tavernDraftChecked => 'Checked: nothing found';
+
+  @override
+  String get tavernDraftCannotApply => 'Regex and preset drafts can be previewed, not applied yet';
+
+  @override
+  String tavernDraftApplied(String name) {
+    return 'Applied to $name';
+  }
+
+  @override
+  String get tavernDraftNoChange => 'Same as now: nothing to change';
+
+  @override
+  String tavernDraftNotApplied(String reason) {
+    return 'Not applied: $reason';
+  }
+
+  @override
+  String get tavernDraftUnconfirmed =>
+      'The write isn\'t confirmed yet. Don\'t repeat it; check the history in a while.';
+
+  @override
+  String tavernDraftApplyUnknown(String reason) {
+    return 'No answer ($reason); tapping again continues the same one';
+  }
+
+  @override
+  String tavernDraftBehind(String name) {
+    return '“$name” changed since this draft started. Continue on the latest version and review your edits.';
+  }
+
+  @override
+  String get tavernDraftCatchUp => 'Continue from now';
+
+  @override
+  String get tavernDraftChangedMeanwhile => 'The draft just changed; reloaded';
+
+  @override
+  String get tavernDraftPending => 'The last write isn\'t confirmed; it can\'t be applied again yet';
+
+  @override
+  String get tavernDraftDelete => 'Delete draft';
+
+  @override
+  String get tavernDraftDeleteTitle => 'Delete this draft?';
+
+  @override
+  String get tavernDraftDeleteBody => 'Only the draft goes; what was applied stays.';
+
+  @override
+  String get tavernDraftAskHint => 'What to change? e.g. a cooler greeting';
+
+  @override
+  String get tavernDraftAiSend => 'Ask the AI';
+
+  @override
+  String get tavernDraftAiStop => 'Stop';
+
+  @override
+  String get tavernDraftAiTitle => 'AI';
+
+  @override
+  String get tavernDraftAiRunning => 'Working…';
+
+  @override
+  String get tavernDraftAiDone => 'Done: the changes are above; pick and apply';
+
+  @override
+  String get tavernDraftAiStopped => 'Stopped';
+
+  @override
+  String get tavernDraftAiConflict => 'The draft changed meanwhile; the AI stopped';
+
+  @override
+  String get tavernDraftAiBudget => 'Four requests used; it stopped here';
+
+  @override
+  String get tavernDraftAiFailed => 'Something went wrong';
+
+  @override
+  String get tavernDraftAiInterrupted => 'Interrupted (the app closed)';
+
+  @override
+  String get tavernDraftEarlier => 'Asked before';
+
+  @override
+  String tavernDraftRunReceipts(int changes, int requests) {
+    return '$changes edit(s) · $requests request(s)';
+  }
+
+  @override
+  String get tavernDraftHistory => 'Versions';
+
+  @override
+  String get tavernDraftHistoryEmpty => 'No versions recorded yet';
+
+  @override
+  String get tavernDraftHistoryNote =>
+      'Restoring saves as a new version; newer versions, images, and chats stay intact.';
+
+  @override
+  String tavernDraftVersion(int n) {
+    return 'Version $n';
+  }
+
+  @override
+  String get tavernDraftVersionCurrent => 'Current';
+
+  @override
+  String get tavernDraftRestore => 'Go back to it';
+
+  @override
+  String tavernDraftRestoreTitle(int n) {
+    return 'Go back to version $n?';
+  }
+
+  @override
+  String get tavernDraftRestoreBody => 'It is saved as a new version.';
+
+  @override
+  String tavernDraftRestored(int n) {
+    return 'Back to version $n';
+  }
+
+  @override
+  String get tavernDraftRestoreMoved => 'It changed meanwhile; try again';
+
+  @override
+  String get tavernDraftPrompt => 'Prompt with the draft';
+
+  @override
+  String get tavernDraftPromptSubtitle => 'What the next turn would send with the ticked changes; nothing is sent';
+
+  @override
+  String get tavernDraftPromptFrom => 'After which chat';
+
+  @override
+  String get tavernDraftPromptFirst => 'A new chat';
+
+  @override
+  String get tavernDraftPromptText => 'Next line (optional)';
+
+  @override
+  String get tavernDraftPromptTextHint => 'What you would say';
+
+  @override
+  String get tavernDraftPromptShow => 'Show the prompt';
+
+  @override
+  String get tavernDraftPromptComplete => 'Prompt';
+
+  @override
+  String get tavernDraftPromptUnsupported => 'Part of this card can\'t be put together faithfully in a preview';
+
+  @override
+  String get tavernDraftPromptNote => 'The card\'s scripts don\'t run in a preview.';
+
+  @override
+  String tavernDraftUsagePartial(String prompt, String completion) {
+    return 'Reported: in $prompt · out $completion (some requests reported nothing)';
+  }
+
+  @override
+  String get tavernDraftTrial => 'Try it';
+
+  @override
+  String get tavernDraftTrialSubtitle => 'A few lines with the draft in a chat of its own; real chats aren\'t touched';
+
+  @override
+  String get tavernDraftTrialNote => 'The model is really asked and billed as used; four lines at most.';
+
+  @override
+  String tavernDraftTrialLine(int n) {
+    return 'Line $n';
+  }
+
+  @override
+  String get tavernDraftTrialMore => 'Add a line';
+
+  @override
+  String get tavernDraftTrialPlay => 'Start';
+
+  @override
+  String get tavernDraftTrialRunning => 'Playing…';
+
+  @override
+  String get tavernDraftTrialDone => 'Done';
+
+  @override
+  String get tavernDraftTrialUnsupported => 'This draft can\'t be tried yet';
+
+  @override
+  String get tavernImportFromDeepSeek => 'Bring over from DeepSeek';
+
+  @override
+  String get tavernImportFromDeepSeekSubtitle => 'Pick the ZIP exported in DeepSeek\'s settings';
+
+  @override
+  String get tavernDeepSeekTitle => 'Bring chats over from DeepSeek';
+
+  @override
+  String tavernDeepSeekFound(int count) {
+    return '$count chats found. Tick the ones to continue.';
+  }
+
+  @override
+  String tavernDeepSeekMessages(int count) {
+    return '$count messages';
+  }
+
+  @override
+  String get tavernDeepSeekUntitled => 'Untitled chat';
+
+  @override
+  String get tavernDeepSeekAlready => 'Already here; tap to open';
+
+  @override
+  String tavernDeepSeekMore(int count) {
+    return 'Show more ($count left)';
+  }
+
+  @override
+  String tavernDeepSeekTake(int count) {
+    return 'Bring over ($count)';
+  }
+
+  @override
+  String get tavernDeepSeekTaking => 'Bringing over…';
+
+  @override
+  String get tavernDeepSeekNotExport => 'This isn\'t a DeepSeek chat export';
+
+  @override
+  String get tavernDeepSeekNotExportMessage => 'Pick the ZIP DeepSeek gives you when you export all chats';
+
+  @override
+  String get tavernDeepSeekFailed => 'Couldn\'t bring it over; try again';
+
+  @override
+  String tavernDeepSeekTaken(int count) {
+    return '$count chats brought over; the rest are in the chat list';
+  }
+
+  @override
+  String get tavernIslandStoryWaiting => 'Loading this message’s data…';
+
+  @override
+  String tavernIslandStoryFailed(String reason) {
+    return 'Could not read this message’s data: $reason';
+  }
+
+  @override
+  String get tavernPacks => 'Gameplay packs';
+
+  @override
+  String get tavernPacksSubtitle => 'A pack takes effect once added globally, to a character or to a chat.';
+
+  @override
+  String get tavernPacksEmpty => 'No gameplay packs yet';
+
+  @override
+  String get tavernPacksEmptyNote =>
+      'Import a .dshpack file. Importing only saves it—nothing activates or creates characters automatically.';
+
+  @override
+  String get tavernPackImport => 'Import pack';
+
+  @override
+  String tavernPackInstalled(String title, String version) {
+    return 'Imported $title $version';
+  }
+
+  @override
+  String tavernPackAlreadyInstalled(String title, String version) {
+    return '$title $version is already installed with the same content';
+  }
+
+  @override
+  String tavernPackVersionCount(int n) {
+    return '$n versions';
+  }
+
+  @override
+  String tavernPackWithdrawnShort(String version) {
+    return '$version (withdrawn)';
+  }
+
+  @override
+  String get tavernPackWithdrawnLabel => 'Withdrawn';
+
+  @override
+  String get tavernPackShowWithdrawn => 'Show withdrawn versions';
+
+  @override
+  String get tavernPackScopeGlobal => 'On everywhere';
+
+  @override
+  String get tavernPackScopeCharacter => 'This character\'s packs';
+
+  @override
+  String get tavernPackScopeChat => 'This chat\'s packs';
+
+  @override
+  String get tavernPackForCardSubtitle => 'Used by every chat with this card';
+
+  @override
+  String get tavernPackBindingsSubtitle => 'Changes take effect when saved; preview to see what they compose into';
+
+  @override
+  String get tavernPackOrderNote =>
+      'Applied top to bottom—preview shows which pack wins conflicts. Tap a row to switch versions, reorder, or bind.';
+
+  @override
+  String get tavernPackAdd => 'Add a pack';
+
+  @override
+  String get tavernPackUnsaved => 'Not saved';
+
+  @override
+  String get tavernPackResetPending => 'Once-only state resets on save';
+
+  @override
+  String tavernPackCastMappedCount(int n) {
+    return '$n characters linked';
+  }
+
+  @override
+  String get tavernPackRemovedBindings => 'Removed';
+
+  @override
+  String get tavernPackPickVersion => 'Change version';
+
+  @override
+  String get tavernPackMoveUp => 'Move up';
+
+  @override
+  String get tavernPackMoveDown => 'Move down';
+
+  @override
+  String get tavernPackResetOnce => 'Reset once-only state';
+
+  @override
+  String get tavernPackRestore => 'Restore';
+
+  @override
+  String get tavernPackRemoveBinding => 'Remove';
+
+  @override
+  String get tavernPackSaved => 'Saved';
+
+  @override
+  String tavernPackUnanswered(String reason) {
+    return 'No answer: $reason. Saving again retries the same operation';
+  }
+
+  @override
+  String get tavernPackVersion => 'Version';
+
+  @override
+  String get tavernPackAddGlobal => 'Turn on everywhere';
+
+  @override
+  String get tavernPackAddNote => 'For one character or chat: add it on the character page or the stage panel';
+
+  @override
+  String get tavernPackCast => 'Characters';
+
+  @override
+  String get tavernPackCastNote => 'Importing makes a new character; the original card is untouched.';
+
+  @override
+  String get tavernPackCastFromCard => 'Full character card';
+
+  @override
+  String get tavernPackCastImportAction => 'Import as character';
+
+  @override
+  String tavernPackCastImportTitle(String name) {
+    return 'Import $name as a new character?';
+  }
+
+  @override
+  String get tavernPackCastImportNote =>
+      'Creates a new character in your library; switching pack versions later won’t overwrite it.';
+
+  @override
+  String tavernPackCastImported(String name) {
+    return 'Imported $name';
+  }
+
+  @override
+  String get tavernPackCastNotAdopted => 'No character was made this time';
+
+  @override
+  String tavernPackCastUnknown(String state) {
+    return 'Not confirmed yet ($state); check the library in a moment';
+  }
+
+  @override
+  String get tavernPackCastMapping => 'Linked characters';
+
+  @override
+  String get tavernPackCastMapped => 'Linked';
+
+  @override
+  String get tavernPackResources => 'Resources';
+
+  @override
+  String tavernPackIssueCount(int n) {
+    return '$n notes';
+  }
+
+  @override
+  String get tavernPackDeclaration => 'Declaration check';
+
+  @override
+  String get tavernPackDeclarationNote =>
+      'Import check: installed blocks may not all run; conditional and opaque parts depend on runtime context.';
+
+  @override
+  String get tavernPackNothingNoted => 'Nothing to note';
+
+  @override
+  String get tavernPackExportOriginal => 'Export the original file';
+
+  @override
+  String get tavernPackWithdraw => 'Withdraw this version';
+
+  @override
+  String tavernPackWithdrawTitle(String version) {
+    return 'Withdraw $version?';
+  }
+
+  @override
+  String get tavernPackWithdrawNote =>
+      'Blocks new picks of this version without breaking existing bindings; files and history stay exportable.';
+
+  @override
+  String get tavernPackPreview => 'Preview';
+
+  @override
+  String get tavernPackPreviewSubtitle => 'Composed with the current changes; nothing is saved or run';
+
+  @override
+  String get tavernPackPreviewSources => 'Sources';
+
+  @override
+  String get tavernPackPreviewDefinitions => 'Definitions';
+
+  @override
+  String get tavernPackPreviewConflicts => 'Conflicts';
+
+  @override
+  String get tavernPackPreviewFields => 'Field sources';
+
+  @override
+  String get tavernPackPreviewState => 'Current value';
+
+  @override
+  String get tavernPackPreviewNote => 'Read only: no binding is saved, no variable set up, no model asked.';
+
+  @override
+  String get tavernPackStateUnavailable => 'This chat has no state to check yet';
+
+  @override
+  String get tavernPackStateNotValidated =>
+      'The current value wasn\'t validated this time; see the definitions and conflicts';
+
+  @override
+  String get tavernPackStateValid => 'The current value fits the composed definition';
+
+  @override
+  String get tavernPackStateInvalid => 'The current value doesn\'t fit the composed definition';
+
+  @override
+  String get tavernPackStateMissing => 'This chat has no such value';
+
+  @override
+  String get tavernPackCardExport => 'Export with packs';
+
+  @override
+  String get tavernPackCardExportMenuSubtitle => 'Fold chosen pack resources into the card';
+
+  @override
+  String get tavernPackCardExportSubtitle => 'Preview first; export once nothing blocks it';
+
+  @override
+  String get tavernPackExportFormat => 'Format';
+
+  @override
+  String get tavernPackExportCopyMedia => 'Include the card\'s images';
+
+  @override
+  String get tavernPackExportFlattenNote =>
+      'Flattening into one card may slightly change scope, order, budget, and timing.';
+
+  @override
+  String get tavernPackExportNoResources => 'The packs on for this card have no resources a card can carry';
+
+  @override
+  String get tavernPackExportFindings => 'Preview';
+
+  @override
+  String tavernPackExportMappings(int ids, int resources) {
+    return '$ids identities and $resources resources rewritten';
+  }
+
+  @override
+  String get tavernPackExportGo => 'Export';
+
+  @override
+  String get tavernPackExportPreviewFirst => 'Preview first';
+
+  @override
+  String get tavernPackExportBlocked => 'Something blocks the export';
+
+  @override
+  String get tavernPackDraftExport => 'Export as pack';
+
+  @override
+  String tavernPackDraftExportSubtitle(int n) {
+    return 'A new .dshpack from this draft\'s character definition and all $n changes';
+  }
+
+  @override
+  String get tavernPackDraftId => 'Pack ID';
+
+  @override
+  String get tavernPackDraftRoots => 'State paths to include';
+
+  @override
+  String get tavernPackDraftRootsHint => 'e.g. /hp /items; empty for all of it';
+
+  @override
+  String get tavernPackInstallMade => 'Install here';
+
+  @override
+  String get tavernPackCommitted => 'The change took effect, but a later notice failed';
+
+  @override
+  String get tavernPackVersionConflict =>
+      'This pack ID and version already exist with different content; use a new version name';
+
+  @override
+  String get tavernPackRevisionConflict => 'Changed elsewhere. Refreshed: please make this change again';
+
+  @override
+  String get tavernPackOperationConflict => 'This operation\'s ID was already used; please do it again';
+
+  @override
+  String get tavernPackVersionNotFound => 'Version not found';
+
+  @override
+  String get tavernPackVersionRemoved => 'This version is withdrawn and can\'t be chosen anew';
+
+  @override
+  String get tavernPackTimerConflict =>
+      'Upgrade changed sticky/cooldown settings: reset once-only state or add a new instance.';
+
+  @override
+  String get tavernPackTargetGone => 'The character, chat or binding is gone';
+
+  @override
+  String get tavernPackAuthorityConflict => 'The character\'s source changed; refresh and confirm again';
+
+  @override
+  String get tavernPackCastUnproven => 'Can\'t confirm this character was imported from this pack';
+
+  @override
+  String get tavernPackCastOtherVersion => 'The linked character comes from another version of this pack';
+
+  @override
+  String get tavernPackExportChanged => 'The export\'s sources or options changed; preview again';
+
+  @override
+  String get tavernScripts => 'Script library';
+
+  @override
+  String get tavernScriptsEmpty => 'No global scripts yet';
+
+  @override
+  String get tavernScriptsEmptyMessage =>
+      'Import a script JSON from Tavern Helper; the ones turned on run on the whole-page canvas.';
+
+  @override
+  String get tavernScriptsImport => 'Import scripts';
+
+  @override
+  String tavernScriptsImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Added $count scripts to the library',
+      one: 'Added a script to the library',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tavernScriptsExportAll => 'Export all';
+
+  @override
+  String get tavernScriptsOrder => 'Reorder';
+
+  @override
+  String get tavernScriptsOrderNote => 'They run top to bottom. Drag the handle on the right to move one.';
+
+  @override
+  String tavernScriptCount(int count) {
+    return '$count';
+  }
+
+  @override
+  String get tavernScriptUnnamed => 'Untitled script';
+
+  @override
+  String get tavernScriptOpenFolder => 'Open folder';
+
+  @override
+  String get tavernScriptExport => 'Export';
+
+  @override
+  String get tavernScriptDelete => 'Delete';
+
+  @override
+  String tavernScriptDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get tavernScriptDeleteMessage => 'Its variables and buttons go with it. It can\'t be brought back.';
+
+  @override
+  String get tavernChatScripts => 'Scripts';
+
+  @override
+  String get tavernChatScriptsNote => 'In the order they run';
+
+  @override
+  String get tavernScriptSourceGlobal => 'Global';
+
+  @override
+  String get tavernScriptSourcePreset => 'Preset';
+
+  @override
+  String get tavernScriptSourceCard => 'Card';
+
+  @override
+  String tavernChatScriptsSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count scripts didn\'t run',
+      one: 'A script didn\'t run',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get updateCheck => 'Check for updates';
@@ -19802,7 +28628,7 @@ class L10nEn extends L10n {
 
   @override
   String get updateSignatureMismatchMessage =>
-      'The Wenwen.ai on your phone has a different signature (usually a test build). Uninstall it before installing this version. Uninstalling erases your chats, Linux environment, and settings.';
+      'The installed version has a different signature (likely a test build), so uninstall it before installing this update.\n\nNote: uninstalling erases chats, Linux, and settings.';
 
   @override
   String get updateWrongPackage => 'This isn’t a Wenwen.ai package';
@@ -19834,7 +28660,7 @@ class L10nEn extends L10n {
 
   @override
   String get updateInstallBlockedMessage =>
-      'Allow installation in the system prompt. If the system blocks it outright (Xiaomi and others), try Shizuku or on-device ADB under Installation route; that needs no new signature.';
+      'Allow installation in the system prompt. If blocked outright (e.g., Xiaomi), try Shizuku or on-device ADB under “Installation route”—no re-signing needed.';
 
   @override
   String get updateInstallIncomplete => 'Installation incomplete';
@@ -19931,7 +28757,7 @@ class L10nEn extends L10n {
 
   @override
   String get updateExportApkMessage =>
-      'Copies the package downloaded and verified now into Downloads/Wenwen.ai, so you can sign it yourself (MT Manager and the like) and install that.\n\nA package you signed has a different signature from ours: in-app updates then always report a signature mismatch, and every later version has to be signed and installed by hand.\n\nIf the system simply blocks the install (Xiaomi and other vendors), try Shizuku or on-device ADB under Installation route first; that needs no signing.';
+      'Copies the verified package to Downloads/Wenwen.ai so you can re-sign and install it (e.g., with MT Manager).\n\nNote: self-signed builds won\'t match our official signature, so future in-app updates will always fail with a signature mismatch and need manual re-signing.\n\nIf the system just blocks installs (e.g., Xiaomi), try Shizuku or on-device ADB under “Installation route” first—no re-signing needed.';
 
   @override
   String updateExportApkDone(String path) {
@@ -19980,19 +28806,29 @@ class L10nEn extends L10n {
 
   @override
   String get usageStatsFooter =>
-      'This switch controls dsh-go’s own usage counts, versions, phone maker and model, and system version statistics. It includes no chats, files or accounts, and does not control Google ML Kit SDK statistics.';
+      'Covers only Wenwen.ai feature counts, token usage, and device/version info—no chats, cards, files, or accounts. Does not control Google ML Kit SDK.';
 
   @override
   String get usageNoticeBody => 'No chats or personal info.\nTurn off anytime.';
 
   @override
-  String get usageUpgradeNotice => 'New: anonymous usage stats, to help improve Wenwen.ai.\nNo chats or personal info.';
+  String get usageUpgradeNotice => 'New: anonymous usage stats to help improve Wenwen.ai.\nNo chats or personal info.';
+
+  @override
+  String get usageV4Welcome => 'Daily feature and token summaries. No chats. Turn off anytime.';
+
+  @override
+  String get usageV4Notice => 'Daily summaries of feature usage, token counts, and crashes. No chats.';
 
   @override
   String get usageUpgradeLearn => 'Learn more';
 
   @override
   String get usageUpgradeOff => 'Turn off';
+
+  @override
+  String get usageStatsAndroidFooter =>
+      'Sends anonymous feature stats (no chats, files, or accounts). When off, Android collects daily active counts only.';
 
   @override
   String viewArtifactSaved(String value) {
@@ -20131,7 +28967,7 @@ class L10nEn extends L10n {
   String get viewBalanceNoAlert => 'Off';
 
   @override
-  String get viewBalanceBannerHidden => 'Balance alert hidden until Wenwen.ai restarts';
+  String get viewBalanceBannerHidden => 'Balance alert hidden until next launch';
 
   @override
   String get viewBalanceTurnOff => 'Turn off';
@@ -20202,8 +29038,8 @@ class L10nEn extends L10n {
 
   @override
   String viewUiBytesLimit(int first, int second) {
-    String _temp0 = intl.Intl.pluralLogic(first, locale: localeName, other: '$first bytes', one: 'second byte');
-    String _temp1 = intl.Intl.pluralLogic(second, locale: localeName, other: '$second bytes', one: 'second byte');
+    String _temp0 = intl.Intl.pluralLogic(first, locale: localeName, other: '$first bytes', one: '1 byte');
+    String _temp1 = intl.Intl.pluralLogic(second, locale: localeName, other: '$second bytes', one: '1 byte');
     return 'View is $_temp0, exceeding the limit of $_temp1';
   }
 
@@ -20257,29 +29093,24 @@ class L10nEn extends L10n {
 
   @override
   String viewUiNodeLimit(int first, int second) {
-    String _temp0 = intl.Intl.pluralLogic(
-      first,
-      locale: localeName,
-      other: '$first components',
-      one: 'second component',
-    );
+    String _temp0 = intl.Intl.pluralLogic(first, locale: localeName, other: '$first components', one: '1 component');
     String _temp1 = intl.Intl.pluralLogic(
       second,
       locale: localeName,
       other: '$second items truncated',
-      one: 'second item truncated',
+      one: '1 item truncated',
     );
     return 'Exceeded $_temp0; last $_temp1';
   }
 
   @override
   String viewUiChildLimit(int first, int second) {
-    String _temp0 = intl.Intl.pluralLogic(first, locale: localeName, other: '$first items', one: 'second item');
+    String _temp0 = intl.Intl.pluralLogic(first, locale: localeName, other: '$first items', one: '1 item');
     String _temp1 = intl.Intl.pluralLogic(
       second,
       locale: localeName,
       other: '$second items truncated',
-      one: 'second item truncated',
+      one: '1 item truncated',
     );
     return 'Exceeded $_temp0; last $_temp1';
   }
@@ -20289,12 +29120,7 @@ class L10nEn extends L10n {
 
   @override
   String viewUiTextLimit(int first, int second) {
-    String _temp0 = intl.Intl.pluralLogic(
-      first,
-      locale: localeName,
-      other: '$first characters',
-      one: 'second character',
-    );
+    String _temp0 = intl.Intl.pluralLogic(first, locale: localeName, other: '$first characters', one: '1 character');
     return '$_temp0, exceeding the limit of $second';
   }
 
@@ -20328,12 +29154,7 @@ class L10nEn extends L10n {
 
   @override
   String viewUiCategoryLimit(int first, int second) {
-    String _temp0 = intl.Intl.pluralLogic(
-      first,
-      locale: localeName,
-      other: '$first categories',
-      one: 'second category',
-    );
+    String _temp0 = intl.Intl.pluralLogic(first, locale: localeName, other: '$first categories', one: '1 category');
     return '$_temp0, exceeding the limit of $second';
   }
 
@@ -20353,13 +29174,8 @@ class L10nEn extends L10n {
 
   @override
   String viewUiValuesCategories(int first, int second) {
-    String _temp0 = intl.Intl.pluralLogic(first, locale: localeName, other: '$first values', one: 'second value');
-    String _temp1 = intl.Intl.pluralLogic(
-      second,
-      locale: localeName,
-      other: '$second categories',
-      one: 'second category',
-    );
+    String _temp0 = intl.Intl.pluralLogic(first, locale: localeName, other: '$first values', one: '1 value');
+    String _temp1 = intl.Intl.pluralLogic(second, locale: localeName, other: '$second categories', one: '1 category');
     return '$_temp0 for $_temp1; extra values dropped, missing values left blank';
   }
 
@@ -20393,7 +29209,7 @@ class L10nEn extends L10n {
 
   @override
   String viewUiSeriesLimit(int first, int second) {
-    String _temp0 = intl.Intl.pluralLogic(first, locale: localeName, other: '$first series', one: 'second series');
+    String _temp0 = intl.Intl.pluralLogic(first, locale: localeName, other: '$first series', one: '1 series');
     return '$_temp0, exceeding the limit of $second';
   }
 
@@ -20418,7 +29234,7 @@ class L10nEn extends L10n {
 
   @override
   String viewUiItemLimit(int first, int second) {
-    String _temp0 = intl.Intl.pluralLogic(first, locale: localeName, other: '$first items', one: 'second item');
+    String _temp0 = intl.Intl.pluralLogic(first, locale: localeName, other: '$first items', one: '1 item');
     return '$_temp0, exceeding the limit of $second';
   }
 
@@ -20438,7 +29254,7 @@ class L10nEn extends L10n {
 
   @override
   String viewUiRowLimit(int first, int second) {
-    String _temp0 = intl.Intl.pluralLogic(first, locale: localeName, other: '$first rows', one: 'second row');
+    String _temp0 = intl.Intl.pluralLogic(first, locale: localeName, other: '$first rows', one: '1 row');
     return '$_temp0, exceeding the limit of $second';
   }
 
@@ -20461,7 +29277,7 @@ class L10nEn extends L10n {
 
   @override
   String viewUiStepLimit(int first, int second) {
-    String _temp0 = intl.Intl.pluralLogic(first, locale: localeName, other: '$first steps', one: 'second step');
+    String _temp0 = intl.Intl.pluralLogic(first, locale: localeName, other: '$first steps', one: '1 step');
     return '$_temp0, exceeding the limit of $second';
   }
 
@@ -20496,7 +29312,7 @@ class L10nEn extends L10n {
 
   @override
   String viewUiOptionLimit(int first, int second) {
-    String _temp0 = intl.Intl.pluralLogic(first, locale: localeName, other: '$first options', one: 'second option');
+    String _temp0 = intl.Intl.pluralLogic(first, locale: localeName, other: '$first options', one: '1 option');
     return '$_temp0, exceeding the limit of $second';
   }
 
@@ -20705,7 +29521,7 @@ class L10nEn extends L10n {
   String get viewTipDrawerMenu => 'Long-press a chat in the sidebar to pin, rename or archive it';
 
   @override
-  String get viewTipSearch => 'Where the host supports it, chat search matches message content, not just titles';
+  String get viewTipSearch => 'On supported hosts, chat search checks message content too, not just titles';
 
   @override
   String get viewTipSettingsSearch => 'Long-press Settings in the sidebar to search settings';
@@ -20744,7 +29560,7 @@ class L10nEn extends L10n {
   String get viewTipKeyboard => 'With a keyboard: Ctrl+Enter sends, Esc twice stops';
 
   @override
-  String get viewTipShareIn => 'Share text or images to Wenwen.ai from another app to start a new chat with them';
+  String get viewTipShareIn => 'Share text or images from another app to Wenwen.ai to start a chat';
 
   @override
   String get viewTipShareSelect => 'When sharing a chat, long-press and slide to pick several messages at once';
@@ -20804,7 +29620,7 @@ class L10nEn extends L10n {
   String get viewGreetingNight => 'It’s late';
 
   @override
-  String get viewEmptySubtitle => 'What would you like to do today?';
+  String get viewEmptySubtitle => 'When in doubt, let Muse handle it for you';
 
   @override
   String get viewEmptyStarting => 'Starting engine…';
@@ -20969,7 +29785,7 @@ class L10nEn extends L10n {
   String get viewModelNone => 'No models available';
 
   @override
-  String get viewModelKeyHint => 'Key may not be active or may have expired';
+  String get viewModelKeyHint => 'Key may not be active yet or has expired';
 
   @override
   String get viewModelManageProviders => 'Manage providers';
@@ -21535,7 +30351,52 @@ class L10nEn extends L10n {
   String get viewUiDialectNote => 'Shown in Wenwen.ai Web';
 
   @override
-  String get voiceSettingsTitle => 'Voice input';
+  String get viewShowSource => 'View source';
+
+  @override
+  String get viewShowRendered => 'View rendered';
+
+  @override
+  String get viewPageClosed => 'Page closed';
+
+  @override
+  String get viewPreviewBackdrop => 'Change background';
+
+  @override
+  String get viewAudioUnsupported => 'Can’t play this audio directly on this device';
+
+  @override
+  String viewZipSummary(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count files', one: '1 file');
+    return '$_temp0 · $size unpacked';
+  }
+
+  @override
+  String get viewZipFilter => 'Filter files';
+
+  @override
+  String get viewZipNoMatch => 'No matching files';
+
+  @override
+  String get viewZipEmpty => 'This archive is empty';
+
+  @override
+  String get viewZipUnreadable => 'Couldn’t read what’s in this archive';
+
+  @override
+  String get viewZipEncrypted => 'Encrypted';
+
+  @override
+  String get viewAudioBack => 'Back 15 seconds';
+
+  @override
+  String get viewAudioForward => 'Forward 15 seconds';
+
+  @override
+  String get viewPlaybackSpeed => 'Playback speed';
+
+  @override
+  String get voiceSettingsTitle => 'Voice';
 
   @override
   String get voiceModeAuto => 'Automatic';
@@ -21547,7 +30408,8 @@ class L10nEn extends L10n {
   String get voiceModeEngine => 'Voice model';
 
   @override
-  String get voiceModeAutoHint => 'Uses the voice model when it’s ready, otherwise the phone’s service';
+  String get voiceModeAutoHint =>
+      'Uses DeepSeek when you’re signed in or have an API key, otherwise the voice model or the phone’s service';
 
   @override
   String get voiceModeSystemHint => 'Use the recognition service selected on this phone';
@@ -21755,6 +30617,30 @@ class L10nEn extends L10n {
   String get voiceModelNoticeFailed => 'Voice model download failed. Open the app to retry.';
 
   @override
+  String get voiceModeDeepseek => 'DeepSeek';
+
+  @override
+  String get voiceModeDeepseekHint => 'DeepSeek’s recognizer, paid by your signed-in account or API key';
+
+  @override
+  String get voiceModeCloud => 'Another cloud service';
+
+  @override
+  String get voiceModeCloudHint => 'An OpenAI-compatible transcription API, such as Whisper or SiliconFlow';
+
+  @override
+  String get voiceCloudSection => 'Cloud recognition service';
+
+  @override
+  String get voiceCloudFooter => 'Recordings are sent to this service. The key stays on this phone.';
+
+  @override
+  String get voiceCloudBaseHelper => 'Up to /v1; the app calls …/audio/transcriptions';
+
+  @override
+  String get voiceCloudModelHelper => 'For example whisper-1 or FunAudioLLM/SenseVoiceSmall';
+
+  @override
   String get voiceScribeReadFailed => 'Could not read voice settings. Retry.';
 
   @override
@@ -21827,14 +30713,56 @@ class L10nEn extends L10n {
   String get wallpaperDim => 'Dim';
 
   @override
+  String get wallpaperGuard => 'Keep text readable';
+
+  @override
+  String get wallpaperGuardHint =>
+      'Off: blur and brightness follow the sliders exactly, and at 0 you get the original picture';
+
+  @override
+  String get wallpaperGuardMotionHint =>
+      'While an animation plays, only text colours are adjusted; nothing is laid over the picture';
+
+  @override
+  String get wallpaperPlay => 'Play animation';
+
+  @override
+  String get wallpaperPlayHint => 'Shows the first frame when motion is reduced';
+
+  @override
+  String get wallpaperPlayVideo => 'Play video';
+
+  @override
+  String get wallpaperPlayVideoHint => 'Shows the first frame when motion is reduced or in Lightweight mode';
+
+  @override
+  String get wallpaperVolume => 'Video sound';
+
+  @override
+  String get wallpaperReplaceMedia => 'Replace picture or video';
+
+  @override
   String get wallpaperReplace => 'Replace picture';
 
   @override
   String get wallpaperPreview => 'Preview';
 
   @override
+  String get wallpaperPreviewPaused => 'Preview · Motion paused';
+
+  @override
+  String get wallpaperPreviewReducedMotion => 'Preview · First frame (reduced motion)';
+
+  @override
+  String get wallpaperPreviewLightweight => 'Preview · First frame (Lightweight mode)';
+
+  @override
   String get wallpaperFooter =>
-      'Shown on home, in chats and in the drawer. Lighten applies in light mode, Dim in dark mode; text always stays clear. PNG, JPEG or WebP, up to 15 MB.';
+      'Shown on home, in chats and in the drawer. Lighten applies in light mode, Dim in dark mode. PNG, JPEG, WebP or GIF, up to 15 MB.';
+
+  @override
+  String get wallpaperFooterMedia =>
+      'Shown on home, in chats and in the drawer. Lighten applies in light mode, Dim in dark mode. Pictures (PNG, JPEG, WebP or GIF) up to 15 MB, MP4 videos up to 30 MB; a video loops, with its sound off unless you turn it up.';
 
   @override
   String get wallpaperChanged => 'Wallpaper changed';
@@ -21843,7 +30771,13 @@ class L10nEn extends L10n {
   String get wallpaperTooLarge => 'The picture is over 15 MB';
 
   @override
-  String get wallpaperUnsupported => 'Use a PNG, JPEG or WebP';
+  String get wallpaperOverLimit => 'The file is over 30 MB';
+
+  @override
+  String get wallpaperUnsupported => 'Use a PNG, JPEG, WebP or GIF';
+
+  @override
+  String get wallpaperUnsupportedMedia => 'Use a PNG, JPEG, WebP, GIF or MP4';
 
   @override
   String get wallpaperUnreadable => 'Couldn’t read this picture';
@@ -21880,7 +30814,8 @@ class L10nEn extends L10n {
   String get wallpaperSampleTool => 'Checked 3 weather sources';
 
   @override
-  String get searchKwWallpaper => 'background,background image,chat background,custom background,backdrop,blur,photo';
+  String get searchKwWallpaper =>
+      'background,background image,chat background,custom background,backdrop,blur,photo,animated,gif,live wallpaper,video wallpaper,mp4,wallpaper sound';
 
   @override
   String get webTitle => 'Wenwen.ai Web';
@@ -21889,7 +30824,7 @@ class L10nEn extends L10n {
   String get webSshAppOnly => 'SSH tunnel links only open in the app';
 
   @override
-  String get webRelayUnavailable => 'Wenwen.ai Web isn’t available through DSH Remote. Open it on that computer.';
+  String get webRelayUnavailable => 'Wenwen.ai Web isn’t available through Wenwen.ai Remote. Open it on that computer.';
 
   @override
   String get webSshHost => 'SSH host';
@@ -22008,6 +30943,1059 @@ class L10nEn extends L10n {
   }
 
   @override
+  String get workshopTitle => 'Workshop';
+
+  @override
+  String get workshopSubtitle => 'Themes, pets and companions made by others. Install the ones you like';
+
+  @override
+  String get workshopEntrySubtitle => 'Find pets and companions made by others';
+
+  @override
+  String get workshopTabBrowse => 'Browse';
+
+  @override
+  String get workshopTabMine => 'My uploads';
+
+  @override
+  String get workshopKindAll => 'All';
+
+  @override
+  String get workshopKindPet => 'Pixel pets';
+
+  @override
+  String get workshopKindCompanion => 'Companions';
+
+  @override
+  String get workshopSearchHint => 'Search by name or author';
+
+  @override
+  String get workshopGet => 'Get';
+
+  @override
+  String get workshopRefresh => 'Refresh';
+
+  @override
+  String workshopByAuthor(String author) {
+    return 'By $author';
+  }
+
+  @override
+  String get workshopEmptyTitle => 'Nothing here yet';
+
+  @override
+  String get workshopEmptyMessage => 'No uploads yet — be the first to share what you made.';
+
+  @override
+  String get workshopNoMatchTitle => 'No matches';
+
+  @override
+  String get workshopNoMatchMessage => 'Try another name or author.';
+
+  @override
+  String get workshopUnavailableTitle => 'The Workshop can\'t be opened right now';
+
+  @override
+  String get workshopNotOpenTitle => 'The Workshop isn\'t open yet';
+
+  @override
+  String get workshopNotOpenMessage => 'This version isn\'t connected to a Workshop service.';
+
+  @override
+  String workshopShowingOlder(String when) {
+    return 'Couldn’t refresh — showing cached list from $when.';
+  }
+
+  @override
+  String get workshopLocalUnknown => 'Couldn’t read local installs — “Installed” badges may be outdated.';
+
+  @override
+  String get workshopStatVersion => 'Version';
+
+  @override
+  String get workshopStatSize => 'Size';
+
+  @override
+  String get workshopStatLicense => 'License';
+
+  @override
+  String get workshopAbout => 'About';
+
+  @override
+  String get workshopNoDescription => 'The author didn\'t write a description.';
+
+  @override
+  String get workshopSource => 'Source';
+
+  @override
+  String workshopMinApp(String version) {
+    return 'Needs Wenwen.ai $version or later.';
+  }
+
+  @override
+  String workshopInstalledVersion(String version) {
+    return 'Installed $version';
+  }
+
+  @override
+  String workshopUpdateTo(String version) {
+    return 'Update to $version';
+  }
+
+  @override
+  String get workshopInstalledWithdrawn =>
+      'The version you installed has been withdrawn. It still works; update if a newer version is listed, otherwise consider removing it.';
+
+  @override
+  String get workshopPhasePreparing => 'Getting ready…';
+
+  @override
+  String get workshopPhaseDownloading => 'Downloading';
+
+  @override
+  String get workshopPhaseVerifying => 'Verifying…';
+
+  @override
+  String get workshopPhaseCancelling => 'Cancelling…';
+
+  @override
+  String workshopProgressBytes(String received, String total) {
+    return '$received / $total';
+  }
+
+  @override
+  String get workshopInstallDone => 'Installed';
+
+  @override
+  String get workshopInstallDonePet => 'Installed! Switch to it on the Pets page.';
+
+  @override
+  String get workshopInstallDoneCompanion => 'Installed! Meet her in the Companion Room.';
+
+  @override
+  String get workshopInstallDoneRefreshIssue =>
+      'Installed, but the list couldn\'t refresh. Open this page again to see it.';
+
+  @override
+  String get workshopInstallCancelled => 'Cancelled. Nothing on this phone was changed.';
+
+  @override
+  String get workshopInstallBusy => 'Another install or removal is still running. Try again when it finishes.';
+
+  @override
+  String get workshopReplaceTitle => 'Replace what\'s on this phone?';
+
+  @override
+  String workshopReplaceMessage(String title) {
+    return 'A same-named item from outside this Workshop entry is already on this phone.\n\nContinuing replaces it with “$title” and can’t be undone.';
+  }
+
+  @override
+  String get workshopReplaceConfirm => 'Replace';
+
+  @override
+  String get workshopReport => 'Report';
+
+  @override
+  String get workshopErrorNetwork => 'No connection. Try again later.';
+
+  @override
+  String get workshopErrorTimeout => 'Request timed out. Try again later.';
+
+  @override
+  String get workshopErrorServer => 'Workshop service error. Try again later.';
+
+  @override
+  String get workshopErrorRateLimited => 'Too many requests. Try again in a while.';
+
+  @override
+  String get workshopErrorBadData => 'Unexpected data from the Workshop (ignored). Try again later.';
+
+  @override
+  String get workshopErrorCatalogChanged => 'This item just changed. Refresh and look again.';
+
+  @override
+  String get workshopErrorNotFound => 'This item can\'t be found. It may have been taken down.';
+
+  @override
+  String get workshopErrorWithdrawn => 'This version has been withdrawn and can\'t be installed.';
+
+  @override
+  String get workshopErrorMinApp => 'Update the app first to install this.';
+
+  @override
+  String get workshopErrorUnsupported => 'This app version doesn’t support this item type.';
+
+  @override
+  String get workshopErrorCompanionOff => 'Companion items are turned off for now.';
+
+  @override
+  String get workshopErrorUploadOff => 'The Workshop isn\'t taking uploads right now.';
+
+  @override
+  String get workshopErrorNoSpace => 'Not enough storage on this phone. Free some up and try again.';
+
+  @override
+  String get workshopErrorStorage => 'Couldn\'t read or write files on this phone.';
+
+  @override
+  String get workshopErrorIntegrity => 'Download failed verification and was discarded. Try again.';
+
+  @override
+  String get workshopErrorDowngrade => 'A newer version is already installed — won’t downgrade.';
+
+  @override
+  String get workshopErrorRuntimeMissing =>
+      'Invite a character in the Companion Room first before installing other companions.';
+
+  @override
+  String get workshopErrorReadersBusy =>
+      'She’s in use. Exit the Companion Room or close the floating window, then try again.';
+
+  @override
+  String get workshopErrorInstallRecord => 'Local install record mismatch — nothing changed.';
+
+  @override
+  String get workshopErrorOtherOrigin => 'This was installed from a different Workshop.';
+
+  @override
+  String get workshopErrorSignIn => 'Sign in with GitHub first.';
+
+  @override
+  String get workshopErrorConsent => 'Allow the Workshop to verify your sign-in first.';
+
+  @override
+  String get workshopErrorAccountMismatch => 'Account type doesn’t match this Workshop. Please sign in again.';
+
+  @override
+  String get workshopErrorAccountDown => 'Couldn’t verify your identity with GitHub. Try again later.';
+
+  @override
+  String get workshopErrorPreferences => 'Couldn\'t save the record on this phone, so this step didn\'t continue.';
+
+  @override
+  String get workshopErrorBusy => 'The previous step is still running. One moment.';
+
+  @override
+  String get workshopErrorCancelled => 'Cancelled.';
+
+  @override
+  String get workshopErrorUnknownResult =>
+      'It\'s unclear whether that went through. Refresh and check before trying again.';
+
+  @override
+  String get workshopErrorGeneric => 'That didn\'t work. Try again later.';
+
+  @override
+  String workshopErrorWithCode(String code) {
+    return 'That didn\'t work. Try again later. ($code)';
+  }
+
+  @override
+  String workshopErrorPackage(String code) {
+    return 'Package contains invalid files and can’t be uploaded ($code).';
+  }
+
+  @override
+  String get workshopDisclosureTitle => 'Let the Workshop confirm your GitHub identity';
+
+  @override
+  String get workshopDisclosureLead =>
+      'To submit, manage uploads, or report items, the Workshop verifies your account by sending your GitHub sign-in credential to the service below to check with GitHub.';
+
+  @override
+  String get workshopDisclosureWorker => 'Workshop that receives the credential';
+
+  @override
+  String get workshopDisclosureAccount => 'Account service that confirms who you are';
+
+  @override
+  String get workshopDisclosureUse =>
+      'Sent only when submitting, managing uploads, or reporting. Used solely to verify your identity with GitHub — never stored.';
+
+  @override
+  String get workshopDisclosureKept =>
+      'Credentials stay on this phone along with your approval of both addresses. You’ll be asked again if either changes.';
+
+  @override
+  String get workshopDisclosureStale => 'The addresses just changed. Please confirm the ones shown now.';
+
+  @override
+  String get workshopDisclosureAccept => 'Agree and continue';
+
+  @override
+  String get workshopDisclosureDecline => 'Not now';
+
+  @override
+  String get workshopDisclosureUnsaved =>
+      'Your consent counts for now, but it couldn\'t be saved on this phone. You may be asked again.';
+
+  @override
+  String get workshopSignInTitle => 'Sign in with GitHub';
+
+  @override
+  String get workshopSignInLead =>
+      'The Workshop identifies authors via GitHub. This only reads your public profile (username and ID) and never touches your repos.';
+
+  @override
+  String get workshopSignInPreparing => 'Getting a code from GitHub…';
+
+  @override
+  String get workshopSignInSteps =>
+      'Enter this code on GitHub\'s verification page and authorize, then come back here.';
+
+  @override
+  String get workshopSignInOpen => 'Copy and open GitHub';
+
+  @override
+  String get workshopSignInCopied => 'Code copied';
+
+  @override
+  String get workshopSignInWaiting => 'Waiting for you to authorize on GitHub…';
+
+  @override
+  String get workshopSignInExpired => 'The code expired.';
+
+  @override
+  String get workshopSignInDenied => 'You cancelled the authorization on GitHub.';
+
+  @override
+  String get workshopSignInNetwork => 'Can\'t reach GitHub. Check the connection and try again.';
+
+  @override
+  String get workshopSignInUnconfigured => 'This Workshop hasn\'t set up GitHub sign-in yet.';
+
+  @override
+  String get workshopSignInAgain => 'Get a new code';
+
+  @override
+  String workshopAccountLine(String login) {
+    return 'GitHub account $login';
+  }
+
+  @override
+  String get workshopAccountSignOut => 'Sign out';
+
+  @override
+  String get workshopAccountSignedOut =>
+      'Signed out. To fully revoke access, remove it under Applications in GitHub settings.';
+
+  @override
+  String get workshopAccountSignOutFailed => 'Couldn\'t sign out. Try again later.';
+
+  @override
+  String get workshopInstalledEmptyTitle => 'Nothing from the Workshop yet';
+
+  @override
+  String get workshopInstalledEmptyMessage => 'Pets and companions you get in Browse show up here.';
+
+  @override
+  String get workshopInstalledEmptyAction => 'Browse';
+
+  @override
+  String get workshopInstalledLoadFailedTitle => 'Can\'t read what\'s installed';
+
+  @override
+  String get workshopInstalledLoadStale => 'Couldn\'t read this phone again. Showing the last result.';
+
+  @override
+  String get workshopInstalledCatalogStale => 'Update and withdrawal info may be out of date.';
+
+  @override
+  String get workshopInstalledCatalogUnknown => 'Update and withdrawal info isn\'t available right now.';
+
+  @override
+  String get workshopInstalledStatusUpdate => 'Update available';
+
+  @override
+  String get workshopInstalledStatusWithdrawn => 'This version was withdrawn';
+
+  @override
+  String get workshopInstalledStatusOtherOrigin => 'From a different Workshop';
+
+  @override
+  String get workshopInstalledStatusNotListed => 'Not in the Workshop right now';
+
+  @override
+  String get workshopInstalledStatusCompanionOff => 'Companion items are off for now';
+
+  @override
+  String get workshopInstalledStatusRewritten => 'Differs from the same version in the Workshop';
+
+  @override
+  String get workshopInstalledStatusRemoving => 'Uninstalling…';
+
+  @override
+  String get workshopInstalledStatusRemoveFailed => 'Couldn\'t uninstall';
+
+  @override
+  String get workshopInstalledStatusRemoved => 'Uninstalled';
+
+  @override
+  String get workshopInstalledIssueBroken => 'This pack is damaged';
+
+  @override
+  String get workshopInstalledIssueUnreadable => 'This pack can\'t be read';
+
+  @override
+  String get workshopInstalledIssueRecord => 'Install record doesn\'t match';
+
+  @override
+  String get workshopInstalledIssueOther => 'Something is wrong with this item';
+
+  @override
+  String get workshopInstalledNoteBroken => 'This pack is damaged and may not work.';
+
+  @override
+  String get workshopInstalledNoteUnreadable => 'Couldn\'t read this pack\'s files.';
+
+  @override
+  String get workshopInstalledNoteRecord => 'Its install record doesn\'t match.';
+
+  @override
+  String get workshopInstalledNoteOther => 'Something is wrong with this item, and nothing more can be read.';
+
+  @override
+  String get workshopInstalledNoteUntrusted =>
+      'Its install record can\'t be trusted, so it can\'t be uninstalled from here.';
+
+  @override
+  String get workshopInstalledNoteOtherOrigin =>
+      'This came from a different Workshop, so its updates can\'t be checked here.';
+
+  @override
+  String get workshopInstalledNoteNotListed =>
+      'The Workshop doesn\'t list it right now. The copy on this phone isn\'t affected.';
+
+  @override
+  String get workshopInstalledNoteRewritten =>
+      'The same version in the Workshop has different contents. The copy on this phone wasn\'t changed.';
+
+  @override
+  String get workshopInstalledNoteMinApp => 'The version now in the Workshop needs a newer app.';
+
+  @override
+  String get workshopInstalledNoteUnavailable => 'The version now in the Workshop can\'t be installed right now.';
+
+  @override
+  String get workshopInstalledNoteGone => 'This item is no longer on this phone.';
+
+  @override
+  String get workshopInstalledNoteUnread =>
+      'The install records on this phone can\'t be read right now. This is what was there a moment ago.';
+
+  @override
+  String workshopInstalledRemoveFailed(String reason) {
+    return 'Couldn\'t uninstall. $reason';
+  }
+
+  @override
+  String get workshopInstalledFactKind => 'Kind';
+
+  @override
+  String get workshopInstalledFactId => 'Item ID';
+
+  @override
+  String get workshopInstalledFactOrigin => 'From';
+
+  @override
+  String get workshopInstalledFactLocalId => 'Local ID';
+
+  @override
+  String workshopInstalledRemoveTitle(String title) {
+    return 'Uninstall \"$title\"?';
+  }
+
+  @override
+  String get workshopInstalledRemoveMessage =>
+      'This deletes the copy on this phone. To use it again, get it from the Workshop again.';
+
+  @override
+  String get workshopInstalledRemoveNoReinstall =>
+      'The Workshop doesn\'t list it right now, so you may not be able to get it back.';
+
+  @override
+  String get workshopInstalledRemovedRefreshIssue =>
+      'Uninstalled, but the list couldn\'t refresh. Pull down to refresh it.';
+
+  @override
+  String get workshopInstalledRemovedLocalIssue =>
+      'Uninstalled, but some places didn\'t catch up. Reopen the app to bring them up to date.';
+
+  @override
+  String get workshopInstalledDismissFailure => 'Got it';
+
+  @override
+  String get workshopMinePublish => 'Submit';
+
+  @override
+  String get workshopMinePublishHint => 'Shows up in Discover once approved';
+
+  @override
+  String get workshopMineSignInTitle => 'Submissions belong to a GitHub account';
+
+  @override
+  String get workshopMineSignInMessage => 'Sign in to see what you have sent in.';
+
+  @override
+  String get workshopMineConsentTitle => 'One more step';
+
+  @override
+  String get workshopMineConsentMessage =>
+      'The workshop checks who you are with your GitHub sign-in. Agree to that to see your submissions.';
+
+  @override
+  String get workshopMineConsentAction => 'See details';
+
+  @override
+  String get workshopMineEmptyTitle => 'No submissions yet';
+
+  @override
+  String get workshopMineEmptyMessage => 'Made a pet or a companion? Send it in for others to use.';
+
+  @override
+  String get workshopMineEmptyFiltered => 'Nothing with this status';
+
+  @override
+  String get workshopMineLoadFailed => 'Couldn\'t load your submissions';
+
+  @override
+  String get workshopMineStale => 'Couldn\'t get the latest. Showing what was loaded before.';
+
+  @override
+  String get workshopMineLoadMore => 'Load more';
+
+  @override
+  String get workshopMineStatusPending => 'In review';
+
+  @override
+  String get workshopMineStatusApproved => 'Approved';
+
+  @override
+  String get workshopMineStatusRejected => 'Rejected';
+
+  @override
+  String get workshopMineStatusWithdrawn => 'Withdrawn';
+
+  @override
+  String get workshopMineStatusDraft => 'Draft';
+
+  @override
+  String get workshopMineDetailTitle => 'Submission';
+
+  @override
+  String get workshopMineRefreshOne => 'Refresh this one';
+
+  @override
+  String get workshopMineAboutPending => 'Sent and waiting for review. It shows up in Discover once approved.';
+
+  @override
+  String get workshopMineAboutApproved => 'Approved. Whether it is public right now is what Discover shows.';
+
+  @override
+  String get workshopMineAboutRejected => 'Not approved.';
+
+  @override
+  String get workshopMineAboutWithdrawn => 'Withdrawn. This can\'t be undone.';
+
+  @override
+  String get workshopMineAboutDraft => 'The file hasn\'t finished uploading, so it isn\'t in review.';
+
+  @override
+  String get workshopMineReviewReason => 'Reviewer\'s note';
+
+  @override
+  String get workshopMineWithdrawReason => 'Reason for withdrawing';
+
+  @override
+  String get workshopMineWithdrawReasonHint => 'For example: wrong file, want to change it first';
+
+  @override
+  String get workshopMineCreatedAt => 'Submitted';
+
+  @override
+  String get workshopMineUpdatedAt => 'Last updated';
+
+  @override
+  String get workshopMineDetailStale => 'Couldn\'t refresh this one. Showing the status loaded before.';
+
+  @override
+  String get workshopMineAccountChanged => 'The account has changed';
+
+  @override
+  String get workshopMineAccountChangedMessage =>
+      'This submission belongs to the previous account and is no longer shown.';
+
+  @override
+  String get workshopMineWithdraw => 'Withdraw';
+
+  @override
+  String get workshopMineWithdrawConfirmTitle => 'Withdraw this submission?';
+
+  @override
+  String workshopMineWithdrawConfirmMessage(String title) {
+    return 'This can\'t be undone. If \"$title\" is already public, nobody will be able to download this version, and the same version number can\'t be published again.';
+  }
+
+  @override
+  String get workshopMineWithdrawConfirm => 'Withdraw';
+
+  @override
+  String get workshopMineWithdrawing => 'Withdrawing…';
+
+  @override
+  String get workshopMineWithdrawDone => 'Submission withdrawn';
+
+  @override
+  String get workshopMineWithdrawUnknown =>
+      'Not sure whether it was withdrawn. Check the result first; don\'t withdraw again yet.';
+
+  @override
+  String get workshopMineWithdrawQuery => 'Check result';
+
+  @override
+  String get workshopMineWithdrawStill => 'It hasn\'t been withdrawn. You can withdraw it again if you still want to.';
+
+  @override
+  String get workshopMineWithdrawReconciled => 'It is withdrawn now.';
+
+  @override
+  String get workshopMineReasonEmpty => 'Write a reason first.';
+
+  @override
+  String workshopMineReasonTooLong(String max) {
+    return 'At most $max characters. This is too long.';
+  }
+
+  @override
+  String get workshopMineReasonBadChars => 'It contains characters that can\'t be used. Remove them and try again.';
+
+  @override
+  String get workshopMineReasonRejected => 'This reason wasn\'t accepted. Change it and try again.';
+
+  @override
+  String workshopReportTarget(String title, String version) {
+    return '$title · $version';
+  }
+
+  @override
+  String get workshopReportReason => 'Reason';
+
+  @override
+  String get workshopReportReasonHint => 'What\'s wrong with it, e.g. infringement or unsuitable content';
+
+  @override
+  String get workshopReportNote =>
+      'A reviewer will look at this report. Reporting doesn\'t take the item down by itself.';
+
+  @override
+  String get workshopReportSubmit => 'Send report';
+
+  @override
+  String get workshopReportSending => 'Sending…';
+
+  @override
+  String get workshopReportDone => 'Report received. A reviewer will look at it.';
+
+  @override
+  String get workshopReportSignInTitle => 'Reporting needs a GitHub account';
+
+  @override
+  String get workshopReportSignInMessage => 'Sign in to send a report.';
+
+  @override
+  String get workshopReportConsentMessage =>
+      'The workshop checks who you are with your GitHub sign-in. Agree to that to report.';
+
+  @override
+  String get workshopReportUnknownTitle => 'Not sure it arrived';
+
+  @override
+  String get workshopReportUnknownMessage =>
+      'The last report may or may not have been received, and there is no way to check. Sending again could create a duplicate.';
+
+  @override
+  String workshopReportUnknownOther(String id, String version) {
+    return 'That report was about $id $version.';
+  }
+
+  @override
+  String get workshopReportUnknownAgain => 'I understand, write it again';
+
+  @override
+  String get workshopPublishTitle => 'Submit';
+
+  @override
+  String get workshopPublishClosedTitle => 'The Workshop isn\'t taking submissions right now';
+
+  @override
+  String get workshopPublishClosedMessage => 'Your past submissions are still in My uploads.';
+
+  @override
+  String get workshopPublishSignInTitle => 'Sign in with GitHub first';
+
+  @override
+  String get workshopPublishSignInMessage => 'The Workshop uses your GitHub account to know who is submitting.';
+
+  @override
+  String get workshopPublishProfileTitle => 'Couldn\'t read your GitHub account yet';
+
+  @override
+  String get workshopPublishProfileMessage => 'We need your account info before you can submit.';
+
+  @override
+  String get workshopPublishCheckFailedTitle => 'Couldn\'t read the record of your last submission';
+
+  @override
+  String get workshopPublishCheckLocked =>
+      'To avoid duplicates, read the previous record before starting a new upload.';
+
+  @override
+  String get workshopPublishWaitingPrevious => 'The previous step is still finishing.';
+
+  @override
+  String get workshopPublishChooseTitle => 'Choose what to submit';
+
+  @override
+  String get workshopPublishCompanionCurrent => 'Your current companion';
+
+  @override
+  String get workshopPublishSourcesEmptyTitle => 'Nothing on this phone to submit';
+
+  @override
+  String get workshopPublishSourcesEmptyMessage =>
+      'Submit a local theme, pixel pet, or companion, or pick a ZIP directly.';
+
+  @override
+  String get workshopPublishFromFile => 'Choose a file';
+
+  @override
+  String get workshopPublishFromFileHint => 'A theme, pet, or companion ZIP; no need to import it first';
+
+  @override
+  String get workshopPublishTitleEnHelper => 'Optional; the Chinese name is used if empty';
+
+  @override
+  String get workshopPublishAuthorHelper => 'Optional; your GitHub username is used if empty';
+
+  @override
+  String get workshopPublishLicenseHelper => 'Optional — defaults to Author permission';
+
+  @override
+  String get workshopPublishSourcesIssue => 'Couldn\'t read what can be submitted from this phone.';
+
+  @override
+  String get workshopPublishThemesIssue => 'Couldn\'t read the theme packs on this phone.';
+
+  @override
+  String get workshopPublishPetsIssue => 'Couldn\'t read the pixel pets on this phone.';
+
+  @override
+  String get workshopPublishCompanionIssue => 'Couldn\'t read the companion on this phone.';
+
+  @override
+  String get workshopPublishNoCompanion =>
+      'There\'s no companion on this phone yet. Invite one in the Companion room first.';
+
+  @override
+  String get workshopPublishSectionSource => 'What to submit';
+
+  @override
+  String get workshopPublishChange => 'Change';
+
+  @override
+  String get workshopPublishSectionNames => 'Name';
+
+  @override
+  String get workshopPublishTitleZh => 'Chinese name';
+
+  @override
+  String get workshopPublishTitleEn => 'English name';
+
+  @override
+  String get workshopPublishSectionInfo => 'Details';
+
+  @override
+  String get workshopPublishId => 'Item ID';
+
+  @override
+  String get workshopPublishIdHelper => 'Optional — auto-generated if blank. Lowercase letters, digits, and hyphens.';
+
+  @override
+  String get workshopPublishAuthor => 'Author';
+
+  @override
+  String get workshopPublishLicenseAuthor => 'Author permission';
+
+  @override
+  String get workshopPublishSourceLink => 'Source link';
+
+  @override
+  String get workshopPublishSourceHelper => 'Optional; your GitHub page is used if empty. Starts with https://';
+
+  @override
+  String get workshopPublishSectionAbout => 'About (optional)';
+
+  @override
+  String get workshopPublishTags => 'Tags';
+
+  @override
+  String get workshopPublishTagsHelper => 'Separate with commas, up to 8';
+
+  @override
+  String get workshopPublishNext => 'Next';
+
+  @override
+  String get workshopPublishPreparing => 'Packing…';
+
+  @override
+  String get workshopPublishBadTitle => 'Enter a name, up to 120 characters';
+
+  @override
+  String get workshopPublishBadId => 'Lowercase letters, digits and hyphens only, up to 40 characters';
+
+  @override
+  String get workshopPublishBadVersion => 'Write a version like 1.0.0';
+
+  @override
+  String get workshopPublishBadAuthor => 'Enter an author, up to 256 characters';
+
+  @override
+  String get workshopPublishBadLicense => 'Choose a license';
+
+  @override
+  String get workshopPublishBadSource => 'Enter a link starting with https://';
+
+  @override
+  String get workshopPublishBadDescription => 'Up to 512 characters';
+
+  @override
+  String get workshopPublishBadTags => 'Up to 8 tags of 32 characters each, with no repeats';
+
+  @override
+  String get workshopPublishBadRights => 'Confirm that you have the right to share this first';
+
+  @override
+  String get workshopPublishFiles => 'Files in the package';
+
+  @override
+  String get workshopPublishEdit => 'Edit details';
+
+  @override
+  String get workshopPublishRights => 'I confirm I have the right to share this';
+
+  @override
+  String get workshopPublishReviewNote => 'Submissions are reviewed first and appear publicly once approved.';
+
+  @override
+  String get workshopPublishSubmit => 'Submit';
+
+  @override
+  String get workshopPublishPhaseWorking => 'Working…';
+
+  @override
+  String get workshopPublishPhaseUploading => 'Uploading';
+
+  @override
+  String get workshopPublishPhaseWaiting => 'All sent. Waiting for the Workshop…';
+
+  @override
+  String get workshopPublishStay => 'Leaving this page won\'t interrupt it.';
+
+  @override
+  String get workshopPublishDoneTitle => 'Sent to the Workshop, waiting for review';
+
+  @override
+  String get workshopPublishDoneMessage => 'Follow it under My uploads.';
+
+  @override
+  String get workshopPublishBackToMine => 'Back to My uploads';
+
+  @override
+  String get workshopPublishApprovedTitle => 'This submission has been approved';
+
+  @override
+  String get workshopPublishApprovedMessage => 'Check Browse to see if it’s live.';
+
+  @override
+  String get workshopPublishRejectedTitle => 'This submission wasn\'t approved';
+
+  @override
+  String get workshopPublishWithdrawnTitle => 'This submission was withdrawn';
+
+  @override
+  String workshopPublishReason(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get workshopPublishAgain => 'Submit again';
+
+  @override
+  String get workshopPublishAgainMessage => 'Edit and submit again.';
+
+  @override
+  String get workshopPublishRecordKept => 'The result is confirmed, but the record on this phone couldn\'t be cleared.';
+
+  @override
+  String get workshopPublishLeftovers => 'Couldn’t clean up local temp files.';
+
+  @override
+  String get workshopPublishPendingTitle => 'One submission isn\'t finished';
+
+  @override
+  String get workshopPublishPendingMessage =>
+      'Last upload didn’t finish. Continuing resumes the same submission without duplicates.';
+
+  @override
+  String get workshopPublishPendingLocked =>
+      'Details are locked for now and can’t be edited or replaced. Continue once the issue is resolved.';
+
+  @override
+  String get workshopPublishPendingUnsent =>
+      'Not sent yet. Continue once resolved, or go back to edit details or pick another item.';
+
+  @override
+  String get workshopPublishEditUnsent => 'Go back and edit';
+
+  @override
+  String get workshopPublishUnknownTitle => 'Not sure whether it was sent';
+
+  @override
+  String get workshopPublishUnknownMessage =>
+      'No response from the Workshop, so the status is unknown.\n\n“Check result” queries this same submission: if received, it won’t duplicate; if not, it resumes.';
+
+  @override
+  String get workshopPublishContinue => 'Continue';
+
+  @override
+  String get workshopPublishCheckResult => 'Check result';
+
+  @override
+  String get workshopPublishCheckAgain => 'Check again';
+
+  @override
+  String get workshopPublishErrorInvalid => 'A few details need fixing.';
+
+  @override
+  String get workshopPublishErrorMismatch => 'Package doesn’t match your details. Try again.';
+
+  @override
+  String get workshopPublishErrorPending => 'Finish your pending submission first.';
+
+  @override
+  String get workshopPublishErrorTooLarge => 'Package exceeds the Workshop size limit.';
+
+  @override
+  String get workshopPublishErrorMetadata => 'Details didn’t pass Workshop checks. Edit and try again.';
+
+  @override
+  String get workshopPublishErrorNotReady => 'Not ready yet. Try again in a moment.';
+
+  @override
+  String get workshopPublishErrorAgain => 'It can\'t be submitted again right now.';
+
+  @override
+  String get workshopPublishSectionPreview => 'Preview';
+
+  @override
+  String get workshopPublishPreviewSwitch => 'Show a preview in the Workshop';
+
+  @override
+  String get workshopPublishPreviewIdle => 'The first frame of the idle animation';
+
+  @override
+  String get workshopPublishSectionCover => 'Cover (optional)';
+
+  @override
+  String get workshopPublishCoverPick => 'Choose a cover';
+
+  @override
+  String get workshopPublishCoverHelper =>
+      'Supports JPEG, PNG, WebP and more, resized before upload. Without one, the first letter of the name is shown.';
+
+  @override
+  String get workshopPublishCoverGenerating => 'Generating a cover. You can also choose your own.';
+
+  @override
+  String get workshopPublishCoverChosen => 'Submission cover';
+
+  @override
+  String get workshopPublishCoverReplace => 'Replace';
+
+  @override
+  String get workshopPublishCoverRemove => 'Remove';
+
+  @override
+  String get workshopPublishCoverBadSize => 'This image is empty or larger than 32 MB. Try another.';
+
+  @override
+  String get workshopPublishCoverBadPng => 'This image is damaged or in an unsupported format. Try another.';
+
+  @override
+  String get workshopPublishCoverBadDimensions => 'This image has too many pixels. Shrink it and choose again.';
+
+  @override
+  String get workshopPublishCoverUnreadable => 'Couldn\'t read this image. Try another.';
+
+  @override
+  String get workshopPublishReviewPreviewIdle => 'First idle frame';
+
+  @override
+  String get workshopPublishReviewPreviewNone => 'No preview';
+
+  @override
+  String get workshopPublishErrorPreviewPet =>
+      'This pet\'s frame is larger than 512 px, so it can\'t have a preview. Turn the preview off to submit as usual.';
+
+  @override
+  String get workshopPublishErrorPreviewConflict =>
+      'This companion pack already has a preview.png. Remove the cover to submit as usual.';
+
+  @override
+  String get workshopPublishErrorPreviewMissing => 'Preview image not found. Pick it again or submit without one.';
+
+  @override
+  String get workshopPublishErrorPreviewUnsupported =>
+      'This Workshop isn\'t taking previews right now. Submit without one as usual.';
+
+  @override
+  String get workshopPublishLetGo => 'Let go of this record';
+
+  @override
+  String get workshopPublishLetGoTitle => 'Let go of this phone\'s record?';
+
+  @override
+  String workshopPublishLetGoAccount(String worker) {
+    return 'Removes only this phone’s pending record for this GitHub account on $worker.';
+  }
+
+  @override
+  String workshopPublishLetGoAll(String worker) {
+    return 'Local submission records can’t be read. Letting go clears pending records for all accounts on this phone, not just this GitHub account on $worker.';
+  }
+
+  @override
+  String get workshopPublishLetGoFacts =>
+      'The Workshop isn’t notified to cancel: if received, it stays in My uploads; if not, you’ll need to resubmit (which would create a duplicate if it did arrive).';
+
+  @override
+  String get workshopPublishLetGoFactsKnown =>
+      'The Workshop isn’t notified to cancel — the result stays unchanged and it remains in My uploads.';
+
+  @override
+  String get workshopPublishLetGoConfirm => 'Let go';
+
+  @override
+  String get workshopPublishLetGoDone => 'This phone\'s record was let go';
+
+  @override
+  String get workshopPublishLetGoStale => 'The record just changed. Tap again to confirm it anew.';
+
+  @override
+  String get workshopPublishLetGoUnsupported => 'This version can\'t let go of the record here.';
+
+  @override
   String get workspaceRecoveryTitle => 'Workspace index recovery';
 
   @override
@@ -22018,22 +32006,21 @@ class L10nEn extends L10n {
 
   @override
   String get workspaceRecoveryHint =>
-      'This phone only: use a separate index to access readable conversations when the original workspace index fails.';
+      'Local only: switch to a separate recovery index if the main workspace index breaks.';
 
   @override
-  String get workspaceRecoveryActive =>
-      'The separate recovery index is selected. Both the original and recovery indexes are retained.';
+  String get workspaceRecoveryActive => 'Using the recovery index (both original and recovery indexes are kept).';
 
   @override
   String get workspaceRecoveryWorking => 'Working…';
 
   @override
   String get workspaceRecoveryEnableBody =>
-      'The local engine will stop, switch to a separate recovery index, and start again. The original workspace index stays untouched. Conversation files, plugins, and credentials are not deleted.\n\nOn first use, the new index is built from readable conversations whose folders still exist. Old workspace names, order, defaults, archived state, and pins are not inherited automatically. Empty workspaces and conversations with missing folders may not appear. Original local grouping and pin preferences are retained.\n\nThe recovery index is retained and reused the next time you enable it. This bypasses the original index failure; it does not repair the original index.';
+      'Restarts the local engine on a separate recovery index. Your original index, chats, plugins, and credentials stay untouched.\n\nFirst run rebuilds the list from existing folders: old names, order, and archives aren’t carried over, and empty or missing folders may not appear. Local groups and pins are kept.\n\nNote: this works around the fault without repairing the original index.';
 
   @override
   String get workspaceRecoveryDisableBody =>
-      'The local engine will stop, switch back to the original workspace index, and start again. The original failure may return.\n\nConversation files created during recovery and the recovery index are both retained. Workspace membership and order do not sync between the two indexes. Some conversations created during recovery may not appear with the original index. Enable the recovery index again to continue using it.';
+      'Restarts the local engine on the original index; the earlier fault may return.\n\nThe recovery index and chats created during recovery are kept, but the two indexes don’t sync. New chats may not appear in the original index; you can switch back anytime.';
 
   @override
   String get workspaceRecoveryEnableStart => 'Enable and restart';
@@ -22043,17 +32030,17 @@ class L10nEn extends L10n {
 
   @override
   String get workspaceRecoveryUnavailable =>
-      'This version does not support workspace index recovery. Check the local engine status and update the app.';
+      'Index recovery isn’t supported in this version. Check the local engine or update the app.';
 
   @override
   String get workspaceRecoveryRestartIncomplete =>
-      'The index mode changed, but the engine has not been confirmed stopped or restarted. Wait for it to stop before starting it again.';
+      'Mode switched, but the engine hasn’t finished stopping yet. Wait for it to stop, then start it again.';
 
   @override
   String get workspaceRecoverySaveFailed =>
-      'The index mode could not be saved. No new start was requested. Check the local engine status and logs.';
+      'Couldn’t save index mode; engine wasn’t restarted. Check engine status and logs.';
 
   @override
   String get workspaceRecoveryFailed =>
-      'The operation did not finish. Check the local engine status and logs. This page shows whether the index mode changed.';
+      'Operation didn’t finish. Check engine status and logs; this page reflects the active mode.';
 }

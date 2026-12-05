@@ -21,6 +21,10 @@ internal class BackgroundTaskSlot<D : Any, P : Any>(private val lock: Any) {
         resources.firstOrNull { !it.sealed && it.matches(owner) }
     }
 
+    fun owned(owner: PhoneTasks.Owner): TaskResource<D, P>? = synchronized(lock) {
+        resources.firstOrNull { it.matches(owner) }
+    }
+
     /** create only constructs an unused driver; it must not connect or perform platform I/O. */
     fun acquire(owner: PhoneTasks.Owner, peer: P, hardLimit: Int,
                 current: () -> Boolean, create: () -> D): TaskResource<D, P>? = synchronized(lock) {
@@ -43,6 +47,21 @@ internal class BackgroundTaskSlot<D : Any, P : Any>(private val lock: Any) {
     /** Cleanup does not require an active Owner; cancellation is why it is often needed. */
     fun seal(taskId: Long? = null): List<TaskResource<D, P>> = synchronized(lock) {
         resources.filter { taskId == null || it.owner.taskId == taskId }.onEach { it.sealed = true }
+    }
+
+    /** [peer] was discarded: its screens are gone, so every record on it is sealed and leaves its slot. */
+    fun evict(peer: P): List<TaskResource<D, P>> = synchronized(lock) {
+        val gone = resources.filter { it.peer === peer }.onEach { it.sealed = true }
+        resources = resources - gone.toSet()
+        gone
+    }
+
+    /** A refused or unconfirmed release retains the sealed record and its capacity slot for retry. */
+    fun releaseSealed(records: List<TaskResource<D, P>>, release: (D) -> Boolean): Boolean {
+        for (record in records) {
+            if (release(record.driver)) complete(record)
+        }
+        return synchronized(lock) { records.none { it in resources } }
     }
 
     /** Only after this exact driver's strict release succeeds outside the monitor. */
