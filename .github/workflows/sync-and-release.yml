@@ -324,6 +324,7 @@ jobs:
           if ! git -C /tmp/wenwen_site diff --cached --quiet; then
             git -C /tmp/wenwen_site commit -m "chore(site): 自动同步 问问Ai ${TAG} 下载直链、更新日志与 OTA 清单"
             git -C /tmp/wenwen_site push origin gh-pages
+            gh api -X POST "repos/${REPO_SLUG}/pages/builds" >/dev/null 2>&1 || true
           fi
           git worktree remove --force /tmp/wenwen_site
           rm -rf /tmp/wenwen_dist /tmp/notes.md
