@@ -5,6 +5,7 @@
 """
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -105,6 +106,10 @@ class _BrandPainter extends CustomPainter {
       );
     }
 
+    if (style == _Style.mono) {
+      canvas.saveLayer(const Rect.fromLTWH(0, 0, 120, 120), Paint());
+    }
+
     final Paint pLeft = style == _Style.mono
         ? (Paint()..color = color!)
         : (Paint()
@@ -114,7 +119,7 @@ class _BrandPainter extends CustomPainter {
             const [Color(0xFFFFD859), Color(0xFFF5B118)],
           ));
     final Paint pRight = Paint()
-      ..color = style == _Style.mono ? color!.withValues(alpha: 0.88) : const Color(0xFFFFFFFF);
+      ..color = style == _Style.mono ? color!.withValues(alpha: 0.92) : const Color(0xFFFFFFFF);
 
     // 1. 左上暖阳金提问气泡 + 圆润尾巴
     canvas.drawRRect(
@@ -128,15 +133,14 @@ class _BrandPainter extends CustomPainter {
       ..close();
     canvas.drawPath(tailLeft, pLeft);
 
-    if (style != _Style.mono) {
-      final linePaint = Paint()
-        ..color = const Color(0xFF14213D)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 4.5
-        ..strokeCap = StrokeCap.round;
-      canvas.drawLine(const Offset(36, 39), const Offset(60, 39), linePaint);
-      canvas.drawLine(const Offset(36, 48.5), const Offset(50, 48.5), linePaint);
-    }
+    final linePaint = Paint()
+      ..color = style == _Style.mono ? const Color(0xFFFFFFFF) : const Color(0xFF14213D)
+      ..blendMode = style == _Style.mono ? BlendMode.dstOut : BlendMode.srcOver
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 4.5
+      ..strokeCap = StrokeCap.round;
+    canvas.drawLine(const Offset(36, 39), const Offset(60, 39), linePaint);
+    canvas.drawLine(const Offset(36, 48.5), const Offset(50, 48.5), linePaint);
 
     // 2. 右下纯白解答气泡 + 圆润尾巴
     canvas.drawRRect(
@@ -150,21 +154,29 @@ class _BrandPainter extends CustomPainter {
       ..close();
     canvas.drawPath(tailRight, pRight);
 
-    // 3. 右下气泡内居中电光蓝问号
-    if (style != _Style.mono) {
-      final qPaint = Paint()
-        ..color = const Color(0xFF2F5BFF)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 5.0
-        ..strokeCap = StrokeCap.round;
-      final qPath = Path()
-        ..moveTo(64.5, 57.5)
-        ..cubicTo(64.5, 51.5, 77.5, 51.5, 77.5, 58.5)
-        ..cubicTo(77.5, 63.2, 71.0, 63.5, 71.0, 68.5);
-      canvas.drawPath(qPath, qPaint);
-      canvas.drawCircle(const Offset(71.0, 75.8), 3.1, Paint()..color = const Color(0xFF2F5BFF));
-    }
+    // 3. 右下气泡内居中电光蓝问号（单色模式下使用镂空负形）
+    final qPaint = Paint()
+      ..color = style == _Style.mono ? const Color(0xFFFFFFFF) : const Color(0xFF2F5BFF)
+      ..blendMode = style == _Style.mono ? BlendMode.dstOut : BlendMode.srcOver
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 5.0
+      ..strokeCap = StrokeCap.round;
+    final qPath = Path()
+      ..moveTo(64.5, 57.5)
+      ..cubicTo(64.5, 51.5, 77.5, 51.5, 77.5, 58.5)
+      ..cubicTo(77.5, 63.2, 71.0, 63.5, 71.0, 68.5);
+    canvas.drawPath(qPath, qPaint);
+    canvas.drawCircle(
+      const Offset(71.0, 75.8),
+      3.1,
+      Paint()
+        ..color = style == _Style.mono ? const Color(0xFFFFFFFF) : const Color(0xFF2F5BFF)
+        ..blendMode = style == _Style.mono ? BlendMode.dstOut : BlendMode.srcOver,
+    );
 
+    if (style == _Style.mono) {
+      canvas.restore();
+    }
     canvas.restore();
   }
 
@@ -671,40 +683,96 @@ def render_scheme_c(size: int, with_bg: bool = True, circle_mask: bool = False, 
     return img.resize((size, size), Image.Resampling.LANCZOS)
 
 
-def pick_pet_source(sheet_name: str, pet_dir: Path) -> Path:
+WENWEN_TILE_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="ww-bg" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B66FF"/>
+      <stop offset="100%" stop-color="#1E40AF"/>
+    </linearGradient>
+    <linearGradient id="ww-gd" x1="24" y1="24" x2="74" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFD859"/>
+      <stop offset="100%" stop-color="#F5B118"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="28" fill="url(#ww-bg)"/>
+  <rect x="24" y="24" width="50" height="38" rx="13" fill="url(#ww-gd)"/>
+  <path d="M24 50 L39 61 L25.5 70 Z" fill="url(#ww-gd)"/>
+  <line x1="36" y1="39" x2="60" y2="39" stroke="#14213D" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="36" y1="48.5" x2="50" y2="48.5" stroke="#14213D" stroke-width="4.5" stroke-linecap="round"/>
+  <rect x="46" y="43" width="50" height="40" rx="13" fill="#FFFFFF"/>
+  <path d="M74 82 L85 82 L90.5 92.5 Z" fill="#FFFFFF"/>
+  <path d="M64.5 57.5 C64.5 51.5 77.5 51.5 77.5 58.5 C77.5 63.2 71 63.5 71 68.5" fill="none" stroke="#2F5BFF" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="71" cy="75.8" r="3.1" fill="#2F5BFF"/>
+</svg>
+"""
+
+
+def load_muse_frames(muse_dir: Path) -> dict[str, list[Image.Image]]:
+    """从 wenwen-muse 9 张高清序列帧精灵表中切分出全部动态帧，供全套伴侣与流式动画复用。"""
+    pack = json.loads((muse_dir / "pack.json").read_text(encoding="utf-8"))
+    bank: dict[str, list[Image.Image]] = {}
+    for anim_key, spec in pack.get("animations", {}).items():
+        fw, fh = int(spec["frameW"]), int(spec["frameH"])
+        cols = int(spec["cols"])
+        n_frames = len(spec.get("frames", []))
+        with Image.open(muse_dir / spec["sheet"]).convert("RGBA") as sheet:
+            frames: list[Image.Image] = []
+            for idx in range(max(1, n_frames)):
+                r, c = divmod(idx, cols)
+                box = (c * fw, r * fh, (c + 1) * fw, (r + 1) * fh)
+                if box[2] <= sheet.width and box[3] <= sheet.height:
+                    frames.append(sheet.crop(box).copy())
+            if frames:
+                bank[anim_key] = frames
+    return bank
+
+
+def pick_muse_anim_key(sheet_name: str) -> str:
     n = sheet_name.lower()
     if any(k in n for k in ["sleep", "rest"]):
-        return pet_dir / "pet_sleeping.png"
-    if any(k in n for k in ["happy", "smile", "thumb", "music", "swim", "hop", "double"]):
-        return pet_dir / "pet_completed.png"
-    if any(k in n for k in ["notif", "error", "poke", "drag", "carry", "tickle", "wake", "look", "spout"]):
-        return pet_dir / "pet_confirm.png"
-    return pet_dir / "pet_working.png"
+        return "sleep"
+    if any(k in n for k in ["wake"]):
+        return "waking"
+    if any(k in n for k in ["think"]):
+        return "think"
+    if any(k in n for k in ["type", "typing", "build", "work", "conduct", "juggl", "write"]):
+        return "type"
+    if any(k in n for k in ["happy", "smile", "thumb", "music", "double", "star", "celebrat"]):
+        return "happy"
+    if any(k in n for k in ["error", "cry", "annoy", "sad", "fail"]):
+        return "cry"
+    if any(k in n for k in ["roam", "swim", "walk", "hop", "drag", "carry", "sweep", "dangle"]):
+        return "swim"
+    if any(k in n for k in ["wave", "notif", "poke", "tickle", "look", "spout", "greet"]):
+        return "wave"
+    return "idle"
 
 
-def render_cell(src_img: Image.Image, cell_w: int, cell_h: int, dy: int = 0) -> Image.Image:
+def render_muse_cell(src_img: Image.Image, cell_w: int, cell_h: int) -> Image.Image:
     cell = Image.new("RGBA", (cell_w, cell_h), (0, 0, 0, 0))
-    avail_w = max(8, cell_w - 4)
-    avail_h = max(8, cell_h - 6)
+    pad_x = max(1, cell_w // 18)
+    pad_y = max(1, cell_h // 18)
+    avail_w = max(8, cell_w - pad_x * 2)
+    avail_h = max(8, cell_h - pad_y * 2)
     scale = min(avail_w / src_img.width, avail_h / src_img.height)
     new_w = max(1, int(round(src_img.width * scale)))
     new_h = max(1, int(round(src_img.height * scale)))
-    resized = src_img.resize((new_w, new_h), Image.Resampling.NEAREST)
+    resized = src_img.resize((new_w, new_h), Image.Resampling.LANCZOS)
     x = (cell_w - new_w) // 2
-    y = max(0, min(cell_h - new_h, (cell_h - new_h) // 2 + dy))
+    y = max(0, cell_h - new_h - pad_y // 2)
     cell.alpha_composite(resized, (x, y))
     return cell
 
 
-def rebuild_pet_pack_sheets(pack_dir: Path, pet_src_dir: Path, new_name: str) -> int:
+def rebuild_pet_pack_sheets(pack_dir: Path, muse_bank: dict[str, list[Image.Image]], new_name: str) -> int:
     pack_file = pack_dir / "pack.json"
     if not pack_file.is_file():
         return 0
     pack = json.loads(pack_file.read_text(encoding="utf-8"))
     pack["name"] = new_name
     pack["author"] = "wenwenai.cn"
-    pack["license"] = "问问Ai (wenwenai.cn) 原创像素桌宠"
-    pack["source"] = "wenwenai.cn"
+    pack["license"] = "问问Ai (wenwenai.cn) 专属 Muse 动态桌宠"
+    pack["source"] = "https://wenwenai.cn"
     pack_file.write_text(json.dumps(pack, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     sheet_specs = {}
@@ -718,60 +786,127 @@ def rebuild_pet_pack_sheets(pack_dir: Path, pet_src_dir: Path, new_name: str) ->
             continue
         with Image.open(sheet_path) as orig:
             sw, sh = orig.size
-        src_png = pick_pet_source(sheet_name, pet_src_dir)
-        with Image.open(src_png).convert("RGBA") as pet_img:
-            new_sheet = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
-            rows = max(1, sh // fh)
-            actual_cols = max(1, min(cols, sw // fw))
-            idx = 0
-            for r in range(rows):
-                for c in range(actual_cols):
-                    dy = (-1, 0, 1, 0)[idx % 4]
-                    cell = render_cell(pet_img, fw, fh, dy=dy)
-                    new_sheet.alpha_composite(cell, (c * fw, r * fh))
-                    idx += 1
-            new_sheet.save(sheet_path, format="PNG", optimize=True)
-            count += 1
+        frames = muse_bank.get(pick_muse_anim_key(sheet_name)) or muse_bank["idle"]
+        new_sheet = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
+        rows = max(1, sh // fh)
+        actual_cols = max(1, min(cols, sw // fw))
+        idx = 0
+        for r in range(rows):
+            for c in range(actual_cols):
+                frame_img = frames[idx % len(frames)]
+                cell = render_muse_cell(frame_img, fw, fh)
+                new_sheet.alpha_composite(cell, (c * fw, r * fh))
+                idx += 1
+        new_sheet.save(sheet_path, format="PNG", optimize=True)
+        count += 1
     return count
 
 
-def rebuild_whale_and_widgets(repo_root: Path, pet_src_dir: Path) -> None:
+def install_muse_pack_and_defaults(repo_root: Path, muse_src_dir: Path) -> None:
+    """安装原生 9 表高清 wenwen-muse 动态桌宠包并设为全局默认伴侣。"""
+    dst_muse = repo_root / "app" / "assets" / "pets" / "wenwen-muse"
+    if dst_muse.exists():
+        shutil.rmtree(dst_muse)
+    shutil.copytree(muse_src_dir, dst_muse)
+
+    pubspec = repo_root / "app" / "pubspec.yaml"
+    if pubspec.is_file():
+        ptxt = pubspec.read_text(encoding="utf-8")
+        if "assets/pets/wenwen-muse/" not in ptxt:
+            ptxt = ptxt.replace(
+                "    - assets/pets/deepy-whale/",
+                "    - assets/pets/wenwen-muse/\n    - assets/pets/deepy-whale/",
+            )
+            pubspec.write_text(ptxt, encoding="utf-8")
+
+    pet_prefs = repo_root / "app" / "lib" / "pets" / "pet_prefs.dart"
+    if pet_prefs.is_file():
+        ptxt = pet_prefs.read_text(encoding="utf-8")
+        ptxt = re.sub(
+            r"const builtInPets = \[[^\]]+\];",
+            "const builtInPets = ['wenwen-muse', 'deepy-whale', 'whale-girl', 'pink-fish'];",
+            ptxt,
+        )
+        ptxt = re.sub(
+            r"const defaultPetId = '[^']+';",
+            "const defaultPetId = 'wenwen-muse';",
+            ptxt,
+        )
+        pet_prefs.write_text(ptxt, encoding="utf-8")
+
+    pet_picker = repo_root / "app" / "lib" / "ui" / "pets" / "pet_picker.dart"
+    if pet_picker.is_file():
+        pktxt = pet_picker.read_text(encoding="utf-8")
+        if "'wenwen-muse'" not in pktxt:
+            pktxt = pktxt.replace(
+                "  'deepy-whale': appL10n.botsPetDeepy,",
+                "  'wenwen-muse': '问问仔 · Muse',\n  'deepy-whale': appL10n.botsPetDeepy,",
+            )
+            pet_picker.write_text(pktxt, encoding="utf-8")
+
+    probe_kt = repo_root / "app" / "android" / "app" / "src" / "main" / "kotlin" / "io" / "github" / "ccch1mneyyy" / "dsh_app" / "pet" / "PetOverlayProbe.kt"
+    if probe_kt.is_file():
+        prtxt = probe_kt.read_text(encoding="utf-8")
+        prtxt = prtxt.replace('?: "whale-girl"', '?: "wenwen-muse"')
+        probe_kt.write_text(prtxt, encoding="utf-8")
+
+
+def rebuild_whale_and_widgets(repo_root: Path, muse_bank: dict[str, list[Image.Image]]) -> None:
     whale_dir = repo_root / "app" / "assets" / "whale"
     whale_json = whale_dir / "whale.json"
     if whale_json.is_file():
         meta = json.loads(whale_json.read_text(encoding="utf-8"))
         fw, fh, cols = int(meta["frameWidth"]), int(meta["frameHeight"]), int(meta["columns"])
+        level_frames = {
+            1: muse_bank["wave"][:1],
+            2: muse_bank["think"] * 2,
+            3: muse_bank["type"] * 2,
+            4: muse_bank["happy"] + muse_bank["type"] + muse_bank["wave"] + muse_bank["idle"][:4],
+        }
         for level in meta.get("levels", []):
             img_path = whale_dir / level["image"]
             if not img_path.is_file():
                 continue
             with Image.open(img_path) as orig:
                 sw, sh = orig.size
-            src_png = pet_src_dir / ("pet_completed.png" if level["level"] == 1 else "pet_working.png")
-            with Image.open(src_png).convert("RGBA") as pet_img:
-                sheet = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
-                rows = max(1, sh // fh)
-                for r in range(rows):
-                    for c in range(min(cols, sw // fw)):
-                        dy = (-1, 0, 1, 0)[(r * cols + c) % 4]
-                        cell = render_cell(pet_img, fw, fh, dy=dy)
-                        sheet.alpha_composite(cell, (c * fw, r * fh))
-                sheet.save(img_path, format="PNG", optimize=True)
+            seq = level_frames.get(int(level["level"]), muse_bank["idle"])
+            sheet = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
+            rows = max(1, sh // fh)
+            idx = 0
+            for r in range(rows):
+                for c in range(min(cols, sw // fw)):
+                    cell = render_muse_cell(seq[idx % len(seq)], fw, fh)
+                    sheet.alpha_composite(cell, (c * fw, r * fh))
+                    idx += 1
+            sheet.save(img_path, format="PNG", optimize=True)
 
     wt_dart = repo_root / "app" / "lib" / "ui" / "chat" / "widgets" / "whale_tail.dart"
     if wt_dart.is_file():
         wtxt = wt_dart.read_text(encoding="utf-8")
+        # 全彩 Muse 逐帧清晰绘制（不做邻帧叠加残影与单色遮罩染色）
         wtxt = re.sub(
-            r'\.\.(?:colorFilter|color)\s*=[^\n]+',
-            '..color = Color.fromRGBO(255, 255, 255, weight),',
+            r"      final a = phase\.floor\(\) % sheet\.frames;\n      final t = phase - phase\.floor\(\);\n      draws\.add\(\(sheet\.image, atlas\.frameRect\(a\), weight \* \(1 - t\)\)\);\n      if \(t > 0\) \{\n        final b = \(a \+ 1\) % sheet\.frames;\n        draws\.add\(\(sheet\.image, atlas\.frameRect\(b\), weight \* t\)\);\n      \}",
+            "      final a = phase.floor() % sheet.frames;\n      draws.add((sheet.image, atlas.frameRect(a), weight));",
+            wtxt,
+        )
+        wtxt = wtxt.replace("..blendMode = i == 0 ? BlendMode.srcOver : BlendMode.plus", "..blendMode = BlendMode.srcOver")
+        wtxt = re.sub(
+            r"\.\.(?:colorFilter|color)\s*=[^\n]+",
+            "..color = Color.fromRGBO(255, 255, 255, weight.clamp(0.0, 1.0)),",
             wtxt,
         )
         wt_dart.write_text(wtxt, encoding="utf-8")
 
-    # 2️⃣ 新对话首页正中央的「问问仔」放大到 68dp 且全彩 100% 不透明
+    # 2️⃣ 新对话首页正中央的 Muse 放大到 68dp 且全彩 100% 不透明
     es_dart = repo_root / "app" / "lib" / "ui" / "chat" / "empty_state.dart"
     if es_dart.is_file():
         etxt = es_dart.read_text(encoding="utf-8")
+        etxt = re.sub(
+            r"ThemeHeroStyle\.whale\s*=>\s*WhaleTail\(.*?\n      \),",
+            "ThemeHeroStyle.whale => const WhaleTail(\n        still: true,\n        height: 68,\n        color: Color(0xFFFFFFFF),\n      ),",
+            etxt,
+            flags=re.DOTALL,
+        )
         etxt = etxt.replace("color: whaleColorFor(theme.brightness).withValues(alpha: 0.4),", "color: const Color(0xFFFFFFFF),")
         etxt = etxt.replace("color: Colors.white,", "color: const Color(0xFFFFFFFF),")
         etxt = re.sub(
@@ -783,20 +918,18 @@ def rebuild_whale_and_widgets(repo_root: Path, pet_src_dir: Path) -> None:
 
     star_webp = repo_root / "app" / "assets" / "star" / "star_whale.webp"
     if star_webp.is_file():
-        with Image.open(pet_src_dir / "pet_completed.png").convert("RGBA") as img:
-            img.save(star_webp, format="WEBP", lossless=True)
+        render_muse_cell(muse_bank["happy"][2], 240, 240).save(star_webp, format="WEBP", lossless=True)
 
     nodpi = repo_root / "app" / "android" / "app" / "src" / "main" / "res" / "drawable-nodpi"
     mapping = {
-        "companion_widget_idle.png": "pet_working.png",
-        "companion_widget_happy.png": "pet_completed.png",
-        "companion_widget_sleeping.png": "pet_sleeping.png",
+        "companion_widget_idle.png": muse_bank["idle"][0],
+        "companion_widget_happy.png": muse_bank["happy"][2],
+        "companion_widget_sleeping.png": muse_bank["sleep"][2],
     }
-    for dst_name, src_name in mapping.items():
+    for dst_name, frame_img in mapping.items():
         dst = nodpi / dst_name
         if dst.is_file():
-            with Image.open(pet_src_dir / src_name).convert("RGBA") as img:
-                img.resize((240, 240), Image.Resampling.NEAREST).save(dst, format="PNG", optimize=True)
+            render_muse_cell(frame_img, 240, 240).save(dst, format="PNG", optimize=True)
 
 
 def replace_android_icons(repo_root: Path) -> None:
@@ -961,6 +1094,13 @@ def apply_deep_cleanups_and_1_to_6_enhancements(root: Path, args) -> None:
 
     (root / "app/assets/community/community.json").write_text(CLEAN_COMMUNITY_JSON, encoding="utf-8")
 
+    pm_dart = root / "app/lib/state/plugins/plugin_market.dart"
+    if pm_dart.is_file():
+        pmtxt = pm_dart.read_text(encoding="utf-8")
+        pmtxt = pmtxt.replace("LocalizedText.plain('go.chimneys.ai')", f"LocalizedText.plain('{args.domain}')")
+        pmtxt = pmtxt.replace("LocalizedText.plain('go.dshtui.com')", f"LocalizedText.plain('{args.domain}')")
+        pm_dart.write_text(pmtxt, encoding="utf-8")
+
     sc_dart = root / "app/lib/ui/share/share_content.dart"
     if sc_dart.is_file():
         sctxt = sc_dart.read_text(encoding="utf-8")
@@ -975,7 +1115,32 @@ def apply_deep_cleanups_and_1_to_6_enhancements(root: Path, args) -> None:
     if rv_dart.is_file():
         rvtxt = rv_dart.read_text(encoding="utf-8")
         rvtxt = rvtxt.replace("https://github.com/ccch1mneyyy/dsh-go/releases/latest", f"https://{args.domain}")
+        rvtxt = re.sub(
+            r'<svg class="whale"[^>]*>.*?</svg>',
+            WENWEN_TILE_SVG.strip().replace('<svg ', '<svg class="whale" width="24" height="24" '),
+            rvtxt,
+            flags=re.DOTALL,
+        )
+        rvtxt = rvtxt.replace("手机上的 DSH · 扫码安装", f"手机上的 {args.app_name} · 扫码获取")
         rv_dart.write_text(rvtxt, encoding="utf-8")
+
+    for svg_rel in [
+        "app/assets/brand/tile.svg",
+        "app/assets/brand/glyph-light.svg",
+        "app/assets/brand/glyph-dark.svg",
+        "app/assets/brand/glyph-mono.svg",
+        "site/share/favicon.svg",
+    ]:
+        sp = root / svg_rel
+        if sp.is_file():
+            sp.write_text(WENWEN_TILE_SVG, encoding="utf-8")
+
+    share_idx = root / "site/share/index.html"
+    if share_idx.is_file():
+        stxt = share_idx.read_text(encoding="utf-8")
+        stxt = re.sub(r"<svg[^>]*>.*?</svg>", WENWEN_TILE_SVG.strip(), stxt, count=1, flags=re.DOTALL)
+        stxt = stxt.replace("DSH Go", args.app_name).replace("dsh-Go", args.app_name).replace("DSH", args.app_name)
+        share_idx.write_text(stxt, encoding="utf-8")
 
     fp_kt = root / "app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/files/FilesPlugin.kt"
     if fp_kt.is_file():
@@ -1099,6 +1264,609 @@ def apply_deep_cleanups_and_1_to_6_enhancements(root: Path, args) -> None:
         ob_dart.write_text(obtxt, encoding="utf-8")
 
 
+def build_web_rebrand_js(app_name: str, slogan: str, domain: str) -> str:
+    return f"""
+  // WENWEN_WEB_BRAND_PATCH
+  if (!window.__wenwenWebRebrand) {{
+    window.__wenwenWebRebrand = true;
+    var WW_SVG_NS = 'http://www.w3.org/2000/svg';
+    var wwUid = 0;
+
+    function ensureCloakStyle() {{
+      if (!document.head || document.getElementById('wenwen-web-cloak')) return;
+      var st = document.createElement('style');
+      st.id = 'wenwen-web-cloak';
+      st.textContent =
+        '[class*="_fishHitbox"] svg:not([data-wenwen-logo]),' +
+        'svg[class*="_fish"]:not([data-wenwen-logo]),' +
+        '[data-slot="sidebar"] [class*="_brand"] svg:not([data-wenwen-logo]) {{ opacity: 0 !important; }}' +
+        '[class*="_fishHitbox"] svg[data-wenwen-logo],' +
+        'svg[class*="_fish"][data-wenwen-logo] {{ opacity: 1 !important; transition: transform 0.25s ease; }}';
+      document.head.appendChild(st);
+    }}
+
+    function wwEl(tag, attrs, text) {{
+      var el = document.createElementNS(WW_SVG_NS, tag);
+      if (attrs) {{
+        for (var k in attrs) {{
+          if (Object.prototype.hasOwnProperty.call(attrs, k)) el.setAttribute(k, attrs[k]);
+        }}
+      }}
+      if (text != null) el.textContent = text;
+      return el;
+    }}
+
+    function buildWenWenMarkNodes(scale, tx, ty) {{
+      var uid = ++wwUid;
+      var bgId = 'ww-bg-' + uid;
+      var gdId = 'ww-gd-' + uid;
+      var defs = wwEl('defs');
+      var bgG = wwEl('linearGradient', {{ id: bgId, x1: '0', y1: '0', x2: '120', y2: '120', gradientUnits: 'userSpaceOnUse' }});
+      bgG.appendChild(wwEl('stop', {{ offset: '0%', 'stop-color': '#3B66FF' }}));
+      bgG.appendChild(wwEl('stop', {{ offset: '100%', 'stop-color': '#1E40AF' }}));
+      var gdG = wwEl('linearGradient', {{ id: gdId, x1: '24', y1: '24', x2: '74', y2: '62', gradientUnits: 'userSpaceOnUse' }});
+      gdG.appendChild(wwEl('stop', {{ offset: '0%', 'stop-color': '#FFD859' }}));
+      gdG.appendChild(wwEl('stop', {{ offset: '100%', 'stop-color': '#F5B118' }}));
+      defs.appendChild(bgG);
+      defs.appendChild(gdG);
+      var g = wwEl('g', {{ transform: 'translate(' + tx + ' ' + ty + ') scale(' + scale + ')' }});
+      g.appendChild(wwEl('rect', {{ x: '0', y: '0', width: '120', height: '120', rx: '28', fill: 'url(#' + bgId + ')' }}));
+      g.appendChild(wwEl('rect', {{ x: '24', y: '24', width: '50', height: '38', rx: '13', fill: 'url(#' + gdId + ')' }}));
+      g.appendChild(wwEl('path', {{ d: 'M24 50 L39 61 L25.5 70 Z', fill: 'url(#' + gdId + ')' }}));
+      g.appendChild(wwEl('line', {{ x1: '36', y1: '39', x2: '60', y2: '39', stroke: '#14213D', 'stroke-width': '4.5', 'stroke-linecap': 'round' }}));
+      g.appendChild(wwEl('line', {{ x1: '36', y1: '48.5', x2: '50', y2: '48.5', stroke: '#14213D', 'stroke-width': '4.5', 'stroke-linecap': 'round' }}));
+      g.appendChild(wwEl('rect', {{ x: '46', y: '43', width: '50', height: '40', rx: '13', fill: '#FFFFFF' }}));
+      g.appendChild(wwEl('path', {{ d: 'M74 82 L85 82 L90.5 92.5 Z', fill: '#FFFFFF' }}));
+      g.appendChild(wwEl('path', {{ d: 'M64.5 57.5 C64.5 51.5 77.5 51.5 77.5 58.5 C77.5 63.2 71 63.5 71 68.5', fill: 'none', stroke: '#2F5BFF', 'stroke-width': '5', 'stroke-linecap': 'round' }}));
+      g.appendChild(wwEl('circle', {{ cx: '71', cy: '75.8', r: '3.1', fill: '#2F5BFF' }}));
+      return [defs, g];
+    }}
+
+    function isWordmarkNameOnly(svg) {{
+      var vb = (svg.getAttribute('viewBox') || '').trim();
+      if (vb === '26 0 156 24') return true;
+      var brand = svg.closest && svg.closest('[class*="_brand"]');
+      if (brand) {{
+        var all = brand.querySelectorAll('svg');
+        if (all.length > 1 && all[0] !== svg) return true;
+      }}
+      return false;
+    }}
+
+    function isDeepSeekWordmark(svg) {{
+      var vb = (svg.getAttribute('viewBox') || '').trim();
+      if (vb === '0 0 182 24' || vb === '26 0 156 24') return true;
+      return !!(svg.querySelector && (svg.querySelector('#dsh-wordmark-whale-clip') || svg.querySelector('clipPath[id*="wordmark-whale"]')));
+    }}
+
+    function isDeepSeekWhale(svg) {{
+      var cls = svg.getAttribute('class') || '';
+      if (cls.indexOf('_fish') !== -1) return true;
+      if (svg.closest && svg.closest('[class*="_fishHitbox"]')) return true;
+      if (svg.closest && svg.closest('[data-slot="sidebar"] [class*="_brand"]') && !isDeepSeekWordmark(svg)) return true;
+      if (!svg.querySelectorAll) return false;
+      var paths = svg.querySelectorAll('path');
+      for (var i = 0; i < paths.length; i++) {{
+        var d = paths[i].getAttribute('d') || '';
+        if (
+          d.indexOf('M23.058') === 0 ||
+          d.indexOf('M22.403') === 0 ||
+          d.indexOf('M23.271') === 0 ||
+          d.indexOf('M48.835') === 0 ||
+          d.indexOf('M41.533') === 0 ||
+          d.indexOf('9.799Z') !== -1 ||
+          d.indexOf('9.79893Z') !== -1
+        ) return true;
+      }}
+      return false;
+    }}
+
+    function replaceSvgLogo(svg, mode) {{
+      svg.setAttribute('data-wenwen-logo', '1');
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      if (mode === 'name-only') {{
+        svg.setAttribute('viewBox', '0 0 116 24');
+        svg.setAttribute('width', '88');
+        svg.setAttribute('height', '24');
+        svg.appendChild(wwEl('text', {{
+          x: '2',
+          y: '17.5',
+          fill: 'currentColor',
+          'font-size': '15.5',
+          'font-weight': '700',
+          'font-family': 'system-ui, -apple-system, PingFang SC, MiSans, HarmonyOS Sans, sans-serif',
+          'letter-spacing': '0.3'
+        }}, '{app_name}'));
+      }} else if (mode === 'wordmark-full') {{
+        svg.setAttribute('viewBox', '0 0 150 24');
+        var parts = buildWenWenMarkNodes(0.1833, 1, 1);
+        svg.appendChild(parts[0]);
+        svg.appendChild(parts[1]);
+        svg.appendChild(wwEl('text', {{
+          x: '29',
+          y: '17.5',
+          fill: 'currentColor',
+          'font-size': '15',
+          'font-weight': '700',
+          'font-family': 'system-ui, -apple-system, PingFang SC, MiSans, HarmonyOS Sans, sans-serif',
+          'letter-spacing': '0.3'
+        }}, '{app_name}'));
+      }} else {{
+        svg.setAttribute('viewBox', '0 0 120 120');
+        var isHero = !!(svg.closest && svg.closest('[class*="_fishHitbox"]')) || ((svg.getAttribute('class') || '').indexOf('_fish') !== -1);
+        if (isHero) {{
+          svg.setAttribute('width', '36');
+          svg.setAttribute('height', '36');
+        }} else {{
+          var wAttr = svg.getAttribute('width');
+          if (wAttr) svg.setAttribute('height', wAttr);
+        }}
+        var iconParts = buildWenWenMarkNodes(1, 0, 0);
+        svg.appendChild(iconParts[0]);
+        svg.appendChild(iconParts[1]);
+      }}
+    }}
+
+    var favDataUri = 'data:image/svg+xml,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
+      '<defs><linearGradient id="b" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B66FF"/><stop offset="100%" stop-color="#1E40AF"/></linearGradient>' +
+      '<linearGradient id="g" x1="24" y1="24" x2="74" y2="62" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFD859"/><stop offset="100%" stop-color="#F5B118"/></linearGradient></defs>' +
+      '<rect width="120" height="120" rx="28" fill="url(#b)"/>' +
+      '<rect x="24" y="24" width="50" height="38" rx="13" fill="url(#g)"/><path d="M24 50 L39 61 L25.5 70 Z" fill="url(#g)"/>' +
+      '<line x1="36" y1="39" x2="60" y2="39" stroke="#14213D" stroke-width="4.5" stroke-linecap="round"/><line x1="36" y1="48.5" x2="50" y2="48.5" stroke="#14213D" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<rect x="46" y="43" width="50" height="40" rx="13" fill="#fff"/><path d="M74 82 L85 82 L90.5 92.5 Z" fill="#fff"/>' +
+      '<path d="M64.5 57.5 C64.5 51.5 77.5 51.5 77.5 58.5 C77.5 63.2 71 63.5 71 68.5" fill="none" stroke="#2F5BFF" stroke-width="5" stroke-linecap="round"/>' +
+      '<circle cx="71" cy="75.8" r="3.1" fill="#2F5BFF"/></svg>'
+    );
+
+    function syncFaviconAndTitle() {{
+      if (document.title && /(DSH|DeepSeek|dsh-go)/i.test(document.title)) {{
+        document.title = '{app_name} 网页工作台';
+      }}
+      if (!document.head || typeof document.head.querySelectorAll !== 'function') return;
+      var links = document.head.querySelectorAll('link[rel*="icon"]');
+      if (links.length === 0) {{
+        var lk = document.createElement('link');
+        lk.setAttribute('rel', 'icon');
+        lk.setAttribute('type', 'image/svg+xml');
+        lk.setAttribute('href', favDataUri);
+        document.head.appendChild(lk);
+      }} else {{
+        for (var j = 0; j < links.length; j++) {{
+          if (links[j].getAttribute('href') !== favDataUri) links[j].setAttribute('href', favDataUri);
+        }}
+      }}
+    }}
+
+    function rebrandWebDom() {{
+      ensureCloakStyle();
+      syncFaviconAndTitle();
+      var root = document.body || document.documentElement;
+      if (!root || typeof root.querySelectorAll !== 'function') return;
+      var svgs = root.querySelectorAll('svg:not([data-wenwen-logo])');
+      for (var i = 0; i < svgs.length; i++) {{
+        var svg = svgs[i];
+        if (isDeepSeekWordmark(svg)) {{
+          replaceSvgLogo(svg, isWordmarkNameOnly(svg) ? 'name-only' : 'wordmark-full');
+        }} else if (isDeepSeekWhale(svg)) {{
+          replaceSvgLogo(svg, 'icon');
+        }}
+      }}
+      if (typeof document.createTreeWalker !== 'function' || typeof NodeFilter === 'undefined') return;
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      var node;
+      while ((node = walker.nextNode())) {{
+        var p = node.parentElement;
+        if (p && /^(PRE|CODE|TEXTAREA|SCRIPT|STYLE)$/i.test(p.tagName)) continue;
+        var v = node.nodeValue;
+        if (!v) continue;
+        var t = v.trim();
+        if (t === '探索未至之境' || t === 'Into the Unknown') node.nodeValue = '{slogan}';
+        else if (t === 'deepseek' || t === 'DeepSeek Harness' || t === 'DSH Web' || t === 'DSH Go' || t === 'dsh-go' || t === 'dsh-Go') {{
+          node.nodeValue = '{app_name}';
+        }} else if (t === 'HARNESS') {{
+          node.nodeValue = '{domain.upper()}';
+        }} else if (t === 'DSH' && p && p.closest && p.closest('[data-slot="sidebar"], header')) {{
+          node.nodeValue = '{app_name}';
+        }}
+      }}
+    }}
+
+    rebrandWebDom();
+    if (typeof MutationObserver === 'function' && document.documentElement) {{
+      var rafPending = false;
+      new MutationObserver(function () {{
+        if (rafPending) return;
+        rafPending = true;
+        var run = function () {{ rafPending = false; rebrandWebDom(); }};
+        if (typeof requestAnimationFrame === 'function') requestAnimationFrame(run);
+        else setTimeout(run, 16);
+      }}).observe(document.documentElement, {{ childList: true, subtree: true }});
+    }}
+    if (typeof setInterval === 'function') setInterval(rebrandWebDom, 500);
+  }}
+"""
+
+
+def scrub_brand_text(text: str, target_brand: str, is_zh: bool) -> str:
+    """在不破坏 CLI 命令与环境变量的前提下，全面清理 dsh-Go / dsh-go / DSH / 鲸鱼 等残留词条。"""
+    text = (
+        text.replace("下载/DSH-Go", "下载/WenWenAi")
+        .replace("Download/DSH-Go", "Download/WenWenAi")
+        .replace(".dshgo", ".wenwen")
+    )
+    # 保护真实技术标识
+    protected = {}
+    for idx, token in enumerate([
+        "$DSH_HOME",
+        "DSH_HOME",
+        "~/.dsh",
+        ".dsh/skills",
+        ".dshpack",
+        "dsh-ui",
+        "dsh-app-plugins",
+        "dsh-preset-enhance",
+        "dsh plugin add",
+        "/bin/dsh web",
+        "主机上没有 dsh",
+        "dsh.r2049.cn",
+        # —— 以下是四端运行时硬契约：改名会让内置技能停止自动更新 / 斜杠命令失效 ——
+        "# dsh-go:managed",  # 内置技能托管标记：Dart/Kotlin/Swift/OHOS 均按此前缀判定是否可覆盖
+        "dsh-go-guide",  # 技能名：目录名 + /dsh-go-guide 斜杠命令
+        "dsh-go-ui",  # 技能名：ui_config_source.dart 按此名解析资源目录
+        "dsh-go-plugin",  # 技能名：插件技能
+        "dsh-go-support",  # 技能名：诊断支持技能
+        "dshgo://",  # 深链协议：Android/iOS/OHOS 三端均已注册
+    ]):
+        if token in text:
+            ph = f"__WW_PROT_{idx}__"
+            protected[ph] = token
+            text = text.replace(token, ph)
+
+    text = re.sub(r"(?:DSH|dsh)[-\s](?:Go|go)", target_brand, text)
+    if is_zh:
+        text = (
+            text.replace("DeepSeek Harness", f"{target_brand} 智能体引擎")
+            .replace("DSH Remote", f"{target_brand} 远程中继")
+            .replace("DSH Web", f"{target_brand} 网页版")
+            .replace("dshfind", "插件市场")
+            .replace("把 DeepSeek 智能体\n装进口袋", "遇事不决，问问Ai")
+            .replace("把 DeepSeek 装进口袋", "遇事不决，问问Ai！")
+            .replace("Deepy 小鲸鱼", "问问仔 · Muse")
+            .replace("Deepy", "问问仔")
+            .replace("鲸鱼娘", "问问仔 · Muse")
+            .replace("小鲸鱼", "问问仔")
+            .replace("小鲸", "Muse")
+            .replace("鲸娘", "Muse · 灵动版")
+            .replace("小粉鱼", "Muse · 甜心版")
+            .replace("本鱼", "Muse")
+        )
+        text = re.sub(r"(?<![A-Za-z0-9_$/.-])DSH(?![A-Za-z0-9_.-])", target_brand, text)
+    else:
+        text = (
+            text.replace("DeepSeek Harness", f"{target_brand} Agent Engine")
+            .replace("DSH Remote", f"{target_brand} Remote")
+            .replace("DSH Web", f"{target_brand} Web")
+            .replace("dshfind", "Plugin Hub")
+            .replace("The DeepSeek agent,\nin your pocket", "When in doubt, ask Wenwen.ai")
+            .replace("Deepy", "Muse")
+            .replace("Whale girl", "Muse Lively")
+            .replace("Pink fish", "Muse Sweet")
+            .replace("little whale", "Muse")
+        )
+        text = re.sub(r"(?<![A-Za-z0-9_$/.-])DSH(?![A-Za-z0-9_.-])", target_brand, text)
+
+    for ph, token in protected.items():
+        text = text.replace(ph, token)
+    return text
+
+
+def app_version_name(pubspec: Path) -> str:
+    """取 app/pubspec.yaml 的版本名（不含 +build），与 guide_sync.py 的口径一致。"""
+    m = re.search(r"^version:\s*([^\s+]+)", pubspec.read_text(encoding="utf-8"), re.M)
+    if not m:
+        raise RuntimeError(f"{pubspec}: no version")
+    return m.group(1)
+
+
+def patch_guide_sync_for_brand(root: Path, brand_en: str) -> bool:
+    """把 guide_sync.py 的版本行正则放宽为「上游前缀或当前品牌」。
+
+    guide_sync.py 把品牌前缀硬编码成 `dsh-go`，重塑后 `> Wenwen.ai 1.6.0` 会被判成
+    「缺版本行」。这里只放宽版本行前缀，技能名 `dsh-go-guide`、托管标记
+    `# dsh-go:managed` 等运行时标识一律保持上游原样。返回补丁是否生效。
+    """
+    p = root / "app" / "tool" / "guide_sync.py"
+    if not p.is_file():
+        return False
+    src = p.read_text(encoding="utf-8")
+    anchor = "VERSION_LINE = re.compile(r'^> dsh-go (\\S+)$', re.MULTILINE)"
+    if anchor not in src:
+        return False
+    src = src.replace(
+        anchor,
+        f"VERSION_LINE = re.compile(r'^> (?:dsh-go|{re.escape(brand_en)}) (\\S+)$', re.MULTILINE)",
+    )
+    src = src.replace(
+        "want one line `> dsh-go {version}`",
+        f"want one line `> {brand_en} {{version}}`",
+    )
+    p.write_text(src, encoding="utf-8")
+    return True
+
+
+def rewrite_guide_version_lines(guide_dir: Path, prefix: str, version: str) -> None:
+    """把指南里 `> <前缀> <版本>` 的版本行统一改写为指定前缀与版本。"""
+    for readme in (guide_dir / "README.md", guide_dir / "harmony" / "README.md"):
+        if not readme.is_file():
+            continue
+        txt = readme.read_text(encoding="utf-8")
+        new, hits = re.subn(
+            r"^> \S+ (\S+)\s*$", rf"> {prefix} {version}", txt, count=1, flags=re.MULTILINE
+        )
+        if not hits:  # 上游若改了版本行写法，补一行，避免 guide_sync 判定缺失
+            lines = txt.splitlines()
+            insert_at = 1 if len(lines) > 1 else 0
+            lines.insert(insert_at, f"> {prefix} {version}")
+            new = "\n".join(lines) + ("\n" if txt.endswith("\n") else "")
+        if new != txt:
+            readme.write_text(new, encoding="utf-8")
+
+
+def patch_platform_brand_consistency(root: Path, args) -> None:
+    """把四端的下载目录名、分享协议注册与系统可见文件名统一到品牌口径。
+
+    重塑只把 Android 的下载子目录改成了 WenWenAi，iOS/OHOS 仍是 DSH-Go，
+    而写给 Agent 的提示词也还指向旧目录名 —— 文件会落到 App 找不到的地方。
+    """
+    # 1) 下载目录名：iOS / OHOS 与 Android 对齐
+    for rel, old, new in [
+        (
+            "app/ios/Runner/EngineChannel.swift",
+            'appendingPathComponent("DSH-Go"',
+            'appendingPathComponent("WenWenAi"',
+        ),
+        (
+            "app/ios/Runner/DshPlugin.swift",
+            '"/root/workspace/DSH-Go"',
+            '"/root/workspace/WenWenAi"',
+        ),
+        (
+            "app/ohos/entry/src/main/ets/runtime/RuntimePaths.ets",
+            "workspace + '/DSH-Go'",
+            "workspace + '/WenWenAi'",
+        ),
+    ]:
+        f = root / rel
+        if not f.is_file():
+            continue
+        txt = f.read_text(encoding="utf-8")
+        new_txt = txt.replace(old, new)
+        if new_txt != txt:
+            f.write_text(new_txt, encoding="utf-8")
+
+    # 2) 代码注释与 Agent 提示词里的目录名统一（DSH-Go 是真实目录名，不能只改一半）
+    for base in ("app/lib", "app/android/app/src/main", "app/ios", "app/ohos/entry/src/main"):
+        base_dir = root / base
+        if not base_dir.is_dir():
+            continue
+        for f in base_dir.rglob("*"):
+            if not f.is_file() or f.suffix not in (".dart", ".kt", ".xml", ".swift", ".ets"):
+                continue
+            if "l10n/gen" in f.as_posix() or f.name.startswith("app_") and f.suffix == ".arb":
+                continue  # 生成物由 l10n_merge / gen-l10n 负责，不手改
+            txt = f.read_text(encoding="utf-8", errors="ignore")
+            new_txt = txt.replace("Download/DSH-Go", "Download/WenWenAi").replace(
+                "下载/DSH-Go", "下载/WenWenAi"
+            )
+            if new_txt != txt:
+                f.write_text(new_txt, encoding="utf-8")
+
+    # 3) iOS：登记 .wenwen 扩展名与 wenwen:// 深链，并把系统可见的文件类型名换成品牌
+    plist = root / "app" / "ios" / "Runner" / "Info.plist"
+    if plist.is_file():
+        txt = plist.read_text(encoding="utf-8")
+        scheme_anchor = (
+            "\t\t\t<key>CFBundleURLSchemes</key>\n\t\t\t<array>\n\t\t\t\t<string>dshgo</string>\n"
+        )
+        if scheme_anchor in txt and "\t\t\t\t<string>wenwen</string>" not in txt:
+            txt = txt.replace(
+                scheme_anchor,
+                scheme_anchor + "\t\t\t\t<string>wenwen</string>\n",
+                1,
+            )
+        ext_anchor = (
+            "\t\t\t\t<key>public.filename-extension</key>\n\t\t\t\t<array>\n"
+            "\t\t\t\t\t<string>dshgo</string>\n"
+        )
+        if ext_anchor in txt and "\t\t\t\t\t<string>wenwen</string>" not in txt:
+            txt = txt.replace(
+                ext_anchor,
+                ext_anchor + "\t\t\t\t\t<string>wenwen</string>\n",
+                1,
+            )
+        # 这两个名字会出现在 iOS「打开方式」菜单里，用户可见
+        txt = txt.replace(
+            "<string>DSH Go share</string>", f"<string>{args.app_name_en} share</string>"
+        )
+        plist.write_text(txt, encoding="utf-8")
+
+    # 4) OHOS：与 Android 对齐，同时接受 wenwen:// 深链
+    mod = root / "app" / "ohos" / "entry" / "src" / "main" / "module.json5"
+    if mod.is_file():
+        txt = mod.read_text(encoding="utf-8")
+        if '"scheme": "wenwen"' not in txt:
+            txt = txt.replace(
+                '                "scheme": "dshgo"\n              }',
+                '                "scheme": "dshgo"\n              },\n'
+                '              {\n                "scheme": "wenwen"\n              }',
+            )
+            mod.write_text(txt, encoding="utf-8")
+
+
+IOS_BRAND_FILES = [
+    "app/ios/Runner/ContinuedRun.swift",
+    "app/ios/Runner/SiriIntents.swift",
+    "app/ios/Runner/LaunchChannel.swift",
+    "app/ios/Runner/DshPlugin.swift",
+    "app/ios/Runner/IOSPhoneRunner.swift",
+    "app/ios/Runner/IOSPhoneSelfRunner.swift",
+    "app/ios/Runner/IOSBrowser.swift",
+    "app/ios/Runner/IOSSystemTools.swift",
+    "app/ios/Runner/IOSPhoneActions.swift",
+    "app/ios/Runner/IOSPhoneBridge.swift",
+    "app/ios/Runner/IOSPhoneCoreActions.swift",
+    "app/ios/Runner/IOSPhoneOperation.swift",
+    "app/ios/Runner/IOSPhoneTaskConsent.swift",
+    "app/ios/Runner/PetOverlay/IOSPetOverlay.swift",
+    "app/ios/Runner/PetOverlay/PetOverlayFrameRenderer.swift",
+    "app/ios/RunnerTests/RunnerTests.swift",
+    "app/ios/RunnerTests/IOSPhoneCoreDeviceTests.swift",
+    "app/ios/RunnerTests/IOSPhoneOperationTests.swift",
+]
+
+# Dart 侧用户可见文案与目录名（这些串直接出现在中文界面里，统一用中文品牌）
+DART_BRAND_FILES = [
+    "app/lib/tavern/tavern_preview.dart",
+    "app/lib/share_code/conversation_html.dart",
+    "app/lib/diagnostics/diagnostics_markdown.dart",
+    "app/lib/dev/remote_p2p_probe_main.dart",
+    "app/lib/companion/companion_agent_photo_tools.dart",
+    "app/lib/media/gallery.dart",
+]
+
+
+def patch_native_user_visible_strings(root: Path, args) -> None:
+    """替换原生层里用户可见的上游品牌文案。
+
+    这些字符串散在 Kotlin / Swift / ArkTS / plist / 资源表里，既不在 ARB、也不在
+    Android res 的中文分片里，ARB 重塑覆盖不到，只能逐处点名替换。
+    """
+    zh, en = args.app_name, args.app_name_en
+
+    # 1) iOS 主 App 桌面名称（图标下方显示）
+    plist = root / "app" / "ios" / "Runner" / "Info.plist"
+    if plist.is_file():
+        txt = plist.read_text(encoding="utf-8")
+        new = txt.replace(
+            "\t<key>CFBundleDisplayName</key>\n\t<string>DSH Go</string>",
+            f"\t<key>CFBundleDisplayName</key>\n\t<string>{zh}</string>",
+        )
+        if new != txt:
+            plist.write_text(new, encoding="utf-8")
+
+    # 2) iOS 原生文案：中文串换中文品牌，纯英文串换英文品牌
+    for rel in IOS_BRAND_FILES:
+        f = root / rel
+        if not f.is_file():
+            continue
+        out, changed = [], False
+        for line in f.read_text(encoding="utf-8").splitlines(keepends=True):
+            if "DSH Go" in line:
+                brand = zh if re.search(r"[一-鿿]", line) else en
+                new_line = line.replace("DSH Go", brand)
+                changed = changed or new_line != line
+                line = new_line
+            out.append(line)
+        if changed:
+            f.write_text("".join(out), encoding="utf-8")
+
+    # 2b) Dart 侧用户可见文案与目录名（相册目录名要与 Android 的 ALBUM 一致）
+    for rel in DART_BRAND_FILES:
+        f = root / rel
+        if not f.is_file():
+            continue
+        txt = f.read_text(encoding="utf-8")
+        new = txt.replace("DSH Go", zh)
+        if new != txt:
+            f.write_text(new, encoding="utf-8")
+
+    # 3) iOS 本地化表：键名与 Swift 侧保持一致，译文用中文品牌
+    loc = root / "app" / "ios" / "Runner" / "zh-Hans.lproj" / "Localizable.strings"
+    if loc.is_file():
+        txt = loc.read_text(encoding="utf-8")
+        for old, new in [
+            ('"DSH Go is working" = "DSH Go 正在运行";', f'"Wenwen.ai is working" = "{zh} 正在运行";'),
+            ('"Ask DSH Go" = "问 DSH Go";', f'"Ask Wenwen.ai" = "问 {zh}";'),
+            (
+                '"Ask DSH Go ${text}" = "问 DSH Go ${text}";',
+                f'"Ask Wenwen.ai ${{text}}" = "问 {zh} ${{text}}";',
+            ),
+        ]:
+            txt = txt.replace(old, new)
+        loc.write_text(txt, encoding="utf-8")
+
+    # 4) OHOS：通知标题与桌面快捷方式名
+    for rel in [
+        "app/ohos/entry/src/main/ets/plugins/NotifyPlugin.ets",
+        "app/ohos/entry/src/main/ets/plugins/OhosPictureShortcut.ets",
+    ]:
+        f = root / rel
+        if not f.is_file():
+            continue
+        txt = f.read_text(encoding="utf-8")
+        new = txt.replace("'DSH Go'", f"'{zh}'")
+        if new != txt:
+            f.write_text(new, encoding="utf-8")
+
+    # 5) OHOS 资源表：桌面名称与随行桌宠名
+    for locale, label, widget in (
+        ("base", zh, "问问仔 · Muse"),
+        ("zh_CN", zh, "问问仔 · Muse"),
+        ("en_US", en, "Muse"),
+    ):
+        p = root / f"app/ohos/entry/src/main/resources/{locale}/element/string.json"
+        if not p.is_file():
+            continue
+        txt = p.read_text(encoding="utf-8")
+        for name, value in (("EntryAbility_label", label), ("companion_widget_name", widget)):
+            anchor = f'"name": "{name}",\n      "value": "'
+            if anchor not in txt:
+                continue
+            start = txt.index(anchor) + len(anchor)
+            end = txt.index('"', start)
+            txt = txt[:start] + value + txt[end:]
+        p.write_text(txt, encoding="utf-8")
+
+    # 6) Android：无障碍服务描述与手机授权卡片标题
+    a11y = root / "app/android/app/src/main/res/values/phone_a11y_strings.xml"
+    if a11y.is_file():
+        txt = a11y.read_text(encoding="utf-8")
+        new = txt.replace(
+            "Screen content is sent to the DeepSeek model you chose in DSH.",
+            f"Screen content is sent to the AI model you chose in {en}.",
+        )
+        if new != txt:
+            a11y.write_text(new, encoding="utf-8")
+
+    pp = root / (
+        "app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/phone/PhonePromptUi.kt"
+    )
+    if pp.is_file():
+        txt = pp.read_text(encoding="utf-8")
+        new = txt.replace('"DSH Go · " + handoffCause', f'"{zh} · " + handoffCause')
+        if new != txt:
+            pp.write_text(new, encoding="utf-8")
+
+    # 7) OHOS 深链：与 Android 一样接受 wenwen:// 并归一化成 dshgo://
+    alp = root / "app/ohos/entry/src/main/ets/plugins/AppLinksPlugin.ets"
+    if alp.is_file():
+        txt = alp.read_text(encoding="utf-8")
+        if "'wenwen'" not in txt:
+            txt = txt.replace(
+                "if (!['dshgo', 'https', 'http', 'file', 'content'].includes(scheme)) return false;",
+                "if (!['dshgo', 'wenwen', 'https', 'http', 'file', 'content'].includes(scheme)) return false;",
+            )
+            txt = txt.replace(
+                "      case 'dshgo': case 'https': case 'http':\n        event.set('uri', uri);",
+                "      case 'dshgo': case 'wenwen': case 'https': case 'http':\n"
+                "        // 与 Android 一致：wenwen:// 归一化成 dshgo://，Dart 侧只认 dshgo\n"
+                "        event.set('uri', uri.startsWith('wenwen://')"
+                " ? 'dshgo://' + uri.slice('wenwen://'.length) : uri);",
+            )
+            alp.write_text(txt, encoding="utf-8")
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--repo-root", type=Path, default=Path(__file__).resolve().parent.parent)
@@ -1109,19 +1877,36 @@ def main():
     p.add_argument("--slogan", default="遇事不决，问问Ai！")
     p.add_argument("--slogan-en", default="When in doubt, ask Wenwen.ai!")
     p.add_argument("--domain", default="wenwenai.cn")
-    p.add_argument("--github-repo", default="tongwei0715/dsh-Go")
+    p.add_argument("--github-repo", default="tongwei0715/wenwenai-plus")
     args = p.parse_args()
 
     root = args.repo_root.resolve()
     assets = (args.assets_dir or (root / "brand_assets")).resolve()
-    pet_dir = assets / "pet_wenwen"
+    muse_dir = assets / "wenwen-muse"
 
-    # 1. Gradle applicationId, AndroidManifest.xml, Kotlin 常量与 Android XML 字符串
+    # 1. Gradle applicationId, AndroidManifest.xml, Kotlin 常量与 Android/OHOS/iOS 字符串
     gradle_kts = root / "app" / "android" / "app" / "build.gradle.kts"
     if gradle_kts.is_file():
         gtxt = gradle_kts.read_text(encoding="utf-8")
         gtxt = re.sub(r'applicationId\s*=\s*"[^"]+"', f'applicationId = "{args.app_id}"', gtxt)
+        gtxt = gtxt.replace(
+            r'android:targetPackage=\"io.github.ccch1mneyyy.dsh_app${suffix.get()}\"',
+            rf'android:targetPackage=\"{args.app_id}${{suffix.get()}}\"',
+        )
+        gtxt = gtxt.replace(
+            r'android:targetPackage=\"io.github.ccch1mneyyy.dsh_app\"',
+            rf'android:targetPackage=\"{args.app_id}\"',
+        )
+        gtxt = gtxt.replace('runBuild -> "DSH Run"', f'runBuild -> "{args.app_name} Run"')
+        gtxt = gtxt.replace('sideBuild -> "DSH Go 测试"', f'sideBuild -> "{args.app_name} 测试"')
+        gtxt = gtxt.replace('else -> "DSH Go"', f'else -> "{args.app_name}"')
         gradle_kts.write_text(gtxt, encoding="utf-8")
+
+    shortcuts_xml = root / "app" / "android" / "app" / "src" / "main" / "res" / "xml" / "shortcuts.xml"
+    if shortcuts_xml.is_file():
+        stxt = shortcuts_xml.read_text(encoding="utf-8")
+        stxt = stxt.replace('android:targetPackage="io.github.ccch1mneyyy.dsh_app"', f'android:targetPackage="{args.app_id}"')
+        shortcuts_xml.write_text(stxt, encoding="utf-8")
 
     manifest_xml = root / "app" / "android" / "app" / "src" / "main" / "AndroidManifest.xml"
     if manifest_xml.is_file():
@@ -1143,18 +1928,39 @@ def main():
     for xml_f in res_dir.rglob("*.xml"):
         if xml_f.parent.name.startswith("values"):
             xtxt = xml_f.read_text(encoding="utf-8")
-            rep = args.app_name if "zh" in xml_f.parent.name else args.app_name_en
-            new_xtxt = xtxt.replace("DSH Go", rep).replace("DSH-Go", rep)
+            is_zh = "zh" in xml_f.parent.name
+            rep = args.app_name if is_zh else args.app_name_en
+            new_xtxt = scrub_brand_text(xtxt, rep, is_zh=is_zh)
+            new_xtxt = new_xtxt.replace("选择的 DeepSeek 模型", "选择的 AI 模型").replace("selected DeepSeek model", "selected AI model")
             if new_xtxt != xtxt:
                 xml_f.write_text(new_xtxt, encoding="utf-8")
-    print(f"[1/6] 已更新 Android 包名 ({args.app_id})、Manifest 与 Kotlin 原生常量")
 
-    # 2. 生成方案 C 的 4 款差异化桌面图标与问问仔精灵表 (68dp 首页高度)
+    for extra_rel in [
+        "app/ohos/AppScope/resources/base/element/string.json",
+        "app/ohos/entry/src/main/ets/phone/PhoneBridge.ets",
+        "app/ios/CompanionWidget/Info.plist",
+        "app/ios/CompanionWidget/CompanionWidget.swift",
+        "app/ios/CompanionWidget/LiveActivityWidget.swift",  # 灵动岛上的 App 名
+        "app/ios/LiveActivityWidget/LiveActivityWidget.swift",
+        "app/ios/ShareExtension/Info.plist",  # 分享扩展在系统分享面板里的显示名
+    ]:
+        ef = root / extra_rel
+        if ef.is_file():
+            etxt = ef.read_text(encoding="utf-8")
+            netxt = etxt.replace("DSH Go", args.app_name).replace("dsh-Go", args.app_name).replace("请回到 DSH 前台", f"请回到 {args.app_name} 前台")
+            if netxt != etxt:
+                ef.write_text(netxt, encoding="utf-8")
+    print(f"[1/6] 已更新 Android 包名 ({args.app_id})、Manifest、原生常量及全部系统通知/无障碍品牌词")
+
+    # 2. 生成方案 C 的 4 款差异化桌面图标并安装全套 Muse 动态桌宠与流式动画
     replace_android_icons(root)
-    c1 = rebuild_pet_pack_sheets(root / "app" / "assets" / "pets" / "deepy-whale", pet_dir, "问问仔 · 活力版")
-    c2 = rebuild_pet_pack_sheets(root / "app" / "assets" / "pets" / "whale-girl", pet_dir, "问问仔 · 乖巧版")
-    rebuild_whale_and_widgets(root, pet_dir)
-    print(f"[2/6] 已生成 4 款差异化方案 C 桌面图标皮肤并重绘 68dp 问问仔精灵表 ({c1}+{c2} 张)")
+    install_muse_pack_and_defaults(root, muse_dir)
+    muse_bank = load_muse_frames(muse_dir)
+    c1 = rebuild_pet_pack_sheets(root / "app" / "assets" / "pets" / "deepy-whale", muse_bank, "问问仔 · Muse")
+    c2 = rebuild_pet_pack_sheets(root / "app" / "assets" / "pets" / "whale-girl", muse_bank, "Muse · 灵动版")
+    c3 = rebuild_pet_pack_sheets(root / "app" / "assets" / "pets" / "pink-fish", muse_bank, "Muse · 甜心版")
+    rebuild_whale_and_widgets(root, muse_bank)
+    print(f"[2/6] 已生成 4 款方案 C 桌面图标，装载 9 表 wenwen-muse 原生动态桌宠并重绘全部序列帧 ({c1}+{c2}+{c3} 张)")
 
     # 3. 更新 AppInfo、BrandMark、AppIconPreview 与 1～6 项深水区升级
     app_info = root / "app" / "lib" / "state" / "app_info.dart"
@@ -1169,9 +1975,20 @@ def main():
     (root / "app" / "lib" / "ui" / "shell" / "brand_mark.dart").write_text(BRAND_MARK_DART, encoding="utf-8")
     patch_app_icon_picker(root)
     apply_deep_cleanups_and_1_to_6_enhancements(root, args)
+    patch_platform_brand_consistency(root, args)
+    patch_native_user_visible_strings(root, args)
+
+    wh_dart = root / "app/lib/ui/web/web_handle.dart"
+    if wh_dart.is_file():
+        whtxt = wh_dart.read_text(encoding="utf-8")
+        whtxt = whtxt.replace("const SheetTitleBar('DSH')", f"const SheetTitleBar('{args.app_name}')")
+        whtxt = whtxt.replace(
+            "child: BrandMark(size: mark, color: scheme.onSurface),",
+            "child: BrandMark(size: mark * 1.18, tile: true),",
+        )
+        wh_dart.write_text(whtxt, encoding="utf-8")
 
     for dart_rel, old_d, new_d in [
-        ("app/lib/ui/web/web_handle.dart", "const SheetTitleBar('DSH')", f"const SheetTitleBar('{args.app_name}')"),
         ("app/lib/ui/update/update_sheet.dart", "Text('DSH ${latest.version.name}'", f"Text('{args.app_name} ${{latest.version.name}}'"),
         ("app/lib/ui/remote/ssh_host_form.dart", "title: 'DSH',", f"title: '{args.app_name}',"),
     ]:
@@ -1190,27 +2007,42 @@ def main():
     if rel_py.is_file():
         rtxt = rel_py.read_text(encoding="utf-8")
         rtxt = re.sub(r'REPO = "[^"]+"', f'REPO = "{args.github_repo}"', rtxt)
+        rtxt = rtxt.replace('"release": "io.github.ccch1mneyyy.dsh_app"', f'"release": "{args.app_id}"')
+        rtxt = rtxt.replace('"run": "io.github.ccch1mneyyy.dsh_app.run"', f'"run": "{args.app_id}.run"')
+        rtxt = rtxt.replace('"release": "DSH Go"', f'"release": "{args.app_name}"')
+        rtxt = rtxt.replace('"run": "DSH Run"', f'"run": "{args.app_name} Run"')
         rtxt = rtxt.replace('f"DSH Go {name}"', f'f"{args.app_name} {{name}}"')
+        rtxt = rtxt.replace("--title 'DSH Go {name}'", f"--title '{args.app_name} {{name}}'")
         rel_py.write_text(rtxt, encoding="utf-8")
     print("[3/6] 已完成鲜亮问问蓝主题、.wenwen 分享协议、终端欢迎栏与精简引导流")
 
-    # 4. 全面替换中英文 ARB 词条（含 4 款图标皮肤命名与主题色命名）
+    # 4. 全面替换中英文 ARB 词条（含小写 dsh-Go、桌宠 Muse 命名与初始化引导）
     zh_exact_overrides = {
         "shellWelcomeMessage": "遇事不决，问问Ai",
         "appSlogan": args.slogan,
         "stateAppDisclaimer": f"{args.slogan}（官方网站 https://{args.domain}）",
+        "shellUsageTermsBody": f"{args.app_name} 是全能移动端智能体工作站（官方网站 https://{args.domain}）。你选择的模型、远程主机及插件适用各自的条款。",
         "hubAboutAuthor": "官方网站",
         "phoneAccentMist": "问问蓝",
         "pluginsIconMist": "问问蓝",
         "pluginsIconNight": "暗夜金",
         "pluginsIconFrost": "凝霜白",
         "pluginsIconInk": "水墨黑",
-        "viewEmptySubtitle": "遇事不决，随时吩咐问问仔替你干活",
-        "botsPetDeepy": "问问仔",
-        "botsPetWhaleGirl": "问问灵",
+        "viewEmptySubtitle": "遇事不决，随时吩咐 Muse 替你干活",
+        "botsPetDeepy": "问问仔 · Muse",
+        "botsPetWhaleGirl": "Muse · 灵动版",
+        "botsPetPinkFish": "Muse · 甜心版",
         "botsPetSource": "问问Ai 原创伴侣",
         "botsOpenSource": f"官方网站 https://{args.domain}",
+        "shellHideWhaleTail": "流式伴侣动画",
+        "searchKwPets": "宠物,Muse,问问仔,桌宠,悬浮,绒绒",
+        "harmonyKwPets": "宠物,Muse,问问仔,桌宠,绒绒",
+        "searchKwAbout": f"关于,版本,更新,许可,{args.app_name},wenwenai",
         "localEnvChooseTitle": f"{args.app_name} 在哪里运行？",
+        "localEnvChooseUseTitle": f"想怎么用 {args.app_name}？",
+        "localEnvTavernDetail": "导入历史对话与角色卡 · 不用安装",
+        "tavernEmptyMessage": "导入历史对话，或添加一张角色卡",
+        "phoneDisclosureWhoBody": "发给你所选的云端 AI 模型。银行卡号、身份证号会先打码。",
         "localEnvRemoteDetail": f"连接电脑或服务器上的 {args.app_name}",
         "localEnvInstallMessage": f"在这台手机上运行 {args.app_name}",
         "chatComposerHint": f"给 {args.app_name} 发消息…",
@@ -1220,6 +2052,7 @@ def main():
         "livePublicDone": f"{args.app_name} 做完了",
         "livePublicFailed": f"{args.app_name} 出错了",
         "webTitle": f"{args.app_name} 网页工作台",
+        "remoteWebTitle": f"{args.app_name} 网页工作台",
         "catalogWebSummary": f"{args.app_name} 网页工作台",
         "hubInterfaceWebHint": f"{args.app_name} 网页工作台",
         "viewShareBrandLine": f"手机上的 {args.app_name} · 扫码获取",
@@ -1231,18 +2064,27 @@ def main():
         "shellWelcomeMessage": "When in doubt, ask Wenwen.ai",
         "appSlogan": args.slogan_en,
         "stateAppDisclaimer": f"{args.slogan_en} (https://{args.domain})",
+        "shellUsageTermsBody": f"{args.app_name_en} is an all-in-one mobile AI agent workstation (https://{args.domain}). Your chosen models, remote hosts and plugins follow their own terms.",
         "hubAboutAuthor": "Official Website",
         "phoneAccentMist": "WenWen Blue",
         "pluginsIconMist": "WenWen Blue",
         "pluginsIconNight": "Night Gold",
         "pluginsIconFrost": "Frost White",
         "pluginsIconInk": "Obsidian Ink",
-        "viewEmptySubtitle": "When in doubt, let WenWen handle it for you",
-        "botsPetDeepy": "WenWen Bot",
-        "botsPetWhaleGirl": "WenWen Pixel",
+        "viewEmptySubtitle": "When in doubt, let Muse handle it for you",
+        "botsPetDeepy": "Muse",
+        "botsPetWhaleGirl": "Muse Lively",
+        "botsPetPinkFish": "Muse Sweet",
         "botsPetSource": "Wenwen.ai Companion",
         "botsOpenSource": f"Official Website https://{args.domain}",
+        "shellHideWhaleTail": "Streaming mascot",
+        "searchKwPets": "pet,muse,mascot,overlay,companion",
+        "searchKwAbout": f"about,version,update,license,{args.app_name_en},wenwenai",
         "localEnvChooseTitle": f"Where should {args.app_name_en} run?",
+        "localEnvChooseUseTitle": f"How will you use {args.app_name_en}?",
+        "localEnvTavernDetail": "Import chat history & character cards · No install",
+        "tavernEmptyMessage": "Import chat history or add a character card",
+        "phoneDisclosureWhoBody": "Sent to your selected cloud AI model. Card and ID numbers are masked first.",
         "localEnvRemoteDetail": f"Connect to {args.app_name_en} on a computer or server",
         "localEnvInstallMessage": f"Run {args.app_name_en} on this phone",
         "chatComposerHint": f"Message {args.app_name_en}…",
@@ -1252,6 +2094,7 @@ def main():
         "livePublicDone": f"{args.app_name_en} finished",
         "livePublicFailed": f"{args.app_name_en} ran into an issue",
         "webTitle": f"{args.app_name_en} Web",
+        "remoteWebTitle": f"{args.app_name_en} Web",
         "catalogWebSummary": f"{args.app_name_en} web workspace",
         "hubInterfaceWebHint": f"{args.app_name_en} web workspace",
         "viewShareBrandLine": f"{args.app_name_en} on mobile · Scan to get",
@@ -1273,31 +2116,7 @@ def main():
             if k in overrides:
                 v = overrides[k]
             else:
-                v = (
-                    v.replace("下载/DSH-Go", "下载/WenWenAi")
-                    .replace("Download/DSH-Go", "Download/WenWenAi")
-                    .replace(".dshgo", ".wenwen")
-                    .replace("DSH Go", target_brand)
-                    .replace("DSH-Go", target_brand)
-                )
-                if is_zh:
-                    v = (
-                        v.replace("把 DeepSeek 智能体\n装进口袋", "遇事不决，问问Ai")
-                        .replace("把 DeepSeek 装进口袋", "遇事不决，问问Ai！")
-                        .replace("Deepy 小鲸鱼", "问问仔")
-                        .replace("Deepy", "问问仔")
-                        .replace("小鲸鱼", "问问仔")
-                        .replace("鲸娘", "问问灵")
-                        .replace("本鱼", "问问仔")
-                    )
-                    v = re.sub(r'(?<![A-Za-z0-9_$/-])DSH(?!\s*Remote)(?![A-Za-z0-9_/-])', target_brand, v)
-                else:
-                    v = (
-                        v.replace("The DeepSeek agent,\nin your pocket", "When in doubt, ask Wenwen.ai")
-                        .replace("Deepy", "WenWen Bot")
-                        .replace("little whale", "WenWen Bot")
-                    )
-                    v = re.sub(r'(?<![A-Za-z0-9_$/-])DSH(?!\s*Remote)(?![A-Za-z0-9_/-])', target_brand, v)
+                v = scrub_brand_text(v, target_brand, is_zh=is_zh)
             if v != orig_v:
                 data[k] = v
                 changed = True
@@ -1306,7 +2125,12 @@ def main():
 
     subprocess.run(["python3", str(root / "app" / "tool" / "l10n_merge.py"), "--no-gen"], check=True)
     subprocess.run(["python3", str(root / "app" / "tool" / "l10n_merge.py"), "--check"], check=True)
-    print("[4/6] 已更新全部 65 个 ARB 分片并通过 l10n_merge.py --check 校验")
+    # 本机装了 Flutter 就顺手重生成 gen/（CI 里 Flutter 在这一步之后才装，构建时会自动重生成）
+    if shutil.which("flutter") or os.environ.get("FLUTTER"):
+        gen = subprocess.run(["python3", str(root / "app" / "tool" / "l10n_merge.py")])
+        if gen.returncode != 0:
+            print("[4/6] ⚠️ flutter gen-l10n 未成功，gen/ 将在构建时自动重生成")
+    print("[4/6] 已更新全部 ARB 分片并通过 l10n_merge.py --check 校验")
 
     # 5. 更新用户指南 docs/guide/ 并运行 guide_sync.py
     guide_dir = root / "docs" / "guide"
@@ -1315,60 +2139,69 @@ def main():
             is_zh = "zh" in md.parts
             mtxt = md.read_text(encoding="utf-8")
             target_brand = args.app_name if is_zh else args.app_name_en
-            new_mtxt = (
-                mtxt.replace("下载/DSH-Go", "下载/WenWenAi")
-                .replace("Download/DSH-Go", "Download/WenWenAi")
-                .replace(".dshgo", ".wenwen")
-                .replace("DSH Go", target_brand)
-                .replace("DSH-Go", target_brand)
-            )
+            new_mtxt = scrub_brand_text(mtxt, target_brand, is_zh=is_zh)
             if is_zh:
                 new_mtxt = (
-                    new_mtxt.replace("Deepy 小鲸鱼", "问问仔")
-                    .replace("问问仔 小鲸鱼", "问问仔")
-                    .replace("Deepy", "问问仔")
-                    .replace("鲸娘", "问问灵")
-                    .replace("**雾蓝**", "**问问蓝**")
+                    new_mtxt.replace("**雾蓝**", "**问问蓝**")
                     .replace("雾蓝、夜幕、霜白、墨", "问问蓝、暗夜金、凝霜白、水墨黑")
                     .replace("雾蓝、黛青", "问问蓝、黛青")
                 )
-                new_mtxt = re.sub(r'(?<![A-Za-z0-9_$/-])DSH(?!\s*Remote)(?![A-Za-z0-9_/-])', target_brand, new_mtxt)
             else:
-                new_mtxt = (
-                    new_mtxt.replace("Whale girl", "WenWen Pixel")
-                    .replace("Deepy", "WenWen Bot")
-                    .replace("**Mist**", "**WenWen Blue**")
-                )
-                new_mtxt = re.sub(r'(?<![A-Za-z0-9_$/-])DSH(?!\s*Remote)(?![A-Za-z0-9_/-])', target_brand, new_mtxt)
+                new_mtxt = new_mtxt.replace("**Mist**", "**WenWen Blue**")
             if new_mtxt != mtxt:
                 md.write_text(new_mtxt, encoding="utf-8")
+        # 版本行前缀与 guide_sync.py 对齐；技能名 / 托管标记等技术标识保持上游原样
+        guide_version = app_version_name(root / "app" / "pubspec.yaml")
+        if patch_guide_sync_for_brand(root, args.app_name_en):
+            rewrite_guide_version_lines(guide_dir, args.app_name_en, guide_version)
+        else:
+            rewrite_guide_version_lines(guide_dir, "dsh-go", guide_version)
+            print("[5/6] ⚠️ guide_sync.py 版本行正则未打补丁，版本行保留上游 dsh-go 前缀")
         subprocess.run(["python3", str(root / "app" / "tool" / "guide_sync.py")], check=True)
         subprocess.run(["python3", str(root / "app" / "tool" / "guide_sync.py"), "--check"], check=True)
         print("[5/6] 已同步更新内置用户指南并通过 guide_sync.py --check 校验")
 
-    # 5b. 网页工作台 DOM 巡检补丁
-    web_js = root / "app" / "assets" / "web" / "dsh_web_phone.js"
-    if web_js.is_file():
-        jtxt = web_js.read_text(encoding="utf-8")
-        marker = "// WENWEN_WEB_BRAND_PATCH"
-        if marker not in jtxt:
-            patch_js = f"""
-  {marker}
-  function rebrandWebDom() {{
-    var walker = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_TEXT);
-    var node;
-    while ((node = walker.nextNode())) {{
-      var v = node.nodeValue;
-      if (!v) continue;
-      if (v === '探索未至之境' || v === 'Into the Unknown') node.nodeValue = '{args.slogan}';
-      else if (v === 'deepseek' || v === 'DeepSeek Harness') node.nodeValue = '{args.app_name}';
-      else if (v === 'HARNESS') node.nodeValue = '{args.domain.upper()}';
-    }}
-  }}
-  setInterval(rebrandWebDom, 600);
-"""
-            jtxt = jtxt.replace("  window.__dshApp = {", patch_js + "\n  window.__dshApp = {")
-            web_js.write_text(jtxt, encoding="utf-8")
+    # 5b. 全通道网页工作台（网页模式 + 纯网页版 + 远程中继网页）零闪烁 Logo 与 DOM 重塑补丁
+    web_patch_js = build_web_rebrand_js(args.app_name, args.slogan, args.domain)
+
+    web_sidebar_js = root / "app" / "assets" / "web" / "dsh_web_sidebar.js"
+    if web_sidebar_js.is_file():
+        stxt = web_sidebar_js.read_text(encoding="utf-8")
+        if "WENWEN_WEB_BRAND_PATCH" not in stxt:
+            stxt = stxt.replace("  window.__dshAppSidebar = true;", web_patch_js + "\n  window.__dshAppSidebar = true;")
+            web_sidebar_js.write_text(stxt, encoding="utf-8")
+
+    web_phone_js = root / "app" / "assets" / "web" / "dsh_web_phone.js"
+    if web_phone_js.is_file():
+        jtxt = web_phone_js.read_text(encoding="utf-8")
+        if "WENWEN_WEB_BRAND_PATCH" not in jtxt:
+            jtxt = jtxt.replace("  window.__dshApp = {", web_patch_js + "\n  window.__dshApp = {")
+            web_phone_js.write_text(jtxt, encoding="utf-8")
+
+    wvp_dart = root / "app" / "lib" / "ui" / "web" / "web_view_page.dart"
+    if wvp_dart.is_file():
+        wvptxt = wvp_dart.read_text(encoding="utf-8")
+        if "if (widget.dshWeb && p >= 20)" not in wvptxt:
+            wvptxt = wvptxt.replace(
+                "_set(() => _progress = p);",
+                "_set(() => _progress = p);\n              if (widget.dshWeb && p >= 20) unawaited(_injectSidebarBridge());",
+            )
+            wvp_dart.write_text(wvptxt, encoding="utf-8")
+
+    rwp_dart = root / "app" / "lib" / "ui" / "remote" / "remote_web" / "remote_web_page.dart"
+    if rwp_dart.is_file():
+        rwptxt = rwp_dart.read_text(encoding="utf-8")
+        if "dsh_web_sidebar.js" not in rwptxt:
+            if "import 'package:flutter/services.dart';" not in rwptxt:
+                rwptxt = rwptxt.replace(
+                    "import 'package:flutter/material.dart';",
+                    "import 'package:flutter/material.dart';\nimport 'package:flutter/services.dart';",
+                )
+            rwptxt = rwptxt.replace(
+                "setState(() => _ready = true);",
+                "setState(() => _ready = true);\n              unawaited(rootBundle.loadString('assets/web/dsh_web_sidebar.js').then(controller.runJavaScript).catchError((_) {}));",
+            )
+            rwp_dart.write_text(rwptxt, encoding="utf-8")
 
     # 6. 写入 NOTICE_DERIVATIVE.md
     (root / "NOTICE_DERIVATIVE.md").write_text(
@@ -1377,7 +2210,7 @@ def main():
         f"- **发布仓库**：https://github.com/{args.github_repo}\n",
         encoding="utf-8",
     )
-    print("[6/6] 1～6 项深水区升级全部执行完毕！")
+    print("[6/6] 全套 Muse 动态伴侣、全网页版零闪烁 Logo 重塑与品牌净化全部执行完毕！")
 
 
 if __name__ == "__main__":

@@ -1,8 +1,8 @@
 {
   "id": "wenwen-bot",
-  "name": "问问仔 (WenWen)",
+  "name": "问问仔 · Muse",
   "author": "wenwenai.cn",
-  "description": "遇事不决，问问Ai！专属像素助手桌宠",
+  "description": "遇事不决，问问Ai！专属 Muse 绒绒动态桌宠",
   "states": {
     "working": "pet_working.png",
     "completed": "pet_completed.png",
