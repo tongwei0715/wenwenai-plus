@@ -49,7 +49,6 @@ class WebMarkButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     // The mark at the weight of the page's other glyphs (22 wide in a 44
     // key), centred on its ink rather than its box.
     final mark = size * 0.5 / BrandMark.aspect;

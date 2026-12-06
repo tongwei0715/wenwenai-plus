@@ -43,7 +43,7 @@ class AboutPage extends ConsumerWidget {
             const AppUpdateTiles(),
             SettingsTile(
               key: const ValueKey('about-official-website'),
-              title: '官方网站',
+              title: l10n.hubAboutAuthor,
               subtitle: 'https://wenwenai.cn',
               trailing: Icon(AppIcons.openExternal, size: 18, color: colors.textTertiary),
               onTap: () => unawaited(_openOfficialSite(context, ref)),

@@ -10,6 +10,10 @@ on:
         description: '即使当前 Tag 已发布也强制重新构建并发布'
         required: false
         default: 'false'
+      release_version:
+        description: '自定义发布版本号（如 1.7.1，留空则默认使用上游版本号）'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -42,12 +46,36 @@ jobs:
 
           UPSTREAM_TAG=$(gh release view --repo ccch1mneyyy/dsh-Go --json tagName -q .tagName)
           UPSTREAM_VER="${UPSTREAM_TAG#v}"
+          CUSTOM_VER="${{ github.event.inputs.release_version }}"
+          CUSTOM_VER="${CUSTOM_VER#v}"
+          RELEASE_VER="${CUSTOM_VER:-${UPSTREAM_VER}}"
+          RELEASE_TAG="v${RELEASE_VER}"
+          if ! [[ "${RELEASE_VER}" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "Invalid release version: ${RELEASE_VER}" >&2
+            exit 1
+          fi
           echo "Upstream latest release tag: ${UPSTREAM_TAG} (ver: ${UPSTREAM_VER})"
+          echo "Target release tag: ${RELEASE_TAG} (ver: ${RELEASE_VER})"
           echo "upstream_tag=${UPSTREAM_TAG}" >> "$GITHUB_OUTPUT"
           echo "upstream_ver=${UPSTREAM_VER}" >> "$GITHUB_OUTPUT"
+          echo "release_ver=${RELEASE_VER}" >> "$GITHUB_OUTPUT"
+          echo "release_tag=${RELEASE_TAG}" >> "$GITHUB_OUTPUT"
 
-          if gh release view "${UPSTREAM_TAG}" --repo "${{ github.repository }}" >/dev/null 2>&1 && [ "${{ github.event.inputs.force_build }}" != "true" ]; then
-            echo "Release ${UPSTREAM_TAG} already exists on ${{ github.repository }}. Skipping."
+          SKIP_BUILD=false
+          if [ "${{ github.event.inputs.force_build }}" != "true" ] && [ -z "${CUSTOM_VER}" ]; then
+            if [ -s brand_assets/.upstream_tag ]; then
+              LAST_SYNCED_TAG=$(tr -d '[:space:]' < brand_assets/.upstream_tag)
+              if [ "${LAST_SYNCED_TAG}" = "${UPSTREAM_TAG}" ]; then
+                echo "Upstream tag ${UPSTREAM_TAG} already synced (brand_assets/.upstream_tag=${LAST_SYNCED_TAG}). Skipping."
+                SKIP_BUILD=true
+              fi
+            elif gh release view "${UPSTREAM_TAG}" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+              echo "Release ${UPSTREAM_TAG} already exists on ${{ github.repository }}. Skipping."
+              SKIP_BUILD=true
+            fi
+          fi
+
+          if [ "${SKIP_BUILD}" = "true" ]; then
             echo "should_build=false" >> "$GITHUB_OUTPUT"
           else
             PRE_MERGE_SHA=$(git rev-parse HEAD)
@@ -73,9 +101,15 @@ jobs:
             --slogan "遇事不决，问问Ai！" \
             --slogan-en "When in doubt, ask Wenwen.ai!" \
             --domain "wenwenai.cn" \
-            --github-repo "${{ github.repository }}"
+            --github-repo "${{ github.repository }}" \
+            --app-version "${{ steps.upstream_sync.outputs.release_ver }}"
 
           # 品牌防覆盖硬核门禁自检（含 Muse 动态伴侣、release_assets 包名白名单、全网页版 Logo 替换与小写 dsh-Go 净化）
+          grep -q "^version: ${{ steps.upstream_sync.outputs.release_ver }}+" app/pubspec.yaml
+          grep -q "static bool active = false;" app/lib/usage/usage_net.dart
+          ! grep -q "kReleaseMode" app/lib/usage/usage_net.dart
+          ! grep -q "ccch1mneyyy/dsh-go-market" app/lib/ui/plugins/market_tab.dart
+          ! grep -q "_SubmitPlugin" app/lib/ui/plugins/market_tab.dart
           grep -q 'applicationId = "cn.wenwenai.app"' app/android/app/build.gradle.kts
           grep -q 'android:label="问问Ai"' app/android/app/src/main/AndroidManifest.xml
           grep -q '<data android:scheme="wenwen" />' app/android/app/src/main/AndroidManifest.xml
@@ -162,6 +196,9 @@ jobs:
           ! grep -rq "dsh-Go" app/lib/l10n/
           ! grep -rq "DSH Go" app/lib/l10n/
           ! grep -rqE "鲸鱼娘|小粉鱼|鲸娘" app/lib/l10n/
+          ! grep -rqE 'DSH\.|Downloads/Wenwen\.ai|远程中继 中继' app/lib/l10n/app_en.arb app/lib/l10n/app_zh.arb
+          ! grep -rq 'github.com/ccch1mneyyy/' docs/guide/ app/assets/skills/dsh-go-guide/
+          grep -q 'fillType="evenOdd"' app/android/app/src/main/res/drawable/ic_launcher_monochrome.xml
           echo "✅ 最终用户文案零上游品牌残留！"
 
       - name: 7. 写入专属永久签名密钥并编译正式版 arm64 APK
@@ -180,8 +217,8 @@ jobs:
             printf 'storeFile=../wenwen-release.jks\n'
           } > app/android/key.properties
 
-          VER="${{ steps.upstream_sync.outputs.upstream_ver }}"
-          bash tooling/build-apk.sh -f arm64 --build-name "${VER}" --keep-daemon --no-companion \
+          RELEASE_VER="${{ steps.upstream_sync.outputs.release_ver }}"
+          bash tooling/build-apk.sh -f arm64 --build-name "${RELEASE_VER}" --keep-daemon --no-companion \
             -- --dart-define=DSH_UPDATE_MIRROR= \
                --dart-define=DSH_UPDATE_FEED=https://wenwenai.cn/dsh-go/update.json
 
@@ -193,15 +230,17 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO_SLUG: ${{ github.repository }}
         run: |
-          TAG="${{ steps.upstream_sync.outputs.upstream_tag }}"
-          VER="${{ steps.upstream_sync.outputs.upstream_ver }}"
+          UPSTREAM_TAG="${{ steps.upstream_sync.outputs.upstream_tag }}"
+          UPSTREAM_VER="${{ steps.upstream_sync.outputs.upstream_ver }}"
+          RELEASE_TAG="${{ steps.upstream_sync.outputs.release_tag }}"
+          RELEASE_VER="${{ steps.upstream_sync.outputs.release_ver }}"
           PRE_SHA="${{ steps.upstream_sync.outputs.pre_merge_sha }}"
 
           # 1) 动态拉取上游真实 Release 更新日志并品牌化脱敏（含 chimneys.ai 新域名与 DSH Run）
           python3 - <<PYEOF
           import re, subprocess
           raw = subprocess.check_output(
-              ["gh", "release", "view", "${TAG}", "--repo", "ccch1mneyyy/dsh-Go", "--json", "body", "-q", ".body"],
+              ["gh", "release", "view", "${UPSTREAM_TAG}", "--repo", "ccch1mneyyy/dsh-Go", "--json", "body", "-q", ".body"],
               text=True,
           ).strip()
           if "### 中文" in raw:
@@ -220,9 +259,33 @@ jobs:
               .replace("Deepy", "Muse")
               .replace("鲸娘", "Muse")
               .replace("小粉鱼", "Muse")
+              .replace("小虎鲸", "Muse")
+              .replace("虎鲸", "Muse")
           )
           raw = re.sub(r'(?<![A-Za-z0-9_$/-])DSH(?!\s*Remote)(?![A-Za-z0-9_/-])', "问问Ai", raw)
-          header = "### 问问Ai v${VER} 更新内容（官方网站 https://wenwenai.cn）\n\n"
+          raw = re.sub(r"`?wenwenai\.cn`?\s*(?:与|和|and)\s*`?wenwenai\.cn`?", "`wenwenai.cn`", raw)
+          upstream_ver = "${UPSTREAM_VER}"
+          release_ver = "${RELEASE_VER}"
+          if release_ver != upstream_ver:
+              zh_highlights = (
+                  "#### 问问Ai v" + release_ver + " 专属升级\n\n"
+                  "- **默认关闭统计上报，守护本地隐私。** 正式版彻底关闭匿名使用统计与前台日活后台网络上报，零遥测打扰。\n"
+                  "- **全端问问蓝视觉与双气泡启动动效。** 统一桌面自适应图标、分享海报二维码徽标、网页工作台顶栏与丝滑双气泡启动动画，全面净化界面品牌细节。\n"
+                  "- **插件市场与官网体验收口。** 精简插件市场外部投稿跳转入口，同步焕新官网品牌矢量图标与高速下载通道。\n"
+              )
+              en_highlights = (
+                  "#### Wenwen.ai v" + release_ver + " Highlights\n\n"
+                  "- **Telemetry disabled by default.** Production builds completely disable anonymous usage statistics and foreground daily-activity network reporting.\n"
+                  "- **Unified WenWen Blue visuals & dual-bubble launch motion.** Refreshed adaptive launcher icons, share QR badges, Web workbench header, and smooth dual-bubble launch animation with clean brand consistency.\n"
+                  "- **Plugin market & website polish.** Removed external upstream plugin-submission link from the market and updated website brand icon & download feeds.\n"
+              )
+              if "### 中文" in raw:
+                  raw = raw.replace("### 中文", "### 中文\n\n" + zh_highlights, 1)
+              else:
+                  raw = "### 中文\n\n" + zh_highlights + "\n" + raw
+              if "### English" in raw:
+                  raw = raw.replace("### English", "### English\n\n" + en_highlights, 1)
+          header = "### 问问Ai v${RELEASE_VER} 更新内容（官方网站 https://wenwenai.cn）\n\n"
           with open("/tmp/notes.md", "w", encoding="utf-8") as f:
               f.write(header + raw.strip() + "\n")
           PYEOF
@@ -230,7 +293,7 @@ jobs:
           # 2) 生成 dist/{dsh-go-<VER>-arm64.apk, wenwen-ai-<VER>-arm64.apk, update.json, SHA256SUMS}
           rm -rf dist /tmp/wenwen_dist
           python3 tooling/release_assets.py \
-            --version "${VER}" \
+            --version "${RELEASE_VER}" \
             --notes /tmp/notes.md \
             --delta-from 0 \
             --out dist
@@ -240,11 +303,11 @@ jobs:
           from pathlib import Path
           p = Path("dist/update.json")
           d = json.loads(p.read_text(encoding="utf-8"))
-          d["assets"]["arm64"]["url"] = "https://github.com/${REPO_SLUG}/releases/download/${TAG}/dsh-go-${VER}-arm64.apk"
+          d["assets"]["arm64"]["url"] = "https://github.com/${REPO_SLUG}/releases/download/${RELEASE_TAG}/dsh-go-${RELEASE_VER}-arm64.apk"
           p.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           PYEOF
 
-          cp "dist/dsh-go-${VER}-arm64.apk" "dist/wenwen-ai-${VER}-arm64.apk"
+          cp "dist/dsh-go-${RELEASE_VER}-arm64.apk" "dist/wenwen-ai-${RELEASE_VER}-arm64.apk"
           (cd dist && sha256sum *.apk > SHA256SUMS)
           mv dist /tmp/wenwen_dist
 
@@ -253,12 +316,14 @@ jobs:
             mv -f /tmp/tawcroot_build.py.bak runtime/tawcroot/build.py
           fi
           rm -rf runtime/out runtime/out-tawcroot app/android/wenwen-release.jks app/android/key.properties
+          mkdir -p brand_assets
+          printf '%s\n' "${UPSTREAM_TAG}" > brand_assets/.upstream_tag
           git add -- app brand_assets docs scripts site tooling runtime NOTICE_DERIVATIVE.md
           git rm -rf --quiet --ignore-unmatch .github/workflows
           git checkout "${PRE_SHA}" -- .github/workflows
           git diff --quiet "${PRE_SHA}" -- .github/workflows
           if ! git diff --cached --quiet; then
-            git commit -m "chore(release): 问问Ai ${TAG}"
+            git commit -m "chore(release): 问问Ai ${RELEASE_TAG}"
           fi
           if ! git push origin HEAD:main; then
             echo "⚠️ main 分支推送遇到远端并发更新，尝试 pull --rebase 后重试（不触碰 workflow）"
@@ -273,11 +338,11 @@ jobs:
           TARGET_SHA=$(git rev-parse HEAD)
 
           # 4) 创建或更新本仓 GitHub Release
-          if gh release view "${TAG}" --repo "${REPO_SLUG}" >/dev/null 2>&1; then
-            gh release upload "${TAG}" /tmp/wenwen_dist/* --clobber --repo "${REPO_SLUG}"
-            gh release edit "${TAG}" --repo "${REPO_SLUG}" -t "问问Ai ${TAG} 全能工作站版" -F /tmp/notes.md
+          if gh release view "${RELEASE_TAG}" --repo "${REPO_SLUG}" >/dev/null 2>&1; then
+            gh release upload "${RELEASE_TAG}" /tmp/wenwen_dist/* --clobber --repo "${REPO_SLUG}"
+            gh release edit "${RELEASE_TAG}" --repo "${REPO_SLUG}" -t "问问Ai ${RELEASE_TAG} 全能工作站版" -F /tmp/notes.md --latest
           else
-            gh release create "${TAG}" /tmp/wenwen_dist/* --repo "${REPO_SLUG}" --target "${TARGET_SHA}" -t "问问Ai ${TAG} 全能工作站版" -F /tmp/notes.md
+            gh release create "${RELEASE_TAG}" /tmp/wenwen_dist/* --repo "${REPO_SLUG}" --target "${TARGET_SHA}" --latest -t "问问Ai ${RELEASE_TAG} 全能工作站版" -F /tmp/notes.md
           fi
 
           # 5) 使用内置 GITHUB_TOKEN 直接同步本仓 gh-pages 分支（update.json + index.html + CNAME）
@@ -300,18 +365,24 @@ jobs:
               html = html.replace("tongwei0715/dsh-Go", "${REPO_SLUG}")
               html = re.sub(
                   r'releases/download/v[0-9.]+/wenwen-ai-[0-9.]+-arm64\.apk',
-                  'releases/download/${TAG}/wenwen-ai-${VER}-arm64.apk',
+                  'releases/download/${RELEASE_TAG}/wenwen-ai-${RELEASE_VER}-arm64.apk',
                   html,
               )
-              html = re.sub(r'wenwen-ai-[0-9.]+-arm64\.apk', 'wenwen-ai-${VER}-arm64.apk', html)
-              html = re.sub(r'id="hero-tagline-ver">\[v[0-9.]+\]', 'id="hero-tagline-ver">[${TAG}]', html)
-              html = re.sub(r'id="hero-dl-full-ver">\s*v[0-9.]+', 'id="hero-dl-full-ver"> ${TAG}', html)
-              html = re.sub(r'下载全能工作站版 v[0-9.]+', '下载全能工作站版 v${VER}', html)
-              html = re.sub(r'Download Full Workstation v[0-9.]+', 'Download Full Workstation v${VER}', html)
+              html = re.sub(
+                  r'releases/download/v[0-9.]+/dsh-go-[0-9.]+-arm64\.apk',
+                  'releases/download/${RELEASE_TAG}/dsh-go-${RELEASE_VER}-arm64.apk',
+                  html,
+              )
+              html = re.sub(r'wenwen-ai-[0-9.]+-arm64\.apk', 'wenwen-ai-${RELEASE_VER}-arm64.apk', html)
+              html = re.sub(r'dsh-go-[0-9.]+-arm64\.apk', 'dsh-go-${RELEASE_VER}-arm64.apk', html)
+              html = re.sub(r'id="hero-tagline-ver">\[v[0-9.]+\]', 'id="hero-tagline-ver">[${RELEASE_TAG}]', html)
+              html = re.sub(r'id="hero-dl-full-ver">\s*v[0-9.]+', 'id="hero-dl-full-ver"> ${RELEASE_TAG}', html)
+              html = re.sub(r'下载全能工作站版 v[0-9.]+', '下载全能工作站版 v${RELEASE_VER}', html)
+              html = re.sub(r'Download Full Workstation v[0-9.]+', 'Download Full Workstation v${RELEASE_VER}', html)
               pub_date = (u_data.get("publishedAt") or "")[:10]
-              badge_txt = f"v${VER} ({pub_date})" if pub_date else "v${VER}"
+              badge_txt = f"v${RELEASE_VER} ({pub_date})" if pub_date else "v${RELEASE_VER}"
               html = re.sub(r'id="version-badge">v[0-9.]+(?:\s*\([0-9-]+\))?', f'id="version-badge">{badge_txt}', html)
-              html = re.sub(r'id="dl-full-tag">v[0-9.]+', 'id="dl-full-tag">v${VER}', html)
+              html = re.sub(r'id="dl-full-tag">v[0-9.]+', 'id="dl-full-tag">v${RELEASE_VER}', html)
               size_mb = f"{u_data['assets']['arm64']['size'] / (1024 * 1024):.1f} MB"
               html = re.sub(r'id="dl-full-size">[0-9.]+ MB · \.apk', f'id="dl-full-size">{size_mb} · .apk', html)
               rel_js = "            // AUTO_RELEASE_INFO_START\n            let RELEASE_INFO = " + json.dumps({
@@ -327,7 +398,7 @@ jobs:
 
           git -C /tmp/wenwen_site add index.html dsh-go/update.json update.json CNAME .nojekyll
           if ! git -C /tmp/wenwen_site diff --cached --quiet; then
-            git -C /tmp/wenwen_site commit -m "chore(site): 自动同步 问问Ai ${TAG} 下载直链、更新日志与 OTA 清单"
+            git -C /tmp/wenwen_site commit -m "chore(site): 自动同步 问问Ai ${RELEASE_TAG} 下载直链、更新日志与 OTA 清单"
             git -C /tmp/wenwen_site push origin gh-pages
             gh api -X POST "repos/${REPO_SLUG}/pages/builds" >/dev/null 2>&1 || true
           fi

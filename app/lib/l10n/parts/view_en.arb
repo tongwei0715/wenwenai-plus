@@ -198,7 +198,7 @@
   "viewGreetingAfternoon": "Good afternoon",
   "viewGreetingEvening": "Good evening",
   "viewGreetingNight": "It’s late",
-  "viewEmptySubtitle": "When in doubt, let Muse handle it for you",
+  "viewEmptySubtitle": "When in doubt, let wenwen handle it for you",
   "viewEmptyStarting": "Starting engine…",
   "viewEmptyConnecting": "Connecting to engine…",
   "viewEmptyDisconnected": "Engine not connected",

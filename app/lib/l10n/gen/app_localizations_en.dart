@@ -4638,7 +4638,7 @@ class L10nEn extends L10n {
   String get chatOpenInDefaultApp => 'Open in default app';
 
   @override
-  String get chatDownloadsFolderHint => 'Downloads/Wenwen.ai folder';
+  String get chatDownloadsFolderHint => 'Downloads/WenWenAi folder';
 
   @override
   String chatSavedToDownloadsPath(String path) {
@@ -10761,7 +10761,7 @@ class L10nEn extends L10n {
   String get featuresExportSaveDownloads => 'Save to Downloads';
 
   @override
-  String get featuresExportDownloadsHint => 'Save in Downloads/Wenwen.ai';
+  String get featuresExportDownloadsHint => 'Save in Downloads/WenWenAi';
 
   @override
   String get featuresExportContents => 'All records and attachments from this chat and its subagents';
@@ -11337,7 +11337,7 @@ class L10nEn extends L10n {
   String get harmonyKwAccent => 'color,colour,accent,palette';
 
   @override
-  String get harmonyKwPets => 'pet,pets,companion,whale';
+  String get harmonyKwPets => 'pet,muse,mascot,companion';
 
   @override
   String get harmonyKwVoice => 'speech recognition,dictation,microphone,mic,voice';
@@ -12044,7 +12044,7 @@ class L10nEn extends L10n {
 
   @override
   String get iosPluginsPermissionLocalThirdParty =>
-      'Runs with Wenwen.ai\'s permissions: can read/write files, run commands, and read API keys outside the sandbox.\n\nThird-party; not reviewed by DSH.';
+      'Runs with Wenwen.ai\'s permissions: can read/write files, run commands, and read API keys outside the sandbox.\n\nThird-party; not reviewed by Wenwen.ai.';
 
   @override
   String get iosPluginsPermissionLocalTrusted =>
@@ -13853,7 +13853,7 @@ class L10nEn extends L10n {
   String get phoneDiagnosticsSave => 'Save to Downloads';
 
   @override
-  String get phoneDiagnosticsSaveHint => 'Save in Downloads/Wenwen.ai';
+  String get phoneDiagnosticsSaveHint => 'Save in Downloads/WenWenAi';
 
   @override
   String get phoneDiagnosticsNote =>
@@ -13996,7 +13996,7 @@ class L10nEn extends L10n {
   String get phoneEngineError => 'Something went wrong';
 
   @override
-  String get phoneEngineRuntimeCorrupt => 'The bundled runtime is damaged. Reinstall DSH.';
+  String get phoneEngineRuntimeCorrupt => 'The bundled runtime is damaged. Reinstall Wenwen.ai.';
 
   @override
   String get phoneEngineExited => 'The engine quit unexpectedly';
@@ -14005,10 +14005,10 @@ class L10nEn extends L10n {
   String get phoneEngineRuntimeMissing => 'The runtime isn’t installed yet';
 
   @override
-  String get phoneEngineSafeUnsupported => 'This runtime doesn’t support Safe mode. Update DSH.';
+  String get phoneEngineSafeUnsupported => 'This runtime doesn’t support Safe mode. Update Wenwen.ai.';
 
   @override
-  String get phoneEngineRuntimeIncomplete => 'The bundled runtime is incomplete. Reinstall DSH.';
+  String get phoneEngineRuntimeIncomplete => 'The bundled runtime is incomplete. Reinstall Wenwen.ai.';
 
   @override
   String get phoneLogEmpty => 'No logs yet';
@@ -14718,7 +14718,7 @@ class L10nEn extends L10n {
   String get phoneRestrictedOpenInfoStep => 'Return here and tap “Open app info”.';
 
   @override
-  String get phoneRestrictedBackAccessibility => 'Return to “Accessibility” and turn on DSH.';
+  String get phoneRestrictedBackAccessibility => 'Return to “Accessibility” and turn on Wenwen.ai.';
 
   @override
   String get phoneRestrictedMenuStep =>
@@ -15533,7 +15533,7 @@ class L10nEn extends L10n {
   String get phoneSelfCheckSaving => 'Saving…';
 
   @override
-  String get phoneSelfCheckSaved => 'Report saved to Downloads/Wenwen.ai';
+  String get phoneSelfCheckSaved => 'Report saved to Downloads/WenWenAi';
 
   @override
   String get phoneSelfCheckSaveFailed => 'Could not save the report.';
@@ -18066,7 +18066,7 @@ class L10nEn extends L10n {
 
   @override
   String get pluginsPermissionLocalThirdParty =>
-      'Runs with Wenwen.ai’s permissions outside the workspace sandbox: can read/write files, run commands, and access API keys and granted phone storage.\nThird-party plugin — not reviewed by DSH.';
+      'Runs with Wenwen.ai’s permissions outside the workspace sandbox: can read/write files, run commands, and access API keys and granted phone storage.\nThird-party plugin — not reviewed by Wenwen.ai.';
 
   @override
   String get pluginsPermissionLocalTrusted =>
@@ -18074,7 +18074,7 @@ class L10nEn extends L10n {
 
   @override
   String get pluginsPermissionRemoteThirdParty =>
-      'Runs with Wenwen.ai’s permissions outside the workspace sandbox: can read/write files, run commands, and access API keys.\nThird-party plugin — not reviewed by DSH.';
+      'Runs with Wenwen.ai’s permissions outside the workspace sandbox: can read/write files, run commands, and access API keys.\nThird-party plugin — not reviewed by Wenwen.ai.';
 
   @override
   String get pluginsPermissionRemoteTrusted =>
@@ -18815,11 +18815,11 @@ class L10nEn extends L10n {
 
   @override
   String get remoteManagedHelp =>
-      'Starts or reuses app-managed DSH. Never auto-replaces a live instance that can’t be reused.';
+      'Starts or reuses app-managed Wenwen.ai. Never auto-replaces a live instance that can’t be reused.';
 
   @override
   String get remoteAttachOnlyHelp =>
-      'Forwards to a fixed port on remote 127.0.0.1 only—never starts, stops, or restarts DSH.';
+      'Forwards to a fixed port on remote 127.0.0.1 only—never starts, stops, or restarts Wenwen.ai.';
 
   @override
   String get remoteDshPort => 'Remote Wenwen.ai port';
@@ -28757,7 +28757,7 @@ class L10nEn extends L10n {
 
   @override
   String get updateExportApkMessage =>
-      'Copies the verified package to Downloads/Wenwen.ai so you can re-sign and install it (e.g., with MT Manager).\n\nNote: self-signed builds won\'t match our official signature, so future in-app updates will always fail with a signature mismatch and need manual re-signing.\n\nIf the system just blocks installs (e.g., Xiaomi), try Shizuku or on-device ADB under “Installation route” first—no re-signing needed.';
+      'Copies the verified package to Downloads/WenWenAi so you can re-sign and install it (e.g., with MT Manager).\n\nNote: self-signed builds won\'t match our official signature, so future in-app updates will always fail with a signature mismatch and need manual re-signing.\n\nIf the system just blocks installs (e.g., Xiaomi), try Shizuku or on-device ADB under “Installation route” first—no re-signing needed.';
 
   @override
   String updateExportApkDone(String path) {
@@ -29620,7 +29620,7 @@ class L10nEn extends L10n {
   String get viewGreetingNight => 'It’s late';
 
   @override
-  String get viewEmptySubtitle => 'When in doubt, let Muse handle it for you';
+  String get viewEmptySubtitle => 'When in doubt, let wenwen handle it for you';
 
   @override
   String get viewEmptyStarting => 'Starting engine…';

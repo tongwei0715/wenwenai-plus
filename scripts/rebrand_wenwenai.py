@@ -4,6 +4,7 @@
 问问Ai (wenwenai.cn) — 针对 ccch1mneyyy/dsh-Go 的全方位品牌重塑、方案 C 四款高定图标与全量深度优化脚本
 """
 import argparse
+import io
 import json
 import os
 import re
@@ -12,39 +13,60 @@ import subprocess
 from pathlib import Path
 from PIL import Image, ImageDraw
 
-# Android 13+ 主题图标矢量层 (方案 C：左上带横线提问气泡 + 右下带问号解答气泡)
-MONOCHROME_XML = """<?xml version="1.0" encoding="utf-8"?>
+# Android 13+ 主题图标与状态栏通知矢量层 (方案 C：负形镂空双气泡 + 3.5 间隙)
+_MONO_LEFT_BUBBLE_PATH = (
+    "M24,37C24,29.82 29.82,24 37,24H61C68.18,24 74,29.82 74,37V39.5H59"
+    "C49.89,39.5 42.5,46.89 42.5,56V62H37L26.5,70C25.2,71 24,70 24,68.4V37Z "
+    "M34.5,32.3H57.5A2.2,2.2 0 1,1 57.5,36.7H34.5A2.2,2.2 0 1,1 34.5,32.3Z "
+    "M34.5,42.8H43A2.2,2.2 0 1,1 43,47.2H34.5A2.2,2.2 0 1,1 34.5,42.8Z"
+)
+_MONO_RIGHT_BUBBLE_PATH = (
+    "M46,56C46,48.82 51.82,43 59,43H83C90.18,43 96,48.82 96,56V70"
+    "C96,77.18 90.18,83 83,83H82L91,91.5C92.2,92.6 90.5,94.2 89,93.4L74,83H59"
+    "C51.82,83 46,77.18 46,70V56Z "
+    "M67,57.5A2.5,2.5 0 0,1 62,57.5C62,48.2 80,48.2 80,58.5C80,64.8 73.5,65 73.5,68.5"
+    "A2.5,2.5 0 0,1 68.5,68.5C68.5,62.2 75,61.8 75,58.5C75,54.8 67,54.8 67,57.5Z "
+    "M71,72.6A3.2,3.2 0 1,1 71,79A3.2,3.2 0 1,1 71,72.6Z"
+)
+
+MONOCHROME_XML = f"""<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="120"
     android:viewportHeight="120">
-    <group android:translateX="15.6" android:translateY="15.6" android:scaleX="0.74" android:scaleY="0.74">
-        <path android:fillColor="#FFFFFFFF" android:pathData="M24,37C24,29.82 29.82,24 37,24H61C68.18,24 74,29.82 74,37V49C74,56.18 68.18,62 61,62H37L26.5,70C25.2,71 24,70 24,68.4V37Z"/>
-        <path android:fillColor="#CCFFFFFF" android:pathData="M46,56C46,48.82 51.82,43 59,43H83C90.18,43 96,48.82 96,56V70C96,77.18 90.18,83 83,83H82L91,91.5C92.2,92.6 90.5,94.2 89,93.4L74,83H59C51.82,83 46,77.18 46,70V56Z"/>
+    <group android:translateX="10.8" android:translateY="10.8" android:scaleX="0.82" android:scaleY="0.82">
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="{_MONO_LEFT_BUBBLE_PATH}"/>
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="{_MONO_RIGHT_BUBBLE_PATH}"/>
     </group>
 </vector>
 """
 
-IC_STAT_XML = """<?xml version="1.0" encoding="utf-8"?>
+IC_STAT_XML = f"""<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
-    android:viewportWidth="120"
-    android:viewportHeight="120">
-    <path android:fillColor="#FFFFFFFF" android:pathData="M24,37C24,29.82 29.82,24 37,24H61C68.18,24 74,29.82 74,37V49C74,56.18 68.18,62 61,62H37L26.5,70C25.2,71 24,70 24,68.4V37Z"/>
-    <path android:fillColor="#CCFFFFFF" android:pathData="M46,56C46,48.82 51.82,43 59,43H83C90.18,43 96,48.82 96,56V70C96,77.18 90.18,83 83,83H82L91,91.5C92.2,92.6 90.5,94.2 89,93.4L74,83H59C51.82,83 46,77.18 46,70V56Z"/>
+    android:viewportWidth="84"
+    android:viewportHeight="84">
+    <group android:translateX="-18" android:translateY="-17">
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="{_MONO_LEFT_BUBBLE_PATH}"/>
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="{_MONO_RIGHT_BUBBLE_PATH}"/>
+    </group>
 </vector>
+"""
+
+WENWEN_MONO_SVG = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <path fill="#FFFFFF" fill-rule="evenodd" d="{_MONO_LEFT_BUBBLE_PATH}"/>
+  <path fill="#FFFFFF" fill-rule="evenodd" d="{_MONO_RIGHT_BUBBLE_PATH}"/>
+</svg>
 """
 
 # Flutter 内部 BrandMark 绘制器（方案 C：一问一答·对称叙事版，1:1 比例）
 BRAND_MARK_DART = """import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 
 import '../../state/app_info.dart';
 import '../theme/theme.dart';
-import 'brand_glyph.g.dart';
 
 /// 问问Ai (wenwenai.cn) 方案 C 品牌图标组件（一问一答·对称叙事版，1:1 比例）。
 class BrandMark extends StatelessWidget {
@@ -121,6 +143,14 @@ class _BrandPainter extends CustomPainter {
     final Paint pRight = Paint()
       ..color = style == _Style.mono ? color!.withValues(alpha: 0.92) : const Color(0xFFFFFFFF);
 
+    if (style != _Style.mono) {
+      canvas
+        ..save()
+        ..translate(60, 60)
+        ..scale(1.23)
+        ..translate(-60, -60);
+    }
+
     // 1. 左上暖阳金提问气泡 + 圆润尾巴
     canvas.drawRRect(
       RRect.fromRectAndRadius(const Rect.fromLTWH(24, 24, 50, 38), const Radius.circular(13)),
@@ -173,6 +203,10 @@ class _BrandPainter extends CustomPainter {
         ..color = style == _Style.mono ? const Color(0xFFFFFFFF) : const Color(0xFF2F5BFF)
         ..blendMode = style == _Style.mono ? BlendMode.dstOut : BlendMode.srcOver,
     );
+
+    if (style != _Style.mono) {
+      canvas.restore();
+    }
 
     if (style == _Style.mono) {
       canvas.restore();
@@ -435,7 +469,7 @@ class AboutPage extends ConsumerWidget {
             const AppUpdateTiles(),
             SettingsTile(
               key: const ValueKey('about-official-website'),
-              title: '官方网站',
+              title: l10n.hubAboutAuthor,
               subtitle: 'https://wenwenai.cn',
               trailing: Icon(AppIcons.openExternal, size: 18, color: colors.textTertiary),
               onTap: () => unawaited(_openOfficialSite(context, ref)),
@@ -590,24 +624,24 @@ ICON_VARIANTS = {
         "q_mark": (47, 91, 255, 255),
     },
     "_night": {
-        "bg1": (23, 35, 68),
-        "bg2": (10, 15, 32),
+        "bg1": (44, 61, 108),
+        "bg2": (12, 18, 45),
         "left_bubble": (255, 204, 64, 255),
         "left_line": (15, 23, 42, 255),
         "right_bubble": (232, 240, 255, 255),
         "q_mark": (47, 91, 255, 255),
     },
     "_frost": {
-        "bg1": (250, 252, 255),
-        "bg2": (219, 230, 250),
+        "bg1": (252, 253, 255),
+        "bg2": (221, 229, 248),
         "left_bubble": (47, 91, 255, 255),
         "left_line": (255, 255, 255, 255),
         "right_bubble": (255, 204, 64, 255),
         "q_mark": (20, 33, 61, 255),
     },
     "_ink": {
-        "bg1": (39, 41, 48),
-        "bg2": (14, 15, 19),
+        "bg1": (41, 43, 48),
+        "bg2": (13, 14, 17),
         "left_bubble": (255, 204, 64, 255),
         "left_line": (18, 19, 24, 255),
         "right_bubble": (245, 247, 251, 255),
@@ -634,6 +668,29 @@ def _make_diagonal_gradient(w: int, c1_rgb: tuple[int, int, int], c2_rgb: tuple[
     return bg
 
 
+def _save_if_pixels_differ(img: Image.Image, dst: Path, **kwargs) -> None:
+    """仅当像素或尺寸实际变化时才写盘，避免 optimize=True 对未变更桌宠/鲸鱼 PNG 产生重编码噪声。"""
+    if dst.is_file():
+        try:
+            with Image.open(dst) as old:
+                if old.size == img.size:
+                    old_bytes = old.convert(img.mode).tobytes()
+                    if dst.suffix.lower() == ".webp":
+                        buf = io.BytesIO()
+                        img.save(buf, **kwargs)
+                        buf.seek(0)
+                        with Image.open(buf) as encoded:
+                            if old_bytes == encoded.convert(img.mode).tobytes():
+                                return
+                        dst.write_bytes(buf.getvalue())
+                        return
+                    if old_bytes == img.tobytes():
+                        return
+        except Exception:
+            pass
+    img.save(dst, **kwargs)
+
+
 def render_gradient_bg(size: int, variant: str = "") -> Image.Image:
     """生成无透明通道的满铺纯渐变背景（供鸿蒙分层图标 background 层使用）。"""
     pal = ICON_VARIANTS.get(variant, ICON_VARIANTS[""])
@@ -651,14 +708,14 @@ def render_scheme_c(
     pal = ICON_VARIANTS.get(variant, ICON_VARIANTS[""])
     SS = 4 if size <= 540 else 2
     W = size * SS
-    if not with_bg:
-        scale = (W * 0.72) / 120.0
-        ox = (W - 120.0 * scale) / 2.0
-        oy = (W - 120.0 * scale) / 2.0
-    else:
-        scale = W / 120.0
-        ox = 0.0
-        oy = 0.0
+    # Adaptive 前景层（108dp 全画布，系统裁剪中央 72dp=2/3 可视区）：
+    # 120 网格按 0.82 居中映射 → 双气泡占 108dp 全画布 49.2%（占 72dp 可视区 73.8%、66dp 安全圆 ~80%），圆形遮罩零裁边；
+    # 带底板图标（legacy / iOS / OHOS）整图即可视区，双气泡按 0.82 * (108/72) = 1.23 同比例居中放大，四态视觉严格一致。
+    bg_scale = W / 120.0
+    fg_ratio = 0.82 if not with_bg else 1.23
+    scale = (W * fg_ratio) / 120.0
+    ox = (W - 120.0 * scale) / 2.0
+    oy = (W - 120.0 * scale) / 2.0
 
     def tx(x): return ox + x * scale
     def ty(y): return oy + y * scale
@@ -678,7 +735,7 @@ def render_scheme_c(
             if circle_mask:
                 mdraw.ellipse([0, 0, W - 1, W - 1], fill=255)
             else:
-                mdraw.rounded_rectangle([0, 0, W - 1, W - 1], radius=int(round(tr(26))), fill=255)
+                mdraw.rounded_rectangle([0, 0, W - 1, W - 1], radius=int(round(bg_scale * 28)), fill=255)
             img.paste(bg, (0, 0), mask)
         draw = ImageDraw.Draw(img)
 
@@ -721,14 +778,16 @@ WENWEN_TILE_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 12
     </linearGradient>
   </defs>
   <rect width="120" height="120" rx="28" fill="url(#ww-bg)"/>
-  <rect x="24" y="24" width="50" height="38" rx="13" fill="url(#ww-gd)"/>
-  <path d="M24 50 L39 61 L25.5 70 Z" fill="url(#ww-gd)"/>
-  <line x1="36" y1="39" x2="60" y2="39" stroke="#14213D" stroke-width="4.5" stroke-linecap="round"/>
-  <line x1="36" y1="48.5" x2="50" y2="48.5" stroke="#14213D" stroke-width="4.5" stroke-linecap="round"/>
-  <rect x="46" y="43" width="50" height="40" rx="13" fill="#FFFFFF"/>
-  <path d="M74 82 L85 82 L90.5 92.5 Z" fill="#FFFFFF"/>
-  <path d="M64.5 57.5 C64.5 51.5 77.5 51.5 77.5 58.5 C77.5 63.2 71 63.5 71 68.5" fill="none" stroke="#2F5BFF" stroke-width="5" stroke-linecap="round"/>
-  <circle cx="71" cy="75.8" r="3.1" fill="#2F5BFF"/>
+  <g transform="translate(60 60) scale(1.23) translate(-60 -60)">
+    <rect x="24" y="24" width="50" height="38" rx="13" fill="url(#ww-gd)"/>
+    <path d="M24 50 L39 61 L25.5 70 Z" fill="url(#ww-gd)"/>
+    <line x1="36" y1="39" x2="60" y2="39" stroke="#14213D" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="36" y1="48.5" x2="50" y2="48.5" stroke="#14213D" stroke-width="4.5" stroke-linecap="round"/>
+    <rect x="46" y="43" width="50" height="40" rx="13" fill="#FFFFFF"/>
+    <path d="M74 82 L85 82 L90.5 92.5 Z" fill="#FFFFFF"/>
+    <path d="M64.5 57.5 C64.5 51.5 77.5 51.5 77.5 58.5 C77.5 63.2 71 63.5 71 68.5" fill="none" stroke="#2F5BFF" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="71" cy="75.8" r="3.1" fill="#2F5BFF"/>
+  </g>
 </svg>
 """
 
@@ -823,7 +882,7 @@ def rebuild_pet_pack_sheets(pack_dir: Path, muse_bank: dict[str, list[Image.Imag
                 cell = render_muse_cell(frame_img, fw, fh)
                 new_sheet.alpha_composite(cell, (c * fw, r * fh))
                 idx += 1
-        new_sheet.save(sheet_path, format="PNG", optimize=True)
+        _save_if_pixels_differ(new_sheet, sheet_path, format="PNG", optimize=True)
         count += 1
     return count
 
@@ -904,7 +963,7 @@ def rebuild_whale_and_widgets(repo_root: Path, muse_bank: dict[str, list[Image.I
                     cell = render_muse_cell(seq[idx % len(seq)], fw, fh)
                     sheet.alpha_composite(cell, (c * fw, r * fh))
                     idx += 1
-            sheet.save(img_path, format="PNG", optimize=True)
+            _save_if_pixels_differ(sheet, img_path, format="PNG", optimize=True)
 
     wt_dart = repo_root / "app" / "lib" / "ui" / "chat" / "widgets" / "whale_tail.dart"
     if wt_dart.is_file():
@@ -916,6 +975,7 @@ def rebuild_whale_and_widgets(repo_root: Path, muse_bank: dict[str, list[Image.I
             wtxt,
         )
         wtxt = wtxt.replace("..blendMode = i == 0 ? BlendMode.srcOver : BlendMode.plus", "..blendMode = BlendMode.srcOver")
+        wtxt = wtxt.replace("for (final (i, (image, src, weight)) in draws.indexed) {", "for (final (image, src, weight) in draws) {")
         wtxt = re.sub(
             r"\.\.(?:colorFilter|color)\s*=[^\n]+",
             "..color = Color.fromRGBO(255, 255, 255, weight.clamp(0.0, 1.0)),",
@@ -944,7 +1004,7 @@ def rebuild_whale_and_widgets(repo_root: Path, muse_bank: dict[str, list[Image.I
 
     star_webp = repo_root / "app" / "assets" / "star" / "star_whale.webp"
     if star_webp.is_file():
-        render_muse_cell(muse_bank["happy"][2], 240, 240).save(star_webp, format="WEBP", lossless=True)
+        _save_if_pixels_differ(render_muse_cell(muse_bank["happy"][2], 240, 240), star_webp, format="WEBP", lossless=True)
 
     nodpi = repo_root / "app" / "android" / "app" / "src" / "main" / "res" / "drawable-nodpi"
     mapping = {
@@ -955,7 +1015,7 @@ def rebuild_whale_and_widgets(repo_root: Path, muse_bank: dict[str, list[Image.I
     for dst_name, frame_img in mapping.items():
         dst = nodpi / dst_name
         if dst.is_file():
-            render_muse_cell(frame_img, 240, 240).save(dst, format="PNG", optimize=True)
+            _save_if_pixels_differ(render_muse_cell(frame_img, 240, 240), dst, format="PNG", optimize=True)
 
 
 def replace_android_icons(repo_root: Path) -> None:
@@ -976,24 +1036,48 @@ def replace_android_icons(repo_root: Path) -> None:
             ic_main = render_scheme_c(launcher_px, with_bg=True, circle_mask=False, variant=variant)
             ic_round = render_scheme_c(launcher_px, with_bg=True, circle_mask=True, variant=variant)
             ic_fg = render_scheme_c(fg_px, with_bg=False, variant=variant)
-            ic_main.save(ddir / f"ic_launcher{variant}.png", format="PNG", optimize=True)
-            ic_round.save(ddir / f"ic_launcher{variant}_round.png", format="PNG", optimize=True)
-            ic_fg.save(ddir / f"ic_launcher{variant}_foreground.png", format="PNG", optimize=True)
+            _save_if_pixels_differ(ic_main, ddir / f"ic_launcher{variant}.png", format="PNG", optimize=True)
+            _save_if_pixels_differ(ic_round, ddir / f"ic_launcher{variant}_round.png", format="PNG", optimize=True)
+            _save_if_pixels_differ(ic_fg, ddir / f"ic_launcher{variant}_foreground.png", format="PNG", optimize=True)
 
     drawable_dir = res_dir / "drawable"
-    for bg_name, color in [
-        ("ic_launcher_background.xml", "#2F5BFF"),
-        ("ic_launcher_night_background.xml", "#141E3C"),
-        ("ic_launcher_frost_background.xml", "#EEF4FF"),
-        ("ic_launcher_ink_background.xml", "#16171C"),
+    for bg_name, variant in [
+        ("ic_launcher_background.xml", ""),
+        ("ic_launcher_night_background.xml", "_night"),
+        ("ic_launcher_frost_background.xml", "_frost"),
+        ("ic_launcher_ink_background.xml", "_ink"),
     ]:
+        pal = ICON_VARIANTS[variant]
+        c1, c2 = pal["bg1"], pal["bg2"]
+        hex1 = f"#FF{c1[0]:02X}{c1[1]:02X}{c1[2]:02X}"
+        hex2 = f"#FF{c2[0]:02X}{c2[1]:02X}{c2[2]:02X}"
         bg_file = drawable_dir / bg_name
         if bg_file.is_file():
+            # 与 AppIconArt.start/end 及 app_icon_picker_test.dart「background gradients」契约一致：
+            # 108 网格、同一对角线、8 位十六进制 ARGB 双色渐变。底板不再是纯色方砖，
+            # 系统再套遮罩时只有「一层底色 + 双气泡」，无双叠。
             bg_file.write_text(
-                f'<?xml version="1.0" encoding="utf-8"?>\n'
-                f'<shape xmlns:android="http://schemas.android.com/apk/res/android">\n'
-                f'    <solid android:color="{color}" />\n'
-                f'</shape>\n',
+                '<?xml version="1.0" encoding="utf-8"?>\n'
+                '<vector xmlns:android="http://schemas.android.com/apk/res/android"\n'
+                '    xmlns:aapt="http://schemas.android.com/aapt"\n'
+                '    android:width="108dp"\n'
+                '    android:height="108dp"\n'
+                '    android:viewportWidth="108"\n'
+                '    android:viewportHeight="108">\n'
+                '    <path android:pathData="M0,0h108v108h-108z">\n'
+                '        <aapt:attr name="android:fillColor">\n'
+                '            <gradient\n'
+                '                android:type="linear"\n'
+                '                android:startX="7.57"\n'
+                '                android:startY="-5.87"\n'
+                '                android:endX="100.43"\n'
+                '                android:endY="113.87">\n'
+                f'                <item android:offset="0" android:color="{hex1}" />\n'
+                f'                <item android:offset="1" android:color="{hex2}" />\n'
+                '            </gradient>\n'
+                '        </aapt:attr>\n'
+                '    </path>\n'
+                '</vector>\n',
                 encoding="utf-8",
             )
     (drawable_dir / "ic_launcher_monochrome.xml").write_text(MONOCHROME_XML, encoding="utf-8")
@@ -1100,6 +1184,7 @@ class WhalePainter extends CustomPainter {
   static const _finalTileSide = 112.0;
   static const _lockupRise = 26.0;
   static const _wordmarkBaseline = _cy + 64.0;
+  static const _bubbleVisScale = 1.23;
 
   // ── 120×120 方案 C 标准矢量轮廓（与 brand_mark.dart / wenwen-icon.svg 1:1 对齐） ──
 
@@ -1304,17 +1389,21 @@ class WhalePainter extends CustomPainter {
 
   void _paintLogoChoreography(Canvas canvas, Offset center, double t, double coverSide, double tileSide) {
     final icon = scene.icon;
-    // 首帧交接：若系统传了启动图标位图，0–160ms 100% 像素级原位承接，160–410ms 丝滑过渡至矢量双气泡 Logo；
-    // 若系统无图标（Android 8–12 / iOS / 设置页预览），0–220ms 柔和淡入矢量 Logo。
-    final iconFade = icon != null ? (1.0 - Curves.easeInOutCubic.transform(_span(t, 160, 410))) : 0.0;
+    final crouch = t < 175 ? math.sin(math.pi * (t / 175)) : 0.0;
+    final handScale = 1.0 - 0.036 * crouch;
+    final handCoverSide = coverSide * handScale;
+
+    // 首帧交接（60–220ms）：系统图标位图淡出，底部以 100% 不透明同圆心、同直径、同气泡比例（1.23）矢量圆承接，
+    // 彻底消除半透明透底与 t=0.25s 双气泡大小重影；220ms 位图完全退场后，220–430ms 单一纯矢量平滑缩小并形变圆角（60 → 28）。
+    final iconFade = icon != null ? (1.0 - Curves.easeInOutCubic.transform(_span(t, 60, 220))) : 0.0;
     final vectorAppear = icon != null
-        ? Curves.easeInOutCubic.transform(_span(t, 140, 370))
+        ? _clamp01((t - 50) / 20)
         : Curves.easeInOutCubic.transform(_span(t, 0, 210));
 
     if (vectorAppear > 0.004) {
-      // 交接期（140–430ms）从系统图标尺寸平滑收敛至舞台标准尺寸
-      final handOverMorph = icon != null ? (1.0 - Curves.easeInOutCubic.transform(_span(t, 140, 430))) : 0.0;
-      final effectiveSide = _lerp(tileSide, coverSide * 0.88, handOverMorph);
+      final handOverMorph = icon != null ? Curves.easeInOutCubic.transform(_span(t, 220, 430)) : 1.0;
+      final effectiveSide = icon != null ? _lerp(handCoverSide, tileSide, handOverMorph) : tileSide;
+      final tileRadius = icon != null ? _lerp(60.0, 28.0, handOverMorph) : 28.0;
       final unit = effectiveSide / 120.0;
 
       // 圆角蓝底透明度：430–730ms 解构消融为流光波纹，1260–1820ms 凝聚重现
@@ -1338,12 +1427,18 @@ class WhalePainter extends CustomPainter {
           ..translate(60, 60)
           ..scale(tileScale)
           ..translate(-60, -60);
-        _paintBlueTile(canvas, t, tileAlpha);
+        _paintBlueTile(canvas, t, tileAlpha, tileRadius, handOverMorph);
         canvas.restore();
       }
 
-      // 2b. 计算双气泡 430–1900ms 的 360° 对称环绕回旋与重聚物理轨迹
+      // 2b. 计算双气泡 430–1900ms 的 360° 对称环绕回旋与重聚物理轨迹（居中按 1.23 同步可视比例）
       final (goldOffset, whiteOffset, bubbleTilt, bubbleScale, orbitTrailAlpha) = _bubbleDance(t);
+
+      canvas
+        ..save()
+        ..translate(60, 60)
+        ..scale(_bubbleVisScale)
+        ..translate(-60, -60);
 
       // 环绕阶段尾迹微光弧
       if (orbitTrailAlpha > 0.01) {
@@ -1380,10 +1475,12 @@ class WhalePainter extends CustomPainter {
       }
 
       // 2c. 绘制左上暖阳金提问气泡 + 两条 #14213D 提问横线
-      _paintGoldBubble(canvas, t, vectorAppear, goldOffset, bubbleTilt, bubbleScale);
+      _paintGoldBubble(canvas, t, vectorAppear, goldOffset, bubbleTilt, bubbleScale, handOverMorph);
 
       // 2d. 绘制右下纯白解答气泡 + #2F5BFF 问号流光描边
-      _paintWhiteBubble(canvas, t, vectorAppear, whiteOffset, -bubbleTilt, bubbleScale);
+      _paintWhiteBubble(canvas, t, vectorAppear, whiteOffset, -bubbleTilt, bubbleScale, handOverMorph);
+
+      canvas.restore();
 
       // 2e. 绘制右上深海蓝 #14213D 胶囊 `ai` 小标（1960–2260ms 卡点点亮，定格保留）
       _paintAiPillBadge(canvas, t, vectorAppear);
@@ -1396,8 +1493,7 @@ class WhalePainter extends CustomPainter {
 
     // 首帧系统图标置顶叠化（t=0 时 100% 原样覆盖在 cover 方框内，零跳变）
     if (icon != null && iconFade > 0.004) {
-      final handScale = 1.0 - 0.036 * (t < 175 ? math.sin(math.pi * (t / 175)) : 0.0);
-      final side = coverSide * handScale * _lerp(0.90, 1.0, iconFade);
+      final side = handCoverSide;
       canvas.drawImageRect(
         icon,
         Rect.fromLTWH(0, 0, icon.width.toDouble(), icon.height.toDouble()),
@@ -1450,18 +1546,21 @@ class WhalePainter extends CustomPainter {
     return (push, -push, 0.025 * kiss, 1.0 + 0.024 * kiss, 0.0);
   }
 
-  void _paintBlueTile(Canvas canvas, double t, double alpha) {
+  void _paintBlueTile(Canvas canvas, double t, double alpha, double radius, double morph) {
+    final tile = RRect.fromRectAndRadius(const Rect.fromLTWH(0, 0, 120, 120), Radius.circular(radius));
     // 柔和底部投影
-    canvas.drawRRect(
-      _tileRRect.shift(const Offset(0, 5.5)),
-      Paint()
-        ..color = _c.tileShadow.withValues(alpha: _c.tileShadow.a * alpha)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8.5),
-    );
+    if (morph > 0.01) {
+      canvas.drawRRect(
+        tile.shift(const Offset(0, 5.5)),
+        Paint()
+          ..color = _c.tileShadow.withValues(alpha: _c.tileShadow.a * alpha * morph)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8.5),
+      );
+    }
 
-    // 经典问问蓝圆角底（#3B66FF → #2F5BFF → #1E40AF）
+    // 经典问问蓝圆角底（浅色与深色模式均与默认 mist 图标 #3B66FF→#1E40AF 保持一致）
     canvas.drawRRect(
-      _tileRRect,
+      tile,
       Paint()
         ..shader = ui.Gradient.linear(
           const Offset(0, 0),
@@ -1476,26 +1575,28 @@ class WhalePainter extends CustomPainter {
     );
 
     // 细腻内高光描边（深色底上提升轮廓精致感）
-    canvas.drawRRect(
-      _tileRRect.deflate(0.6),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.1
-        ..shader = ui.Gradient.linear(
-          const Offset(0, 0),
-          const Offset(120, 120),
-          [
-            Colors.white.withValues(alpha: (_c.darkMode ? 0.30 : 0.22) * alpha),
-            Colors.white.withValues(alpha: 0.04 * alpha),
-          ],
-        ),
-    );
+    if (morph > 0.01) {
+      canvas.drawRRect(
+        tile.deflate(0.6),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.1
+          ..shader = ui.Gradient.linear(
+            const Offset(0, 0),
+            const Offset(120, 120),
+            [
+              Colors.white.withValues(alpha: (_c.darkMode ? 0.30 : 0.22) * alpha * morph),
+              Colors.white.withValues(alpha: 0.04 * alpha * morph),
+            ],
+          ),
+      );
+    }
 
     // 1860–2260ms 重聚完成瞬间的流光外框呼吸
     final sealGlow = math.sin(math.pi * _span(t, 1840, 2280));
     if (sealGlow > 0.01) {
       canvas.drawRRect(
-        _tileRRect.inflate(1.2),
+        tile.inflate(1.2),
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2.4
@@ -1511,6 +1612,7 @@ class WhalePainter extends CustomPainter {
     Offset offset,
     double tilt,
     double scale,
+    double shadowMorph,
   ) {
     const pivot = Offset(49, 43);
     canvas
@@ -1521,12 +1623,14 @@ class WhalePainter extends CustomPainter {
       ..translate(-pivot.dx, -pivot.dy);
 
     // 气泡柔和投影
-    canvas.drawPath(
-      _goldBubblePath.shift(const Offset(0, 2.4)),
-      Paint()
-        ..color = Color.fromRGBO(12, 24, 68, 0.18 * masterAlpha)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3.2),
-    );
+    if (shadowMorph > 0.01) {
+      canvas.drawPath(
+        _goldBubblePath.shift(const Offset(0, 2.4)),
+        Paint()
+          ..color = Color.fromRGBO(12, 24, 68, 0.18 * masterAlpha * shadowMorph)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3.2),
+      );
+    }
 
     // 暖阳金渐变主体（#FFD859 → #FFC93C → #F5B118）
     canvas.drawPath(
@@ -1581,6 +1685,7 @@ class WhalePainter extends CustomPainter {
     Offset offset,
     double tilt,
     double scale,
+    double shadowMorph,
   ) {
     const pivot = Offset(71, 63);
     canvas
@@ -1591,12 +1696,14 @@ class WhalePainter extends CustomPainter {
       ..translate(-pivot.dx, -pivot.dy);
 
     // 解答气泡叠在金色气泡之上的立体层间阴影
-    canvas.drawPath(
-      _whiteBubblePath.shift(const Offset(0, 3.0)),
-      Paint()
-        ..color = Color.fromRGBO(10, 22, 66, 0.22 * masterAlpha)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4.2),
-    );
+    if (shadowMorph > 0.01) {
+      canvas.drawPath(
+        _whiteBubblePath.shift(const Offset(0, 3.0)),
+        Paint()
+          ..color = Color.fromRGBO(10, 22, 66, 0.22 * masterAlpha * shadowMorph)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4.2),
+      );
+    }
 
     canvas.drawPath(
       _whiteBubblePath,
@@ -1715,7 +1822,7 @@ class WhalePainter extends CustomPainter {
     if (raw <= 0) return;
     final pop = Curves.easeOutBack.transform(raw);
     final alpha = masterAlpha * _clamp01(raw * 2.4);
-    const pillCenter = Offset(89.8, 26.2);
+    const pillCenter = Offset(92.0, 25.0);
     final pill = RRect.fromRectAndRadius(
       Rect.fromCenter(center: pillCenter, width: 24.4, height: 14.4),
       const Radius.circular(7.2),
@@ -1747,20 +1854,20 @@ class WhalePainter extends CustomPainter {
 
     // 字母 'a'：圆肚 + 右竖笔
     canvas
-      ..drawCircle(const Offset(86.6, 27.1), 2.25, glyphPaint)
-      ..drawLine(const Offset(88.85, 24.9), const Offset(88.85, 29.4), glyphPaint);
+      ..drawCircle(const Offset(88.8, 25.9), 2.25, glyphPaint)
+      ..drawLine(const Offset(91.05, 23.7), const Offset(91.05, 28.2), glyphPaint);
 
     // 字母 'i'：竖笔 + 暖阳金圆点
     canvas
-      ..drawLine(const Offset(93.2, 25.4), const Offset(93.2, 29.4), glyphPaint)
-      ..drawCircle(const Offset(93.2, 22.8), 1.15, Paint()..color = _c.goldTop.withValues(alpha: alpha));
+      ..drawLine(const Offset(95.4, 24.2), const Offset(95.4, 28.2), glyphPaint)
+      ..drawCircle(const Offset(95.4, 21.6), 1.15, Paint()..color = _c.goldTop.withValues(alpha: alpha));
 
     // 2250ms 点亮瞬间的金色星芒微闪
     final spark = math.sin(math.pi * _span(t, 2120, 2520));
     if (spark > 0.02) {
       canvas
         ..save()
-        ..translate(93.2, 22.8)
+        ..translate(95.4, 21.6)
         ..scale(3.6 * spark)
         ..drawPath(_diamondStar, Paint()..color = _c.goldTop.withValues(alpha: 0.75 * spark * alpha))
         ..restore();
@@ -1942,7 +2049,7 @@ class WhaleColours {
 
   static const dark = WhaleColours(
     darkMode: true,
-    tileTop: Color(0xFF4772FF),
+    tileTop: Color(0xFF3B66FF),
     tileMid: Color(0xFF2F5BFF),
     tileBottom: Color(0xFF1E40AF),
     tileShadow: Color(0x66060B19),
@@ -1977,19 +2084,19 @@ def replace_ohos_and_ios_icons(repo_root: Path, muse_bank: dict[str, list[Image.
             canvas_648 = Image.new("RGBA", (648, 648), (0, 0, 0, 0))
             tile_540 = render_scheme_c(540, with_bg=True, circle_mask=False, variant="")
             canvas_648.alpha_composite(tile_540, (54, 54))
-            canvas_648.save(start_icon_path, format="PNG", optimize=True)
+            _save_if_pixels_differ(canvas_648, start_icon_path, format="PNG", optimize=True)
 
         icon_192 = ohos_media / "icon.png"
         if icon_192.is_file():
-            render_scheme_c(192, with_bg=True, circle_mask=False, variant="").save(icon_192, format="PNG", optimize=True)
+            _save_if_pixels_differ(render_scheme_c(192, with_bg=True, circle_mask=False, variant=""), icon_192, format="PNG", optimize=True)
 
         fg_1024 = ohos_media / "foreground.png"
         if fg_1024.is_file():
-            render_scheme_c(1024, with_bg=False, variant="").save(fg_1024, format="PNG", optimize=True)
+            _save_if_pixels_differ(render_scheme_c(1024, with_bg=False, variant=""), fg_1024, format="PNG", optimize=True)
 
         bg_1024 = ohos_media / "background.png"
         if bg_1024.is_file():
-            render_gradient_bg(1024, variant="").save(bg_1024, format="PNG", optimize=True)
+            _save_if_pixels_differ(render_gradient_bg(1024, variant=""), bg_1024, format="PNG", optimize=True)
 
         widget_map = {
             "companion_widget_idle.png": muse_bank["idle"][0],
@@ -1999,7 +2106,7 @@ def replace_ohos_and_ios_icons(repo_root: Path, muse_bank: dict[str, list[Image.
         for dst_name, frame_img in widget_map.items():
             dst = ohos_media / dst_name
             if dst.is_file():
-                render_muse_cell(frame_img, 240, 240).save(dst, format="PNG", optimize=True)
+                _save_if_pixels_differ(render_muse_cell(frame_img, 240, 240), dst, format="PNG", optimize=True)
 
     # 2) 鸿蒙 AppScope/resources/base/media/ 四套分层桌面图标
     ohos_scope_media = repo_root / "app" / "ohos" / "AppScope" / "resources" / "base" / "media"
@@ -2008,9 +2115,9 @@ def replace_ohos_and_ios_icons(repo_root: Path, muse_bank: dict[str, list[Image.
             bg_file = ohos_scope_media / f"{prefix}background.png"
             fg_file = ohos_scope_media / f"{prefix}foreground.png"
             if bg_file.is_file():
-                render_gradient_bg(1024, variant=variant).save(bg_file, format="PNG", optimize=True)
+                _save_if_pixels_differ(render_gradient_bg(1024, variant=variant), bg_file, format="PNG", optimize=True)
             if fg_file.is_file():
-                render_scheme_c(1024, with_bg=False, variant=variant).save(fg_file, format="PNG", optimize=True)
+                _save_if_pixels_differ(render_scheme_c(1024, with_bg=False, variant=variant), fg_file, format="PNG", optimize=True)
 
     # 3) iOS Runner/Assets.xcassets 启动图标（512×512 满铺无透明 RGB）与桌面图标（1024×1024 满铺无透明 RGB）
     xcassets = repo_root / "app" / "ios" / "Runner" / "Assets.xcassets"
@@ -2024,13 +2131,19 @@ def replace_ohos_and_ios_icons(repo_root: Path, muse_bank: dict[str, list[Image.
         for label, variant, app_icon_rel in ios_variants:
             launch_png = xcassets / f"LaunchIcon{label}.imageset" / f"LaunchIcon{label}.png"
             if launch_png.is_file():
-                render_scheme_c(512, with_bg=True, variant=variant, full_bleed=True).save(
-                    launch_png, format="PNG", optimize=True
+                _save_if_pixels_differ(
+                    render_scheme_c(512, with_bg=True, variant=variant, full_bleed=True),
+                    launch_png,
+                    format="PNG",
+                    optimize=True,
                 )
             app_png = xcassets / app_icon_rel
             if app_png.is_file():
-                render_scheme_c(1024, with_bg=True, variant=variant, full_bleed=True).save(
-                    app_png, format="PNG", optimize=True
+                _save_if_pixels_differ(
+                    render_scheme_c(1024, with_bg=True, variant=variant, full_bleed=True),
+                    app_png,
+                    format="PNG",
+                    optimize=True,
                 )
 
 
@@ -2040,12 +2153,13 @@ def patch_app_icon_picker(repo_root: Path) -> None:
     if not picker.is_file():
         return
     txt = picker.read_text(encoding="utf-8")
+    txt = txt.replace("import '../../shell/brand_glyph.g.dart';\n", "")
     txt = re.sub(
         r"AppIcon\.mist => const AppIconArt\._\([^\n]+",
         "AppIcon.mist => const AppIconArt._(Color(0xFF3B66FF), Color(0xFF1E40AF), AppIconGlyph.glassDark),",
         txt,
     )
-    new_painter_block = """    // 绘制方案 C 的 4 款差异化桌面图标皮肤预览
+    new_painter_block = """    // 绘制方案 C 的 4 款差异化桌面图标皮肤预览（108 网格下按 0.82 居中缩放，与自适应图标前景层严格一致）
     final isFrost = icon == AppIcon.frost;
     final isInk = icon == AppIcon.ink;
     final leftColor = isFrost ? const Color(0xFF2F5BFF) : const Color(0xFFFFCC40);
@@ -2056,17 +2170,25 @@ def patch_app_icon_picker(repo_root: Path) -> None:
         : isInk
         ? const Color(0xFF181A20)
         : const Color(0xFF2F5BFF);
+    canvas
+      ..save()
+      ..translate(54, 54)
+      ..scale(0.738)
+      ..translate(-60, -60);
     final pLeft = Paint()..color = leftColor;
-    canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(28, 28, 30, 23), const Radius.circular(8)), pLeft);
-    final lineP = Paint()..color = lineColor..style = PaintingStyle.stroke..strokeWidth = 2.8..strokeCap = StrokeCap.round;
-    canvas.drawLine(const Offset(35, 37), const Offset(50, 37), lineP);
-    canvas.drawLine(const Offset(35, 43), const Offset(44, 43), lineP);
+    canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(24, 24, 50, 38), const Radius.circular(13)), pLeft);
+    canvas.drawPath(Path()..moveTo(24, 50)..lineTo(39, 61)..lineTo(25.5, 70)..close(), pLeft);
+    final lineP = Paint()..color = lineColor..style = PaintingStyle.stroke..strokeWidth = 4.5..strokeCap = StrokeCap.round;
+    canvas.drawLine(const Offset(36, 39), const Offset(60, 39), lineP);
+    canvas.drawLine(const Offset(36, 48.5), const Offset(50, 48.5), lineP);
     final pRight = Paint()..color = rightColor;
-    canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(44, 42, 32, 25), const Radius.circular(8)), pRight);
-    final qPaint = Paint()..color = qColor..style = PaintingStyle.stroke..strokeWidth = 3.0..strokeCap = StrokeCap.round;
-    final qPath = Path()..moveTo(56, 51)..cubicTo(56, 47, 64, 47, 64, 51.5)..cubicTo(64, 54.5, 60, 55, 60, 58);
+    canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(46, 43, 50, 40), const Radius.circular(13)), pRight);
+    canvas.drawPath(Path()..moveTo(74, 82)..lineTo(85, 82)..lineTo(90.5, 92.5)..close(), pRight);
+    final qPaint = Paint()..color = qColor..style = PaintingStyle.stroke..strokeWidth = 5.0..strokeCap = StrokeCap.round;
+    final qPath = Path()..moveTo(64.5, 57.5)..cubicTo(64.5, 51.5, 77.5, 51.5, 77.5, 58.5)..cubicTo(77.5, 63.2, 71.0, 63.5, 71.0, 68.5);
     canvas.drawPath(qPath, qPaint);
-    canvas.drawCircle(const Offset(60, 62.5), 1.9, Paint()..color = qColor);
+    canvas.drawCircle(const Offset(71.0, 75.8), 3.1, Paint()..color = qColor);
+    canvas.restore();
 """
     txt = re.sub(
         r"    (?:switch \(art\.glyph\) \{|// 绘制).*?(?=    canvas\n      \.\.restore\(\))",
@@ -2119,6 +2241,7 @@ def apply_deep_cleanups_and_1_to_6_enhancements(root: Path, args) -> None:
     sp_dart = root / "app/lib/state/star_prompt.dart"
     if sp_dart.is_file():
         stxt = sp_dart.read_text(encoding="utf-8")
+        stxt = stxt.replace("import '../update/update_config.dart' show updateRepo;\n", "")
         stxt = re.sub(
             r"final starPromptGateProvider = Provider<bool>\(\(ref\) => [^)]+\);",
             "final starPromptGateProvider = Provider<bool>((ref) => false);",
@@ -2144,6 +2267,14 @@ def apply_deep_cleanups_and_1_to_6_enhancements(root: Path, args) -> None:
     cs_dart = root / "app/lib/state/community_state.dart"
     if cs_dart.is_file():
         ctxt = cs_dart.read_text(encoding="utf-8")
+        ctxt = ctxt.replace("import '../update/update_config.dart' show updateRepo;\n", "")
+        ctxt = ctxt.replace("const _feedDefine = String.fromEnvironment('DSH_COMMUNITY_FEED');\n\n", "")
+        ctxt = re.sub(
+            r"CommunitySource\? _selfHosted\(String url\) => switch \(Uri\.tryParse\(url\)\) \{\n.*?\n\};\n\n",
+            "",
+            ctxt,
+            flags=re.DOTALL,
+        )
         ctxt = re.sub(
             r"List<CommunitySource> defaultCommunitySources\(\) => \[[^\]]+\];",
             "List<CommunitySource> defaultCommunitySources() => const [];",
@@ -2164,6 +2295,7 @@ def apply_deep_cleanups_and_1_to_6_enhancements(root: Path, args) -> None:
     sc_dart = root / "app/lib/ui/share/share_content.dart"
     if sc_dart.is_file():
         sctxt = sc_dart.read_text(encoding="utf-8")
+        sctxt = sctxt.replace("import '../../update/update_config.dart' show updateRepo;\n", "")
         sctxt = re.sub(
             r"const dshGoProjectUrl = '[^']+';",
             f"const dshGoProjectUrl = 'https://{args.domain}';",
@@ -2188,12 +2320,15 @@ def apply_deep_cleanups_and_1_to_6_enhancements(root: Path, args) -> None:
         "app/assets/brand/tile.svg",
         "app/assets/brand/glyph-light.svg",
         "app/assets/brand/glyph-dark.svg",
-        "app/assets/brand/glyph-mono.svg",
         "site/share/favicon.svg",
     ]:
         sp = root / svg_rel
         if sp.is_file():
             sp.write_text(WENWEN_TILE_SVG, encoding="utf-8")
+
+    mono_svg = root / "app/assets/brand/glyph-mono.svg"
+    if mono_svg.is_file():
+        mono_svg.write_text(WENWEN_MONO_SVG, encoding="utf-8")
 
     share_idx = root / "site/share/index.html"
     if share_idx.is_file():
@@ -2223,6 +2358,13 @@ def apply_deep_cleanups_and_1_to_6_enhancements(root: Path, args) -> None:
     rc_dart = root / "app/lib/ui/remote/relay_credit.dart"
     if rc_dart.is_file():
         rctxt = rc_dart.read_text(encoding="utf-8")
+        for unused_imp in [
+            "import 'dart:math' as math;\n",
+            "import 'dart:ui' as ui;\n",
+            "import 'package:flutter/rendering.dart';\n",
+            "import '../theme/app_icons.dart';\n",
+        ]:
+            rctxt = rctxt.replace(unused_imp, "")
         rctxt = re.sub(
             r"@override\s+Widget build\(BuildContext context\)\s*\{.*",
             "@override\n  Widget build(BuildContext context) => const SizedBox.shrink();\n}\n",
@@ -2230,6 +2372,44 @@ def apply_deep_cleanups_and_1_to_6_enhancements(root: Path, args) -> None:
             flags=re.DOTALL,
         )
         rc_dart.write_text(rctxt, encoding="utf-8")
+
+    ts_groups = root / "app/lib/ui/settings/appearance/theme_studio_groups.dart"
+    if ts_groups.is_file():
+        tstxt = ts_groups.read_text(encoding="utf-8")
+        new_tstxt = tstxt.replace(
+            "(ThemeHeroStyle.whale, _t('鲸尾', 'Whale')),",
+            "(ThemeHeroStyle.whale, _t('伴侣', 'Mascot')),",
+        )
+        if new_tstxt != tstxt:
+            ts_groups.write_text(new_tstxt, encoding="utf-8")
+
+    se_dart = root / "app/lib/ui/share/share_export.dart"
+    if se_dart.is_file():
+        setxt = se_dart.read_text(encoding="utf-8")
+        new_setxt = setxt.replace("'dsh-go-${t.year}", "'wenwen-ai-${t.year}")
+        if new_setxt != setxt:
+            se_dart.write_text(new_setxt, encoding="utf-8")
+
+    for share_test_rel in [
+        "app/test/share/share_image_save_source_test.dart",
+        "app/test/share/share_panel_test.dart",
+    ]:
+        stf = root / share_test_rel
+        if stf.is_file():
+            stftxt = stf.read_text(encoding="utf-8")
+            new_stftxt = stftxt.replace("'dsh-go-20261024-153012.png'", "'wenwen-ai-20261024-153012.png'")
+            if new_stftxt != stftxt:
+                stf.write_text(new_stftxt, encoding="utf-8")
+
+    spn_dart = root / "app/lib/ui/share/share_panel.dart"
+    if spn_dart.is_file():
+        spntxt = spn_dart.read_text(encoding="utf-8")
+        new_spntxt = spntxt.replace(
+            "app: 'dsh-go ${AppInfo.version.split('+').first}',",
+            "app: '${AppInfo.name} ${AppInfo.version.split('+').first}',",
+        )
+        if new_spntxt != spntxt:
+            spn_dart.write_text(new_spntxt, encoding="utf-8")
 
     # 4️⃣ 【分享与唤醒协议】导出后缀改为 .wenwen，同时支持 wenwen:// 与 dshgo:// 唤醒协议
     sn_kt = root / "app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/share/ShareNames.kt"
@@ -2323,6 +2503,85 @@ def apply_deep_cleanups_and_1_to_6_enhancements(root: Path, args) -> None:
             "? const [OnboardingStep.runtime, OnboardingStep.access, OnboardingStep.apiKey]",
         )
         ob_dart.write_text(obtxt, encoding="utf-8")
+
+    # 7️⃣ 【隐私闭环】彻底关闭正式版向上游 go.chimneys.ai 发送使用统计与前台日活上报
+    usage_net_dart = root / "app/lib/usage/usage_net.dart"
+    if usage_net_dart.is_file():
+        untxt = usage_net_dart.read_text(encoding="utf-8")
+        new_untxt = untxt.replace("import 'package:flutter/foundation.dart';\n", "")
+        new_untxt = re.sub(
+            r"static bool active = [^;]+;",
+            "static bool active = false;",
+            new_untxt,
+        )
+        if new_untxt != untxt:
+            usage_net_dart.write_text(new_untxt, encoding="utf-8")
+
+    usage_stats_test = root / "app/test/usage/usage_stats_test.dart"
+    if usage_stats_test.is_file():
+        usttxt = usage_stats_test.read_text(encoding="utf-8")
+        if "default build keeps UsageBuild.active off" not in usttxt:
+            anchor = "  tearDown(() => UsageBuild.active = wasActive);\n"
+            addition = (
+                anchor
+                + "\n  test('default build keeps UsageBuild.active off and sends nothing on Android', () async {\n"
+                + "    expect(wasActive, isFalse);\n"
+                + "    UsageBuild.active = false;\n"
+                + "    now = DateTime.utc(2026, 10, 28, 9);\n"
+                + "    final c = await start(platform: 'android');\n"
+                + "    expect(resume, isNull);\n"
+                + "    expect(c.usage.observesDaily, isFalse);\n"
+                + "    await c.count(UsageCount.turns, 2);\n"
+                + "    c.usage.chatLogUsage({'inputTokens': 123}, local: false);\n"
+                + "    now = now.add(const Duration(days: 1));\n"
+                + "    await c.usage.foreground();\n"
+                + "    await c.usage.send();\n"
+                + "    expect(http.requests, isEmpty);\n"
+                + "    expect(http.urls, isEmpty);\n"
+                + "  });\n"
+            )
+            new_usttxt = usttxt.replace(anchor, addition, 1)
+            if new_usttxt != usttxt:
+                usage_stats_test.write_text(new_usttxt, encoding="utf-8")
+
+    # 8️⃣ 【插件市场收口】保留可用后端源，隐藏跳往上游仓库的「提交插件」入口
+    market_tab_dart = root / "app/lib/ui/plugins/market_tab.dart"
+    if market_tab_dart.is_file():
+        mttxt = market_tab_dart.read_text(encoding="utf-8")
+        new_mttxt = mttxt.replace("import 'package:url_launcher/url_launcher.dart';\n", "")
+        new_mttxt = new_mttxt.replace("        const SliverToBoxAdapter(child: _SubmitPlugin()),\n", "")
+        new_mttxt = re.sub(
+            r"/// The market repository's submission guide[\s\S]*?class _SubmitPlugin extends StatelessWidget \{[\s\S]*?\n\}\n\n",
+            "",
+            new_mttxt,
+        )
+        if new_mttxt != mttxt:
+            market_tab_dart.write_text(new_mttxt, encoding="utf-8")
+
+    market_test_dart = root / "app/test/plugins/market_official_test.dart"
+    if market_test_dart.is_file():
+        mottest = market_test_dart.read_text(encoding="utf-8")
+        new_mottest = mottest.replace("import 'package:flutter/services.dart';\n", "")
+        new_mottest = (
+            new_mottest.replace("'适配 DSH Go'", f"'适配 {args.app_name}'")
+            .replace("'需要 DSH Go 9.0.0 或更高版本'", f"'需要 {args.app_name} 9.0.0 或更高版本'")
+            .replace("'需要 DSH Go'", f"'需要 {args.app_name}'")
+        )
+        new_mottest = re.sub(
+            r"    testWidgets\('提交插件 opens the submission guide', \(tester\) async \{[\s\S]*?expect\(Uri\.decodeComponent\(Uri\.parse\(launched\.single! as String\)\.fragment\), '提交插件'\);\n    \}\);",
+            (
+                "    testWidgets('提交插件 entry is hidden from the market page', (tester) async {\n"
+                "      await pumpScreen(tester);\n"
+                "      await tester.scrollUntilVisible(find.widgetWithText(MarketCard, '危险命令审批'), 200, scrollable: page);\n"
+                "      await tester.drag(page, const Offset(0, -600));\n"
+                "      await tester.pumpAndSettle();\n"
+                "      expect(find.text('提交插件'), findsNothing);\n"
+                "    });"
+            ),
+            new_mottest,
+        )
+        if new_mottest != mottest:
+            market_test_dart.write_text(new_mottest, encoding="utf-8")
 
 
 def build_web_rebrand_js(app_name: str, slogan: str, domain: str) -> str:
@@ -2549,12 +2808,24 @@ def build_web_rebrand_js(app_name: str, slogan: str, domain: str) -> str:
 """
 
 
-def scrub_brand_text(text: str, target_brand: str, is_zh: bool) -> str:
+def scrub_brand_text(
+    text: str,
+    target_brand: str,
+    is_zh: bool,
+    github_repo: str = "tongwei0715/wenwenai-plus",
+) -> str:
     """在不破坏 CLI 命令与环境变量的前提下，全面清理 dsh-Go / dsh-go / DSH / 鲸鱼 等残留词条。"""
     text = (
         text.replace("下载/DSH-Go", "下载/WenWenAi")
         .replace("Download/DSH-Go", "Download/WenWenAi")
+        .replace("Downloads/DSH-Go", "Downloads/WenWenAi")
+        .replace("Downloads/Wenwen.ai", "Downloads/WenWenAi")
         .replace(".dshgo", ".wenwen")
+    )
+    text = re.sub(
+        r"https://github\.com/ccch1mneyyy/(?:dsh-Go|dsh-go|问问Ai|Wenwen\.ai)/blob/[0-9a-f]+/",
+        f"https://github.com/{github_repo}/blob/main/",
+        text,
     )
     # 保护真实技术标识
     protected = {}
@@ -2602,7 +2873,8 @@ def scrub_brand_text(text: str, target_brand: str, is_zh: bool) -> str:
             .replace("小粉鱼", "Muse · 甜心版")
             .replace("本鱼", "Muse")
         )
-        text = re.sub(r"(?<![A-Za-z0-9_$/.-])DSH(?![A-Za-z0-9_.-])", target_brand, text)
+        text = re.sub(r"(?<![A-Za-z0-9_$/.-])DSH(?![A-Za-z0-9_-]|\.[A-Za-z0-9_])", target_brand, text)
+        text = re.sub(rf"{re.escape(target_brand)} 远程中继\s*中继", f"{target_brand} 远程中继", text)
     else:
         text = (
             text.replace("DeepSeek Harness", f"{target_brand} Agent Engine")
@@ -2615,7 +2887,7 @@ def scrub_brand_text(text: str, target_brand: str, is_zh: bool) -> str:
             .replace("Pink fish", "Muse Sweet")
             .replace("little whale", "Muse")
         )
-        text = re.sub(r"(?<![A-Za-z0-9_$/.-])DSH(?![A-Za-z0-9_.-])", target_brand, text)
+        text = re.sub(r"(?<![A-Za-z0-9_$/.-])DSH(?![A-Za-z0-9_-]|\.[A-Za-z0-9_])", target_brand, text)
 
     for ph, token in protected.items():
         text = text.replace(ph, token)
@@ -2717,8 +2989,11 @@ def patch_platform_brand_consistency(root: Path, args) -> None:
             if "l10n/gen" in f.as_posix() or f.name.startswith("app_") and f.suffix == ".arb":
                 continue  # 生成物由 l10n_merge / gen-l10n 负责，不手改
             txt = f.read_text(encoding="utf-8", errors="ignore")
-            new_txt = txt.replace("Download/DSH-Go", "Download/WenWenAi").replace(
-                "下载/DSH-Go", "下载/WenWenAi"
+            new_txt = (
+                txt.replace("Download/DSH-Go", "Download/WenWenAi")
+                .replace("Downloads/DSH-Go", "Downloads/WenWenAi")
+                .replace("Downloads/Wenwen.ai", "Downloads/WenWenAi")
+                .replace("下载/DSH-Go", "下载/WenWenAi")
             )
             if new_txt != txt:
                 f.write_text(new_txt, encoding="utf-8")
@@ -2909,6 +3184,37 @@ def patch_native_user_visible_strings(root: Path, args) -> None:
         if new != txt:
             pp.write_text(new, encoding="utf-8")
 
+    pcore = root / (
+        "app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/phone/PhoneCore.kt"
+    )
+    if pcore.is_file():
+        with pcore.open("r", encoding="utf-8", newline="") as f:
+            txt = f.read()
+        new = txt.replace("「DSH 手机操控」", f"「{zh} 手机操控」")
+        if new != txt:
+            with pcore.open("w", encoding="utf-8", newline="") as f:
+                f.write(new)
+
+    pr_m = root / "app/ios/PhoneRunner/PhoneRunnerSupport.m"
+    if pr_m.is_file():
+        txt = pr_m.read_text(encoding="utf-8")
+        new = txt.replace('@"DSH Go"', f'@"{en}"')
+        if new != txt:
+            pr_m.write_text(new, encoding="utf-8")
+
+    cw_en = root / "app/android/app/src/main/res/values/companion_widget_strings.xml"
+    if cw_en.is_file():
+        txt = cw_en.read_text(encoding="utf-8")
+        new = txt.replace(
+            "<string name=\"companion_widget_name\">Whale girl</string>",
+            "<string name=\"companion_widget_name\">Muse</string>",
+        ).replace(
+            "<string name=\"companion_widget_name\">Muse Lively</string>",
+            "<string name=\"companion_widget_name\">Muse</string>",
+        )
+        if new != txt:
+            cw_en.write_text(new, encoding="utf-8")
+
     # 7) OHOS 深链：与 Android 一样接受 wenwen:// 并归一化成 dshgo://
     alp = root / "app/ohos/entry/src/main/ets/plugins/AppLinksPlugin.ets"
     if alp.is_file():
@@ -2939,11 +3245,31 @@ def main():
     p.add_argument("--slogan-en", default="When in doubt, ask Wenwen.ai!")
     p.add_argument("--domain", default="wenwenai.cn")
     p.add_argument("--github-repo", default="tongwei0715/wenwenai-plus")
+    p.add_argument("--app-version", default="", help="可选覆盖 app/pubspec.yaml 版本名（不含 +build），如 1.7.1")
     args = p.parse_args()
 
     root = args.repo_root.resolve()
     assets = (args.assets_dir or (root / "brand_assets")).resolve()
     muse_dir = assets / "wenwen-muse"
+
+    custom_app_version = args.app_version.strip().removeprefix("v")
+    if custom_app_version:
+        if not re.fullmatch(r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?", custom_app_version):
+            raise ValueError(f"非法 --app-version 参数: {args.app_version!r}")
+        pubspec_yaml = root / "app" / "pubspec.yaml"
+        if pubspec_yaml.is_file():
+            ptxt = pubspec_yaml.read_text(encoding="utf-8")
+            new_ptxt, hits = re.subn(
+                r"^(version:[ \t]*)([^\s+]+)(\+\d+)[ \t]*$",
+                rf"\g<1>{custom_app_version}\g<3>",
+                ptxt,
+                count=1,
+                flags=re.MULTILINE,
+            )
+            if not hits:
+                raise RuntimeError(f"未能在 {pubspec_yaml} 中找到 version: <semver>+<build>")
+            if new_ptxt != ptxt:
+                pubspec_yaml.write_text(new_ptxt, encoding="utf-8")
 
     # 1. Gradle applicationId, AndroidManifest.xml, Kotlin 常量与 Android/OHOS/iOS 字符串
     gradle_kts = root / "app" / "android" / "app" / "build.gradle.kts"
@@ -3032,6 +3358,12 @@ def main():
         itxt = re.sub(r"static const wordmark = '[^']+';", f"static const wordmark = '{args.app_name}';", itxt)
         itxt = re.sub(r"static const author = '[^']+';", f"static const author = '{args.domain}';", itxt)
         itxt = re.sub(r"static const authorGithubUrl = '[^']+';", f"static const authorGithubUrl = 'https://{args.domain}';", itxt)
+        if custom_app_version:
+            itxt = re.sub(
+                r"(String\.fromEnvironment\('DSH_APP_VERSION', defaultValue: ')([^+']+)(\+\d+')\)",
+                rf"\g<1>{custom_app_version}\g<3>)",
+                itxt,
+            )
         app_info.write_text(itxt, encoding="utf-8")
 
     (root / "app" / "lib" / "ui" / "shell" / "brand_mark.dart").write_text(BRAND_MARK_DART, encoding="utf-8")
@@ -3045,6 +3377,10 @@ def main():
     if wh_dart.is_file():
         whtxt = wh_dart.read_text(encoding="utf-8")
         whtxt = whtxt.replace("const SheetTitleBar('DSH')", f"const SheetTitleBar('{args.app_name}')")
+        whtxt = whtxt.replace(
+            "  Widget build(BuildContext context) {\n    final scheme = Theme.of(context).colorScheme;\n    // The mark at the weight",
+            "  Widget build(BuildContext context) {\n    // The mark at the weight",
+        )
         whtxt = whtxt.replace(
             "child: BrandMark(size: mark, color: scheme.onSurface),",
             "child: BrandMark(size: mark * 1.18, tile: true),",
@@ -3091,7 +3427,7 @@ def main():
         "pluginsIconNight": "暗夜金",
         "pluginsIconFrost": "凝霜白",
         "pluginsIconInk": "水墨黑",
-        "viewEmptySubtitle": "遇事不决，随时吩咐 Muse 替你干活",
+        "viewEmptySubtitle": "遇事不决，随时吩咐 wenwen 替你干活",
         "botsPetDeepy": "问问仔 · Muse",
         "botsPetWhaleGirl": "Muse · 灵动版",
         "botsPetPinkFish": "Muse · 甜心版",
@@ -3134,7 +3470,7 @@ def main():
         "pluginsIconNight": "Night Gold",
         "pluginsIconFrost": "Frost White",
         "pluginsIconInk": "Obsidian Ink",
-        "viewEmptySubtitle": "When in doubt, let Muse handle it for you",
+        "viewEmptySubtitle": "When in doubt, let wenwen handle it for you",
         "botsPetDeepy": "Muse",
         "botsPetWhaleGirl": "Muse Lively",
         "botsPetPinkFish": "Muse Sweet",
@@ -3142,6 +3478,7 @@ def main():
         "botsOpenSource": f"Official Website https://{args.domain}",
         "shellHideWhaleTail": "Streaming mascot",
         "searchKwPets": "pet,muse,mascot,overlay,companion",
+        "harmonyKwPets": "pet,muse,mascot,companion",
         "searchKwAbout": f"about,version,update,license,{args.app_name_en},wenwenai",
         "localEnvChooseTitle": f"Where should {args.app_name_en} run?",
         "localEnvChooseUseTitle": f"How will you use {args.app_name_en}?",
@@ -3179,7 +3516,7 @@ def main():
             if k in overrides:
                 v = overrides[k]
             else:
-                v = scrub_brand_text(v, target_brand, is_zh=is_zh)
+                v = scrub_brand_text(v, target_brand, is_zh=is_zh, github_repo=args.github_repo)
             if v != orig_v:
                 data[k] = v
                 changed = True
@@ -3199,28 +3536,54 @@ def main():
     guide_dir = root / "docs" / "guide"
     if guide_dir.is_dir():
         for md in guide_dir.rglob("*.md"):
-            is_zh = "zh" in md.parts
             mtxt = md.read_text(encoding="utf-8")
-            target_brand = args.app_name if is_zh else args.app_name_en
-            new_mtxt = scrub_brand_text(mtxt, target_brand, is_zh=is_zh)
-            if is_zh:
-                new_mtxt = (
-                    new_mtxt.replace("**雾蓝**", "**问问蓝**")
-                    .replace("雾蓝、夜幕、霜白、墨", "问问蓝、暗夜金、凝霜白、水墨黑")
-                    .replace("雾蓝、黛青", "问问蓝、黛青")
-                )
-                new_mtxt = re.sub(
-                    r"默认是一段约 4 秒的(?:小|品牌)动画：[^；]+；",
-                    "默认是一段约 4 秒的品牌动画：问问蓝底板化作双色流光波纹，暖阳金提问气泡与纯白解答气泡灵动回旋重聚，问号流光描边后浮现品牌字标；",
-                    new_mtxt,
-                )
+            if md.name in ("README.md", "SKILL.md"):
+                if md.name == "README.md":
+                    out_lines = []
+                    for line in mtxt.splitlines(keepends=True):
+                        if line.startswith("> "):
+                            out_lines.append(line)
+                        elif re.search(r"[\u4e00-\u9fff]", line):
+                            cleaned = scrub_brand_text(line, args.app_name, is_zh=True, github_repo=args.github_repo)
+                            cleaned = (
+                                cleaned.replace(f"# {args.app_name_en} 使用说明", f"# {args.app_name} 使用说明")
+                                .replace(f"{args.app_name_en} Remote", f"{args.app_name} 远程中继")
+                            )
+                            out_lines.append(cleaned)
+                        else:
+                            out_lines.append(
+                                scrub_brand_text(line, args.app_name_en, is_zh=False, github_repo=args.github_repo)
+                            )
+                    new_mtxt = "".join(out_lines)
+                else:
+                    new_mtxt = scrub_brand_text(mtxt, args.app_name_en, is_zh=False, github_repo=args.github_repo)
+                    new_mtxt = (
+                        new_mtxt.replace(f"# {args.app_name_en} 使用说明", f"# {args.app_name} 使用说明")
+                        .replace(f"{args.app_name_en} 手机 App", f"{args.app_name} 手机 App")
+                        .replace(f"用户问 {args.app_name_en} App", f"用户问 {args.app_name} App")
+                    )
             else:
-                new_mtxt = new_mtxt.replace("**Mist**", "**WenWen Blue**")
-                new_mtxt = re.sub(
-                    r"The default is a (?:short animation of about 4 seconds|4-second brand animation): [^;]+;",
-                    "The default is a 4-second brand animation: the WenWen Blue tile ripples into dual light waves while the warm-gold question bubble and white answer bubble orbit back together, tracing the glowing question mark as the wordmark rises;",
-                    new_mtxt,
-                )
+                is_zh = "zh" in md.parts
+                target_brand = args.app_name if is_zh else args.app_name_en
+                new_mtxt = scrub_brand_text(mtxt, target_brand, is_zh=is_zh, github_repo=args.github_repo)
+                if is_zh:
+                    new_mtxt = (
+                        new_mtxt.replace("**雾蓝**", "**问问蓝**")
+                        .replace("雾蓝、夜幕、霜白、墨", "问问蓝、暗夜金、凝霜白、水墨黑")
+                        .replace("雾蓝、黛青", "问问蓝、黛青")
+                    )
+                    new_mtxt = re.sub(
+                        r"默认是一段约 4 秒的(?:小|品牌)动画：[^；]+；",
+                        "默认是一段约 4 秒的品牌动画：问问蓝底板化作双色流光波纹，暖阳金提问气泡与纯白解答气泡灵动回旋重聚，问号流光描边后浮现品牌字标；",
+                        new_mtxt,
+                    )
+                else:
+                    new_mtxt = new_mtxt.replace("**Mist**", "**WenWen Blue**")
+                    new_mtxt = re.sub(
+                        r"The default is a (?:short animation of about 4 seconds|4-second brand animation): [^;]+;",
+                        "The default is a 4-second brand animation: the WenWen Blue tile ripples into dual light waves while the warm-gold question bubble and white answer bubble orbit back together, tracing the glowing question mark as the wordmark rises;",
+                        new_mtxt,
+                    )
             if new_mtxt != mtxt:
                 md.write_text(new_mtxt, encoding="utf-8")
         # 版本行前缀与 guide_sync.py 对齐；技能名 / 托管标记等技术标识保持上游原样
@@ -3276,14 +3639,68 @@ def main():
             )
             rwp_dart.write_text(rwptxt, encoding="utf-8")
 
-    # 6. 写入 NOTICE_DERIVATIVE.md
+    # 6. 写入 NOTICE_DERIVATIVE.md 与核心品牌门禁自检
     (root / "NOTICE_DERIVATIVE.md").write_text(
         f"# {args.app_name} ({args.domain}) — {args.slogan}\n\n"
         f"- **官方网站**：https://{args.domain}\n"
         f"- **发布仓库**：https://github.com/{args.github_repo}\n",
         encoding="utf-8",
     )
+    verify_rebrand_invariants(root, args)
     print("[6/6] 全套 Muse 动态伴侣、全网页版零闪烁 Logo 重塑与品牌净化全部执行完毕！")
+
+
+def verify_rebrand_invariants(root: Path, args) -> None:
+    """精简门禁自检：防止上游重构导致关键替换静默失效。"""
+    checks = [
+        (root / "app/android/app/build.gradle.kts", f'applicationId = "{args.app_id}"'),
+        (root / "app/lib/state/app_info.dart", f"static const name = '{args.app_name}';"),
+        (root / "app/lib/update/update_config.dart", f"const updateRepo = '{args.github_repo}';"),
+        (root / "app/android/app/src/main/res/drawable/ic_launcher_monochrome.xml", 'fillType="evenOdd"'),
+        (root / "app/android/app/src/main/res/drawable/ic_stat_dsh.xml", 'fillType="evenOdd"'),
+        (root / "app/lib/usage/usage_net.dart", "static bool active = false;"),
+    ]
+    for path, needle in checks:
+        if not path.is_file() or needle not in path.read_text(encoding="utf-8"):
+            raise RuntimeError(f"门禁自检失败: {path} 缺少预期标记 {needle!r}")
+
+    usage_net_txt = (root / "app/lib/usage/usage_net.dart").read_text(encoding="utf-8")
+    if "kReleaseMode" in usage_net_txt:
+        raise RuntimeError("门禁自检失败: app/lib/usage/usage_net.dart 仍引用 kReleaseMode")
+
+    market_tab_txt = (root / "app/lib/ui/plugins/market_tab.dart").read_text(encoding="utf-8")
+    for forbidden in ("ccch1mneyyy/dsh-go-market", "_SubmitPlugin"):
+        if forbidden in market_tab_txt:
+            raise RuntimeError(f"门禁自检失败: app/lib/ui/plugins/market_tab.dart 仍包含 {forbidden!r}")
+
+    custom_app_version = getattr(args, "app_version", "").strip().removeprefix("v")
+    if custom_app_version:
+        actual_ver = app_version_name(root / "app" / "pubspec.yaml")
+        if actual_ver != custom_app_version:
+            raise RuntimeError(f"门禁自检失败: app/pubspec.yaml 版本为 {actual_ver!r}，预期 {custom_app_version!r}")
+
+    arb_bad = [
+        ("dsh-Go", re.compile(r"dsh-Go")),
+        ("DSH Go", re.compile(r"DSH Go")),
+        ("DSH.", re.compile(r"(?<![A-Za-z0-9_])DSH\.(?![A-Za-z0-9_])")),
+        ("Downloads/Wenwen.ai", re.compile(r"Downloads/Wenwen\.ai")),
+        ("远程中继 中继", re.compile(r"远程中继\s+中继")),
+        ("whale", re.compile(r"\bwhale\b", re.IGNORECASE)),
+    ]
+    for arb_rel in ("app/lib/l10n/app_zh.arb", "app/lib/l10n/app_en.arb"):
+        data = json.loads((root / arb_rel).read_text(encoding="utf-8"))
+        for k, v in data.items():
+            if k.startswith("@") or not isinstance(v, str):
+                continue
+            for label, pat in arb_bad:
+                if pat.search(v):
+                    raise RuntimeError(f"门禁自检失败: {arb_rel}:{k} 仍含禁词 {label!r} -> {v!r}")
+
+    guide_dir = root / "docs" / "guide"
+    if guide_dir.is_dir():
+        for md in guide_dir.rglob("*.md"):
+            if "github.com/ccch1mneyyy/" in md.read_text(encoding="utf-8"):
+                raise RuntimeError(f"门禁自检失败: {md} 仍含上游 GitHub 链接")
 
 
 if __name__ == "__main__":

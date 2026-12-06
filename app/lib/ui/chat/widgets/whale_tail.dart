@@ -310,7 +310,7 @@ class _WhalePainter extends CustomPainter {
     final dst = Offset.zero & size;
     final single = draws.length == 1;
     if (!single) canvas.saveLayer(dst, Paint());
-    for (final (i, (image, src, weight)) in draws.indexed) {
+    for (final (image, src, weight) in draws) {
       if (weight <= 0) continue;
       canvas.drawImageRect(
         image,

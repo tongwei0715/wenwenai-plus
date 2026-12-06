@@ -2,12 +2,9 @@
 // upstream project as a link to its GitHub page.
 
 import 'dart:async';
-import 'dart:math' as math;
-import 'dart:ui' as ui;
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -15,7 +12,6 @@ import '../../l10n/l10n.dart';
 import '../../state/app_info.dart';
 import '../../state/star_prompt.dart' show starLinkOpenerProvider;
 import '../settings/settings_widgets.dart';
-import '../theme/app_icons.dart';
 
 /// 「服务由 liguobao/ds-harness-remote 提供」. Only the project name and its
 /// glyph open the project page, in the browser app as 给项目点 Star does

@@ -114,6 +114,22 @@ void main() {
   });
   tearDown(() => UsageBuild.active = wasActive);
 
+  test('default build keeps UsageBuild.active off and sends nothing on Android', () async {
+    expect(wasActive, isFalse);
+    UsageBuild.active = false;
+    now = DateTime.utc(2026, 10, 28, 9);
+    final c = await start(platform: 'android');
+    expect(resume, isNull);
+    expect(c.usage.observesDaily, isFalse);
+    await c.count(UsageCount.turns, 2);
+    c.usage.chatLogUsage({'inputTokens': 123}, local: false);
+    now = now.add(const Duration(days: 1));
+    await c.usage.foreground();
+    await c.usage.send();
+    expect(http.requests, isEmpty);
+    expect(http.urls, isEmpty);
+  });
+
   test('Android daily activity is on by default; off leaves only that, on the same install id', () async {
     now = DateTime.utc(2026, 10, 28, 9);
     final c = await start(platform: 'android');

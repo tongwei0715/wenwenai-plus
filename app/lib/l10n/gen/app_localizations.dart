@@ -10361,7 +10361,7 @@ abstract class L10n {
   /// No description provided for @companionMemoryUnsupportedHint.
   ///
   /// In zh, this message translates to:
-  /// **'问问Ai 远程中继 中继暂不支持，或这台主机的 问问Ai 桥接太旧。'**
+  /// **'问问Ai 远程中继暂不支持，或这台主机的 问问Ai 桥接太旧。'**
   String get companionMemoryUnsupportedHint;
 
   /// No description provided for @companionMemoryLoadFailed.
@@ -21639,7 +21639,7 @@ abstract class L10n {
   /// No description provided for @iosSpeechCallEndNoRecognizerSignedIn.
   ///
   /// In zh, this message translates to:
-  /// **'当前连接无法用已登录账号识别录音（如经 问问Ai 远程中继 中继）。\n\n请填 DeepSeek API Key 或配置其他云端识别（iOS 暂不支持本地语音模型）。'**
+  /// **'当前连接无法用已登录账号识别录音（如经 问问Ai 远程中继）。\n\n请填 DeepSeek API Key 或配置其他云端识别（iOS 暂不支持本地语音模型）。'**
   String get iosSpeechCallEndNoRecognizerSignedIn;
 
   /// No description provided for @iosPhoneLinkErrorPairingRejected.
@@ -51465,7 +51465,7 @@ abstract class L10n {
   /// No description provided for @viewEmptySubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'遇事不决，随时吩咐 Muse 替你干活'**
+  /// **'遇事不决，随时吩咐 wenwen 替你干活'**
   String get viewEmptySubtitle;
 
   /// No description provided for @viewEmptyStarting.

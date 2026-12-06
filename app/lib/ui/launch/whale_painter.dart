@@ -98,6 +98,7 @@ class WhalePainter extends CustomPainter {
   static const _finalTileSide = 112.0;
   static const _lockupRise = 26.0;
   static const _wordmarkBaseline = _cy + 64.0;
+  static const _bubbleVisScale = 1.23;
 
   // ── 120×120 方案 C 标准矢量轮廓（与 brand_mark.dart / wenwen-icon.svg 1:1 对齐） ──
 
@@ -302,17 +303,21 @@ class WhalePainter extends CustomPainter {
 
   void _paintLogoChoreography(Canvas canvas, Offset center, double t, double coverSide, double tileSide) {
     final icon = scene.icon;
-    // 首帧交接：若系统传了启动图标位图，0–160ms 100% 像素级原位承接，160–410ms 丝滑过渡至矢量双气泡 Logo；
-    // 若系统无图标（Android 8–12 / iOS / 设置页预览），0–220ms 柔和淡入矢量 Logo。
-    final iconFade = icon != null ? (1.0 - Curves.easeInOutCubic.transform(_span(t, 160, 410))) : 0.0;
+    final crouch = t < 175 ? math.sin(math.pi * (t / 175)) : 0.0;
+    final handScale = 1.0 - 0.036 * crouch;
+    final handCoverSide = coverSide * handScale;
+
+    // 首帧交接（60–220ms）：系统图标位图淡出，底部以 100% 不透明同圆心、同直径、同气泡比例（1.23）矢量圆承接，
+    // 彻底消除半透明透底与 t=0.25s 双气泡大小重影；220ms 位图完全退场后，220–430ms 单一纯矢量平滑缩小并形变圆角（60 → 28）。
+    final iconFade = icon != null ? (1.0 - Curves.easeInOutCubic.transform(_span(t, 60, 220))) : 0.0;
     final vectorAppear = icon != null
-        ? Curves.easeInOutCubic.transform(_span(t, 140, 370))
+        ? _clamp01((t - 50) / 20)
         : Curves.easeInOutCubic.transform(_span(t, 0, 210));
 
     if (vectorAppear > 0.004) {
-      // 交接期（140–430ms）从系统图标尺寸平滑收敛至舞台标准尺寸
-      final handOverMorph = icon != null ? (1.0 - Curves.easeInOutCubic.transform(_span(t, 140, 430))) : 0.0;
-      final effectiveSide = _lerp(tileSide, coverSide * 0.88, handOverMorph);
+      final handOverMorph = icon != null ? Curves.easeInOutCubic.transform(_span(t, 220, 430)) : 1.0;
+      final effectiveSide = icon != null ? _lerp(handCoverSide, tileSide, handOverMorph) : tileSide;
+      final tileRadius = icon != null ? _lerp(60.0, 28.0, handOverMorph) : 28.0;
       final unit = effectiveSide / 120.0;
 
       // 圆角蓝底透明度：430–730ms 解构消融为流光波纹，1260–1820ms 凝聚重现
@@ -336,12 +341,18 @@ class WhalePainter extends CustomPainter {
           ..translate(60, 60)
           ..scale(tileScale)
           ..translate(-60, -60);
-        _paintBlueTile(canvas, t, tileAlpha);
+        _paintBlueTile(canvas, t, tileAlpha, tileRadius, handOverMorph);
         canvas.restore();
       }
 
-      // 2b. 计算双气泡 430–1900ms 的 360° 对称环绕回旋与重聚物理轨迹
+      // 2b. 计算双气泡 430–1900ms 的 360° 对称环绕回旋与重聚物理轨迹（居中按 1.23 同步可视比例）
       final (goldOffset, whiteOffset, bubbleTilt, bubbleScale, orbitTrailAlpha) = _bubbleDance(t);
+
+      canvas
+        ..save()
+        ..translate(60, 60)
+        ..scale(_bubbleVisScale)
+        ..translate(-60, -60);
 
       // 环绕阶段尾迹微光弧
       if (orbitTrailAlpha > 0.01) {
@@ -378,10 +389,12 @@ class WhalePainter extends CustomPainter {
       }
 
       // 2c. 绘制左上暖阳金提问气泡 + 两条 #14213D 提问横线
-      _paintGoldBubble(canvas, t, vectorAppear, goldOffset, bubbleTilt, bubbleScale);
+      _paintGoldBubble(canvas, t, vectorAppear, goldOffset, bubbleTilt, bubbleScale, handOverMorph);
 
       // 2d. 绘制右下纯白解答气泡 + #2F5BFF 问号流光描边
-      _paintWhiteBubble(canvas, t, vectorAppear, whiteOffset, -bubbleTilt, bubbleScale);
+      _paintWhiteBubble(canvas, t, vectorAppear, whiteOffset, -bubbleTilt, bubbleScale, handOverMorph);
+
+      canvas.restore();
 
       // 2e. 绘制右上深海蓝 #14213D 胶囊 `ai` 小标（1960–2260ms 卡点点亮，定格保留）
       _paintAiPillBadge(canvas, t, vectorAppear);
@@ -394,8 +407,7 @@ class WhalePainter extends CustomPainter {
 
     // 首帧系统图标置顶叠化（t=0 时 100% 原样覆盖在 cover 方框内，零跳变）
     if (icon != null && iconFade > 0.004) {
-      final handScale = 1.0 - 0.036 * (t < 175 ? math.sin(math.pi * (t / 175)) : 0.0);
-      final side = coverSide * handScale * _lerp(0.90, 1.0, iconFade);
+      final side = handCoverSide;
       canvas.drawImageRect(
         icon,
         Rect.fromLTWH(0, 0, icon.width.toDouble(), icon.height.toDouble()),
@@ -448,18 +460,21 @@ class WhalePainter extends CustomPainter {
     return (push, -push, 0.025 * kiss, 1.0 + 0.024 * kiss, 0.0);
   }
 
-  void _paintBlueTile(Canvas canvas, double t, double alpha) {
+  void _paintBlueTile(Canvas canvas, double t, double alpha, double radius, double morph) {
+    final tile = RRect.fromRectAndRadius(const Rect.fromLTWH(0, 0, 120, 120), Radius.circular(radius));
     // 柔和底部投影
-    canvas.drawRRect(
-      _tileRRect.shift(const Offset(0, 5.5)),
-      Paint()
-        ..color = _c.tileShadow.withValues(alpha: _c.tileShadow.a * alpha)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8.5),
-    );
+    if (morph > 0.01) {
+      canvas.drawRRect(
+        tile.shift(const Offset(0, 5.5)),
+        Paint()
+          ..color = _c.tileShadow.withValues(alpha: _c.tileShadow.a * alpha * morph)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8.5),
+      );
+    }
 
-    // 经典问问蓝圆角底（#3B66FF → #2F5BFF → #1E40AF）
+    // 经典问问蓝圆角底（浅色与深色模式均与默认 mist 图标 #3B66FF→#1E40AF 保持一致）
     canvas.drawRRect(
-      _tileRRect,
+      tile,
       Paint()
         ..shader = ui.Gradient.linear(
           const Offset(0, 0),
@@ -474,26 +489,28 @@ class WhalePainter extends CustomPainter {
     );
 
     // 细腻内高光描边（深色底上提升轮廓精致感）
-    canvas.drawRRect(
-      _tileRRect.deflate(0.6),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.1
-        ..shader = ui.Gradient.linear(
-          const Offset(0, 0),
-          const Offset(120, 120),
-          [
-            Colors.white.withValues(alpha: (_c.darkMode ? 0.30 : 0.22) * alpha),
-            Colors.white.withValues(alpha: 0.04 * alpha),
-          ],
-        ),
-    );
+    if (morph > 0.01) {
+      canvas.drawRRect(
+        tile.deflate(0.6),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.1
+          ..shader = ui.Gradient.linear(
+            const Offset(0, 0),
+            const Offset(120, 120),
+            [
+              Colors.white.withValues(alpha: (_c.darkMode ? 0.30 : 0.22) * alpha * morph),
+              Colors.white.withValues(alpha: 0.04 * alpha * morph),
+            ],
+          ),
+      );
+    }
 
     // 1860–2260ms 重聚完成瞬间的流光外框呼吸
     final sealGlow = math.sin(math.pi * _span(t, 1840, 2280));
     if (sealGlow > 0.01) {
       canvas.drawRRect(
-        _tileRRect.inflate(1.2),
+        tile.inflate(1.2),
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2.4
@@ -509,6 +526,7 @@ class WhalePainter extends CustomPainter {
     Offset offset,
     double tilt,
     double scale,
+    double shadowMorph,
   ) {
     const pivot = Offset(49, 43);
     canvas
@@ -519,12 +537,14 @@ class WhalePainter extends CustomPainter {
       ..translate(-pivot.dx, -pivot.dy);
 
     // 气泡柔和投影
-    canvas.drawPath(
-      _goldBubblePath.shift(const Offset(0, 2.4)),
-      Paint()
-        ..color = Color.fromRGBO(12, 24, 68, 0.18 * masterAlpha)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3.2),
-    );
+    if (shadowMorph > 0.01) {
+      canvas.drawPath(
+        _goldBubblePath.shift(const Offset(0, 2.4)),
+        Paint()
+          ..color = Color.fromRGBO(12, 24, 68, 0.18 * masterAlpha * shadowMorph)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3.2),
+      );
+    }
 
     // 暖阳金渐变主体（#FFD859 → #FFC93C → #F5B118）
     canvas.drawPath(
@@ -579,6 +599,7 @@ class WhalePainter extends CustomPainter {
     Offset offset,
     double tilt,
     double scale,
+    double shadowMorph,
   ) {
     const pivot = Offset(71, 63);
     canvas
@@ -589,12 +610,14 @@ class WhalePainter extends CustomPainter {
       ..translate(-pivot.dx, -pivot.dy);
 
     // 解答气泡叠在金色气泡之上的立体层间阴影
-    canvas.drawPath(
-      _whiteBubblePath.shift(const Offset(0, 3.0)),
-      Paint()
-        ..color = Color.fromRGBO(10, 22, 66, 0.22 * masterAlpha)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4.2),
-    );
+    if (shadowMorph > 0.01) {
+      canvas.drawPath(
+        _whiteBubblePath.shift(const Offset(0, 3.0)),
+        Paint()
+          ..color = Color.fromRGBO(10, 22, 66, 0.22 * masterAlpha * shadowMorph)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4.2),
+      );
+    }
 
     canvas.drawPath(
       _whiteBubblePath,
@@ -713,7 +736,7 @@ class WhalePainter extends CustomPainter {
     if (raw <= 0) return;
     final pop = Curves.easeOutBack.transform(raw);
     final alpha = masterAlpha * _clamp01(raw * 2.4);
-    const pillCenter = Offset(89.8, 26.2);
+    const pillCenter = Offset(92.0, 25.0);
     final pill = RRect.fromRectAndRadius(
       Rect.fromCenter(center: pillCenter, width: 24.4, height: 14.4),
       const Radius.circular(7.2),
@@ -745,20 +768,20 @@ class WhalePainter extends CustomPainter {
 
     // 字母 'a'：圆肚 + 右竖笔
     canvas
-      ..drawCircle(const Offset(86.6, 27.1), 2.25, glyphPaint)
-      ..drawLine(const Offset(88.85, 24.9), const Offset(88.85, 29.4), glyphPaint);
+      ..drawCircle(const Offset(88.8, 25.9), 2.25, glyphPaint)
+      ..drawLine(const Offset(91.05, 23.7), const Offset(91.05, 28.2), glyphPaint);
 
     // 字母 'i'：竖笔 + 暖阳金圆点
     canvas
-      ..drawLine(const Offset(93.2, 25.4), const Offset(93.2, 29.4), glyphPaint)
-      ..drawCircle(const Offset(93.2, 22.8), 1.15, Paint()..color = _c.goldTop.withValues(alpha: alpha));
+      ..drawLine(const Offset(95.4, 24.2), const Offset(95.4, 28.2), glyphPaint)
+      ..drawCircle(const Offset(95.4, 21.6), 1.15, Paint()..color = _c.goldTop.withValues(alpha: alpha));
 
     // 2250ms 点亮瞬间的金色星芒微闪
     final spark = math.sin(math.pi * _span(t, 2120, 2520));
     if (spark > 0.02) {
       canvas
         ..save()
-        ..translate(93.2, 22.8)
+        ..translate(95.4, 21.6)
         ..scale(3.6 * spark)
         ..drawPath(_diamondStar, Paint()..color = _c.goldTop.withValues(alpha: 0.75 * spark * alpha))
         ..restore();
@@ -940,7 +963,7 @@ class WhaleColours {
 
   static const dark = WhaleColours(
     darkMode: true,
-    tileTop: Color(0xFF4772FF),
+    tileTop: Color(0xFF3B66FF),
     tileMid: Color(0xFF2F5BFF),
     tileBottom: Color(0xFF1E40AF),
     tileShadow: Color(0x66060B19),

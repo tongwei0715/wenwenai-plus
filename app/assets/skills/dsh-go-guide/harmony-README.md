@@ -1,11 +1,11 @@
-# Wenwen.ai 使用说明（鸿蒙版） · User guide (HarmonyOS)
+# 问问Ai 使用说明（鸿蒙版） · User guide (HarmonyOS)
 
-> Wenwen.ai 1.7.0
+> Wenwen.ai 1.7.1
 ## 中文
 
 - [对话](zh/01-chat.md)：新对话、模型、图片与语音、插话与排队、提问与授权、消息菜单、对话列表、外接键盘
 - [模型与渠道](zh/02-models.md)：切换模型、思考深度、自定义渠道、模型设置、DeepSeek 账号与 API Key
-- [本机引擎与远程主机](zh/03-engine-hosts.md)：本机或远程、启动与自动启动、Linux 环境、重置、卸载、切换主机、SSH、Wenwen.ai Remote
+- [本机引擎与远程主机](zh/03-engine-hosts.md)：本机或远程、启动与自动启动、Linux 环境、重置、卸载、切换主机、SSH、问问Ai 远程中继
 - [系统操作](zh/04-phone-control.md)：鸿蒙版用它代替手机操控，开启、能做什么、做不到什么、确认方式、交还给你、记录
 - [网页模式](zh/05-web.md)：切换界面、网页里的 App 功能、网页版手机布局
 - [宠物](zh/06-pets.md)：选择宠物、气泡、伙伴小屋、创意工坊

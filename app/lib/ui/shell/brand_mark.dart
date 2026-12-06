@@ -1,10 +1,8 @@
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 
 import '../../state/app_info.dart';
 import '../theme/theme.dart';
-import 'brand_glyph.g.dart';
 
 /// 问问Ai (wenwenai.cn) 方案 C 品牌图标组件（一问一答·对称叙事版，1:1 比例）。
 class BrandMark extends StatelessWidget {
@@ -81,6 +79,14 @@ class _BrandPainter extends CustomPainter {
     final Paint pRight = Paint()
       ..color = style == _Style.mono ? color!.withValues(alpha: 0.92) : const Color(0xFFFFFFFF);
 
+    if (style != _Style.mono) {
+      canvas
+        ..save()
+        ..translate(60, 60)
+        ..scale(1.23)
+        ..translate(-60, -60);
+    }
+
     // 1. 左上暖阳金提问气泡 + 圆润尾巴
     canvas.drawRRect(
       RRect.fromRectAndRadius(const Rect.fromLTWH(24, 24, 50, 38), const Radius.circular(13)),
@@ -133,6 +139,10 @@ class _BrandPainter extends CustomPainter {
         ..color = style == _Style.mono ? const Color(0xFFFFFFFF) : const Color(0xFF2F5BFF)
         ..blendMode = style == _Style.mono ? BlendMode.dstOut : BlendMode.srcOver,
     );
+
+    if (style != _Style.mono) {
+      canvas.restore();
+    }
 
     if (style == _Style.mono) {
       canvas.restore();

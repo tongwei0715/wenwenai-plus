@@ -5583,7 +5583,7 @@ class L10nZh extends L10n {
   String get companionMemoryUnsupported => '这台主机还不能保存她的记忆';
 
   @override
-  String get companionMemoryUnsupportedHint => '问问Ai 远程中继 中继暂不支持，或这台主机的 问问Ai 桥接太旧。';
+  String get companionMemoryUnsupportedHint => '问问Ai 远程中继暂不支持，或这台主机的 问问Ai 桥接太旧。';
 
   @override
   String get companionMemoryLoadFailed => '没读到';
@@ -11644,7 +11644,7 @@ class L10nZh extends L10n {
 
   @override
   String get iosSpeechCallEndNoRecognizerSignedIn =>
-      '当前连接无法用已登录账号识别录音（如经 问问Ai 远程中继 中继）。\n\n请填 DeepSeek API Key 或配置其他云端识别（iOS 暂不支持本地语音模型）。';
+      '当前连接无法用已登录账号识别录音（如经 问问Ai 远程中继）。\n\n请填 DeepSeek API Key 或配置其他云端识别（iOS 暂不支持本地语音模型）。';
 
   @override
   String get iosPhoneLinkErrorPairingRejected => '手机不认这份配对凭据。重新生成一份再导入。';
@@ -28131,7 +28131,7 @@ class L10nZh extends L10n {
   String get viewGreetingNight => '夜深了';
 
   @override
-  String get viewEmptySubtitle => '遇事不决，随时吩咐 Muse 替你干活';
+  String get viewEmptySubtitle => '遇事不决，随时吩咐 wenwen 替你干活';
 
   @override
   String get viewEmptyStarting => '正在启动引擎…';

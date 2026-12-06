@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../l10n/l10n.dart';
 import '../../state/plugins_state.dart';
@@ -189,7 +188,6 @@ class _MarketSliverState extends ConsumerState<MarketSliver> {
         ...section(MarketSection.adapted, l10n.marketSectionAdapted),
         SliverToBoxAdapter(child: _SectionTitle(l10n.marketSectionAll)),
         ...body,
-        const SliverToBoxAdapter(child: _SubmitPlugin()),
       ],
     );
   }
@@ -272,41 +270,6 @@ class _SectionNote extends StatelessWidget {
               ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-/// The market repository's submission guide (GitHub), at the bottom.
-const marketSubmitUrl = 'https://github.com/ccch1mneyyy/dsh-go-market#提交插件';
-
-class _SubmitPlugin extends StatelessWidget {
-  const _SubmitPlugin();
-
-  Future<void> _open(BuildContext context) async {
-    final l10n = context.l10n;
-    final messenger = ScaffoldMessenger.maybeOf(context);
-    final uri = Uri.parse(marketSubmitUrl);
-    if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
-      messenger?.showSnackBar(SnackBar(content: Text(l10n.hubPluginBrowserFailed(uri.host))));
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return Padding(
-      padding: const EdgeInsets.only(top: 24),
-      child: ListPageCard(
-        children: [
-          ListPageRow(
-            icon: AppIcons.add,
-            title: l10n.marketSubmit,
-            subtitle: l10n.marketSubmitHint,
-            chevron: true,
-            onTap: () => unawaited(_open(context)),
-          ),
-        ],
       ),
     );
   }

@@ -12,7 +12,6 @@ import '../../../l10n/l10n.dart';
 import '../../../state/android_features.dart';
 import '../../../state/app_icon_state.dart';
 import '../../common/pressable.dart';
-import '../../shell/brand_glyph.g.dart';
 import '../../theme/theme.dart';
 import '../../common/brief_notice.dart';
 
@@ -266,7 +265,7 @@ class _IconPainter extends CustomPainter {
         const Rect.fromLTWH(0, 0, 108, 108),
         Paint()..shader = ui.Gradient.linear(AppIconArt.start, AppIconArt.end, [art.from, art.to]),
       );
-    // 绘制方案 C 的 4 款差异化桌面图标皮肤预览
+    // 绘制方案 C 的 4 款差异化桌面图标皮肤预览（108 网格下按 0.82 居中缩放，与自适应图标前景层严格一致）
     final isFrost = icon == AppIcon.frost;
     final isInk = icon == AppIcon.ink;
     final leftColor = isFrost ? const Color(0xFF2F5BFF) : const Color(0xFFFFCC40);
@@ -277,17 +276,25 @@ class _IconPainter extends CustomPainter {
         : isInk
         ? const Color(0xFF181A20)
         : const Color(0xFF2F5BFF);
+    canvas
+      ..save()
+      ..translate(54, 54)
+      ..scale(0.738)
+      ..translate(-60, -60);
     final pLeft = Paint()..color = leftColor;
-    canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(28, 28, 30, 23), const Radius.circular(8)), pLeft);
-    final lineP = Paint()..color = lineColor..style = PaintingStyle.stroke..strokeWidth = 2.8..strokeCap = StrokeCap.round;
-    canvas.drawLine(const Offset(35, 37), const Offset(50, 37), lineP);
-    canvas.drawLine(const Offset(35, 43), const Offset(44, 43), lineP);
+    canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(24, 24, 50, 38), const Radius.circular(13)), pLeft);
+    canvas.drawPath(Path()..moveTo(24, 50)..lineTo(39, 61)..lineTo(25.5, 70)..close(), pLeft);
+    final lineP = Paint()..color = lineColor..style = PaintingStyle.stroke..strokeWidth = 4.5..strokeCap = StrokeCap.round;
+    canvas.drawLine(const Offset(36, 39), const Offset(60, 39), lineP);
+    canvas.drawLine(const Offset(36, 48.5), const Offset(50, 48.5), lineP);
     final pRight = Paint()..color = rightColor;
-    canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(44, 42, 32, 25), const Radius.circular(8)), pRight);
-    final qPaint = Paint()..color = qColor..style = PaintingStyle.stroke..strokeWidth = 3.0..strokeCap = StrokeCap.round;
-    final qPath = Path()..moveTo(56, 51)..cubicTo(56, 47, 64, 47, 64, 51.5)..cubicTo(64, 54.5, 60, 55, 60, 58);
+    canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(46, 43, 50, 40), const Radius.circular(13)), pRight);
+    canvas.drawPath(Path()..moveTo(74, 82)..lineTo(85, 82)..lineTo(90.5, 92.5)..close(), pRight);
+    final qPaint = Paint()..color = qColor..style = PaintingStyle.stroke..strokeWidth = 5.0..strokeCap = StrokeCap.round;
+    final qPath = Path()..moveTo(64.5, 57.5)..cubicTo(64.5, 51.5, 77.5, 51.5, 77.5, 58.5)..cubicTo(77.5, 63.2, 71.0, 63.5, 71.0, 68.5);
     canvas.drawPath(qPath, qPaint);
-    canvas.drawCircle(const Offset(60, 62.5), 1.9, Paint()..color = qColor);
+    canvas.drawCircle(const Offset(71.0, 75.8), 3.1, Paint()..color = qColor);
+    canvas.restore();
     canvas
       ..restore()
       // Half of it falls outside the clip: a 1 px line just inside the edge.

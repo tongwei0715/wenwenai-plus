@@ -168,7 +168,7 @@
   "chatSaveToDownloads": "Save to Downloads",
   "chatCopyPath": "Copy path",
   "chatOpenInDefaultApp": "Open in default app",
-  "chatDownloadsFolderHint": "Downloads/Wenwen.ai folder",
+  "chatDownloadsFolderHint": "Downloads/WenWenAi folder",
   "chatSavedToDownloadsPath": "Saved to Downloads/{path}",
   "chatSavedToPath": "Saved to {path}",
   "chatDeliveredFiles": "{count, plural, =1{Delivered 1 file} other{Delivered {count} files}}",

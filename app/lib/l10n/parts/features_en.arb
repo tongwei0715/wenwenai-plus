@@ -335,7 +335,7 @@
   "featuresExportRemoteHint": "Logs aren’t available over Wenwen.ai Remote. Export them from Wenwen.ai Web on your computer.",
   "featuresExportShareHint": "Attach to feedback or send to yourself",
   "featuresExportSaveDownloads": "Save to Downloads",
-  "featuresExportDownloadsHint": "Save in Downloads/Wenwen.ai",
+  "featuresExportDownloadsHint": "Save in Downloads/WenWenAi",
   "featuresExportContents": "All records and attachments from this chat and its subagents",
   "featuresSkillUseHere": "Use in chat",
   "featuresSkillUseNew": "New chat",
