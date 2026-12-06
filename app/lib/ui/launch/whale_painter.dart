@@ -1,47 +1,59 @@
-// The whale launch (lib/launch/whale_motion.dart has its story and timeline), painted.
-//
-// Everything is drawn straight onto the canvas each frame: gradients, a few paths and clips, no
-// layers but a letter's fade. The one blur (the whale's shadow under the water) is a mask filter
-// on a single path. The whale becoming the mark is a contour morph: both outlines sampled to the
-// same points (whale_motion.dart) and blended, the fills clipped to the blend.
-
+// WENWEN_LAUNCH_LOGO_ANIMATION
+// 问问Ai (wenwenai.cn) 4.3 秒纯 Canvas 品牌开机动画（1:1 兼容 WhaleScene / WhalePainter / WhaleColours 契约）。
 import 'dart:math' as math;
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
 import '../../launch/custom_launch.dart';
 import '../../launch/whale_motion.dart';
-import '../../state/app_info.dart';
-import '../shell/brand_glyph.g.dart';
 import '../theme/theme.dart';
 
-typedef _W = WhaleMotion;
+double _clamp01(double v) => v <= 0 ? 0 : (v >= 1 ? 1 : v);
 
-/// What the whale launch keeps between frames: its colours, the system's icon, and the
-/// wordmark's letters laid out once, in [text]'s family (the theme's body style: what a Text
-/// would inherit). [dispose] when the launch screen goes.
+double _span(double t, double a, double b) => _clamp01((t - a) / (b - a));
+
+double _lerp(double a, double b, double t) => a + (b - a) * t;
+
+/// 阻尼弹簧微振（tau >= 0，单位秒，t=0 与稳态均为 0）。
+double _dampedPulse(double tau, {double freq = 4.2, double decay = 6.8}) {
+  if (tau <= 0 || tau >= 1.2) return 0;
+  return math.exp(-tau * decay) * math.sin(2 * math.pi * freq * tau);
+}
+
+/// 开机动画浮现的品牌字标（固定文案，独立于 AppInfo.name）。
+const _wordmarkText = '遇事不决，问问 Ai';
+
+/// 字标在 390 逻辑舞台上的最大宽度（左右各留约 24px 安全边距）。
+const _wordmarkMaxWidth = 342.0;
+
+/// 保持与上游调用方及单元测试完全一致的场景句柄签名。
 class WhaleScene {
   WhaleScene({required this.dark, this.icon, TextStyle? text})
     : colours = dark ? WhaleColours.dark : WhaleColours.light,
-      _style = (text ?? const TextStyle()).merge(
-        AppType.wordmark(size: WhaleMotion.wordmarkSize, color: dark ? LaunchColors.paper : LaunchColors.ink),
-      ) {
-    _letters = [for (final ch in AppInfo.name.split('')) _letter(ch, _style)..layout()];
+      _style = _wordmarkStyle(dark, text) {
+    _letters = [for (final ch in _wordmarkText.split('')) _letter(ch, _style)..layout()];
     _sheened = List.filled(_letters.length, null);
   }
 
+  /// 以 [WhaleMotion.wordmarkSize] 为基准，超宽时按比例缩小字号与字距，保证单行居中不溢出。
+  static TextStyle _wordmarkStyle(bool dark, TextStyle? text) {
+    final base = (text ?? const TextStyle()).merge(
+      AppType.wordmark(size: WhaleMotion.wordmarkSize, color: dark ? LaunchColors.paper : LaunchColors.ink),
+    );
+    final probe = _letter(_wordmarkText, base)..layout();
+    final width = probe.width;
+    probe.dispose();
+    if (width <= _wordmarkMaxWidth) return base;
+    final k = _wordmarkMaxWidth / width;
+    return base.copyWith(fontSize: base.fontSize! * k, letterSpacing: base.letterSpacing! * k);
+  }
+
   final bool dark;
-
-  /// The icon as the system's launch window drew it (with its plate), or null when it drew none.
   final ui.Image? icon;
-
   final WhaleColours colours;
   final TextStyle _style;
   late final List<TextPainter> _letters;
-
-  /// The letters again, under the light that follows the sweep: laid out each frame it crosses.
   late final List<TextPainter?> _sheened;
 
   static TextPainter _letter(String ch, TextStyle style) => TextPainter(
@@ -50,18 +62,16 @@ class WhaleScene {
     textScaler: TextScaler.noScaling,
   );
 
-  /// Letter [i] with the sheen's centre [at] (from the letter's left) across it. Painted at its
-  /// own origin, so the light falls in the same place however the engine places a shader on text.
   TextPainter _sheen(int i, double at) {
     final word = _style.color!;
     final light = Color.lerp(word, colours.sheen, colours.sheenMix)!;
     final style = _style.copyWith(
       foreground: Paint()
-        ..shader = ui.Gradient.linear(Offset(at - 26, 0), Offset(at + 26, 0), [word, light, word], const [0, 0.5, 1]),
+        ..shader = ui.Gradient.linear(Offset(at - 28, 0), Offset(at + 28, 0), [word, light, word], const [0, 0.5, 1]),
     );
-    final letter = _sheened[i] ??= _letter(AppInfo.name[i], style);
+    final letter = _sheened[i] ??= _letter(_wordmarkText[i], style);
     return letter
-      ..text = TextSpan(text: AppInfo.name[i], style: style)
+      ..text = TextSpan(text: _wordmarkText[i], style: style)
       ..layout();
   }
 
@@ -72,8 +82,7 @@ class WhaleScene {
   }
 }
 
-/// The launch at [progress] (0 → 1 over [WhaleMotion.total]), the stage centred on [cover]:
-/// the system's icon square on the screen.
+/// 4.3 秒（4300ms）「问问Ai 双气泡 Logo」旗舰开机动画绘制器。
 class WhalePainter extends CustomPainter {
   WhalePainter({required this.scene, required this.cover, required this.progress}) : super(repaint: progress);
 
@@ -83,926 +92,797 @@ class WhalePainter extends CustomPainter {
 
   WhaleColours get _c => scene.colours;
 
+  static const _cx = WhaleMotion.cx;
+  static const _cy = WhaleMotion.cy;
+  static const _danceTileSide = 124.0;
+  static const _finalTileSide = 112.0;
+  static const _lockupRise = 26.0;
+  static const _wordmarkBaseline = _cy + 64.0;
+
+  // ── 120×120 方案 C 标准矢量轮廓（与 brand_mark.dart / wenwen-icon.svg 1:1 对齐） ──
+
+  static final _tileRRect = RRect.fromRectAndRadius(Rect.fromLTWH(0, 0, 120, 120), Radius.circular(28));
+
+  static final Path _tilePath = Path()..addRRect(_tileRRect);
+
+  static final Path _goldBubblePath = Path()
+    ..moveTo(24, 37)
+    ..cubicTo(24, 29.82, 29.82, 24, 37, 24)
+    ..lineTo(61, 24)
+    ..cubicTo(68.18, 24, 74, 29.82, 74, 37)
+    ..lineTo(74, 49)
+    ..cubicTo(74, 56.18, 68.18, 62, 61, 62)
+    ..lineTo(37, 62)
+    ..lineTo(26.5, 70)
+    ..cubicTo(25.2, 71, 24, 70, 24, 68.4)
+    ..close();
+
+  static final Path _whiteBubblePath = Path()
+    ..moveTo(46, 56)
+    ..cubicTo(46, 48.82, 51.82, 43, 59, 43)
+    ..lineTo(83, 43)
+    ..cubicTo(90.18, 43, 96, 48.82, 96, 56)
+    ..lineTo(96, 70)
+    ..cubicTo(96, 77.18, 90.18, 83, 83, 83)
+    ..lineTo(82, 83)
+    ..lineTo(91, 91.5)
+    ..cubicTo(92.2, 92.6, 90.5, 94.2, 89, 93.4)
+    ..lineTo(74, 83)
+    ..lineTo(59, 83)
+    ..cubicTo(51.82, 83, 46, 77.18, 46, 70)
+    ..close();
+
+  static final Path _qCurvePath = Path()
+    ..moveTo(64.5, 57.5)
+    ..cubicTo(64.5, 51.5, 77.5, 51.5, 77.5, 58.5)
+    ..cubicTo(77.5, 63.2, 71.0, 63.5, 71.0, 68.5);
+
+  static final ui.PathMetric _qMetric = _qCurvePath.computeMetrics().first;
+
+  static final Path _diamondStar = Path()
+    ..moveTo(0, -1)
+    ..quadraticBezierTo(0.18, -0.18, 1, 0)
+    ..quadraticBezierTo(0.18, 0.18, 0, 1)
+    ..quadraticBezierTo(-0.18, 0.18, -1, 0)
+    ..quadraticBezierTo(-0.18, -0.18, 0, -1)
+    ..close();
+
+  // 10 颗克制定向星光粒子：(角度 rad, 起始半径, 飞行距离, 延迟 ms, 大小, 是否星芒, 是否金色)
+  static const List<(double, double, double, double, double, bool, bool)> _motes = [
+    (-2.45, 48, 36, 0, 3.8, true, true),
+    (-1.72, 52, 30, 45, 2.5, false, false),
+    (-0.92, 50, 38, 20, 4.0, true, false),
+    (-0.24, 54, 32, 70, 2.6, false, true),
+    (0.42, 50, 36, 35, 3.6, true, true),
+    (1.08, 52, 30, 85, 2.4, false, false),
+    (1.75, 48, 34, 50, 3.4, true, false),
+    (2.42, 52, 32, 65, 2.6, false, true),
+    (-2.95, 50, 28, 95, 2.3, false, false),
+    (0.05, 44, 40, 15, 3.2, true, true),
+  ];
+
   @override
   void paint(Canvas canvas, Size size) {
-    final t = WhaleMotion.total.inMilliseconds * progress.value;
-    // The stage at the system icon's size, smaller on a short (landscape) screen so the leap fits.
+    final t = WhaleMotion.total.inMilliseconds * _clamp01(progress.value);
     final sc = math.min(cover.width / WhaleMotion.icon, size.height / 620);
-    final view = Rect.fromLTRB(
-      WhaleMotion.cx - cover.center.dx / sc,
-      WhaleMotion.cy - cover.center.dy / sc,
-      WhaleMotion.cx + (size.width - cover.center.dx) / sc,
-      WhaleMotion.cy + (size.height - cover.center.dy) / sc,
-    );
+    final coverSide = cover.width / sc;
+
     canvas
       ..save()
       ..translate(cover.center.dx, cover.center.dy)
       ..scale(sc)
-      ..translate(-WhaleMotion.cx, -WhaleMotion.cy);
-    _scene(canvas, t, view, cover.width / sc);
+      ..translate(-_cx, -_cy);
+
+    _paintScene(canvas, t, coverSide);
     canvas.restore();
   }
 
-  void _scene(Canvas canvas, double t, Rect view, double coverSide) {
-    final w = WhaleMotion.waterAt(t);
-    final above = _surface(t, w, view, down: false);
-    final below = _surface(t, w, view, down: true);
-    final line = WhaleMotion.waterline(t, w);
+  void _paintScene(Canvas canvas, double t, double coverSide) {
+    // ── 整体舞台纵轴与尺寸演进 ──
+    final crouch = t < 175 ? math.sin(math.pi * (t / 175)) : 0.0;
+    final lift = Curves.easeInOutCubic.transform(_span(t, 165, 430));
+    final settleLockup = Curves.easeInOutCubic.transform(_span(t, 2250, 2900));
 
-    _water(canvas, t, w);
-    _ripple(canvas, t, _W.plop, _W.cx, 64, 820, 0.48);
-    _ripple(canvas, t, _W.plop + 135, _W.cx, 40, 720, 0.28);
-    _ripple(canvas, t, _W.breach, _W.leapX + 8, 56, 740, 0.5);
-    _ripple(canvas, t, _W.breach + 165, _W.leapX + 8, 86, 920, 0.28);
-    _foam(canvas, t, _W.plop - 8, _W.cx, 16, 14, 540, 0.55);
-    _foam(canvas, t, _W.breach - 18, _W.leapX + 10, 26, 22, 800, 0.72);
-    _underwater(canvas, t, below);
-    _waterline(canvas, t, w, line);
+    final stageY = _cy + 2.5 * crouch - 8.0 * lift - (_lockupRise - 8.0) * settleLockup;
+    final center = Offset(_cx, stageY);
 
-    // The lockup (mark, bead, wordmark) rises and draws in at the end.
-    final s = _W.settled(t);
-    final lockScale = 1 - (1 - _W.lockScale) * s;
-    canvas
-      ..save()
-      ..translate(_W.cx, _W.cy - _W.rise * s)
-      ..scale(lockScale)
-      ..translate(-_W.cx, -_W.cy);
-    _hop(canvas, t, above, coverSide);
-    _mark(canvas, t);
-    _bead(canvas, t);
-    _sweep(canvas, t);
-    _wordmark(canvas, t, line.alpha);
-    canvas.restore();
+    // 1930ms 重聚落定时的弹性呼吸
+    final mergePulse = _dampedPulse((t - 1890) / 1000, freq: 3.8, decay: 6.2);
+    final breathScale = 1.0 - 0.036 * crouch + 0.038 * lift * (1 - _span(t, 430, 760)) + 0.032 * mergePulse;
+    final tileSide = _lerp(_danceTileSide, _finalTileSide, settleLockup) * breathScale;
 
-    // Over everything: the splashes, the whale in the air (and the water it sheds), the blow.
-    _splash(canvas, t, _W.plop, _W.cx, _W.plopDrops);
-    _splash(canvas, t, _W.breach, _W.leapX + 8, _W.breachDrops);
-    _whaleInAir(canvas, t, above);
-    _blow(canvas, t);
+    // 1. 背景柔光晕与流光波纹（430ms 节拍环 + 430–1520ms 双色电光蓝/暖阳金扩散波纹）
+    _paintAmbientAndWaves(canvas, center, t);
+
+    // 2. 首帧系统图标无缝交接 + 双气泡解构环绕与重聚绘制
+    _paintLogoChoreography(canvas, center, t, coverSide, tileSide);
+
+    // 3. 1740–2380ms 重聚时刻的克制星光粒子
+    _paintStarlightMotes(canvas, center, t);
+
+    // 4. 2350–4300ms 底部流光水线与「问问Ai」字标柔和上浮 + 镜面高光扫过
+    _paintWordmarkLockup(canvas, t);
   }
 
-  // ── The icon: the system's, with its plate, gives way to the plain mark, which hops in ──
-
-  void _hop(Canvas canvas, double t, Path above, double coverSide) {
-    if (t >= _W.hop.$2) return;
-    final g = span(t, _W.gather), h = span(t, _W.hop);
-    // A crouch, a stretch as it springs, a lean back and then nose down into the water.
-    final gather = 0.11 * math.sin(math.pi * g) * (1 - h);
-    final stretch = h > 0 ? 0.085 * math.sin(math.pi * clamp01(h / 0.42)) : 0.0;
-    final dx = -5 * easeOutCubic(h);
-    final dy = h < 0.36 ? -28 * _W.outCurve.transform(h / 0.36) : -28 + 148 * easeInQuad((h - 0.36) / 0.64);
-    final turn = -0.075 * math.sin(math.pi * g) * (1 - h) + 0.58 * easeInQuad(h);
-    final icon = scene.icon;
-    final p = smooth(span(t, _W.plate));
-    // The system's icon fills its square with the visible 72 of the 108 grid; the plain mark is
-    // smaller. The plate fades as the mark inside it shrinks to its own size.
-    final unit = icon == null ? _W.k : lerp(coverSide / _W.iconGrid, _W.k, p);
-    final glyphAlpha = icon == null ? smooth(span(t, (0, 200))) : smooth(clamp01(p * 2.5));
-    final pivot = Offset(_W.cx, _W.cy + 26 * unit);
-    canvas.save();
-    if (t > _W.plop - 120) canvas.clipPath(above);
-    canvas
-      ..translate(pivot.dx + dx, pivot.dy + dy)
-      ..rotate(turn)
-      ..scale(1 + gather * 0.65 - stretch * 0.55, 1 - gather + stretch)
-      ..translate(-pivot.dx, -pivot.dy);
-    _glyph(canvas, unit, glyphAlpha);
-    if (icon != null && p < 1) {
-      canvas.drawImageRect(
-        icon,
-        Rect.fromLTWH(0, 0, icon.width.toDouble(), icon.height.toDouble()),
-        Rect.fromCenter(center: const Offset(_W.cx, _W.cy), width: _W.iconGrid * unit, height: _W.iconGrid * unit),
-        Paint()
-          ..filterQuality = FilterQuality.medium
-          ..color = Color.fromRGBO(255, 255, 255, 1 - p),
-      );
-    }
-    canvas.restore();
-  }
-
-  // ── The mark, crisp once the outline has become it: a breath of light, the bead's weight ──
-
-  void _mark(Canvas canvas, double t) {
-    if (t < _W.morph.$2) return;
-    final land = _W.landScale(t), impact = _W.impact(t);
-    final sy = 1 - 0.105 * impact, sx = 1 / sy;
-    final pivot = _W.bellyPivot;
-    // It dips into the cushion of its belly and springs back up.
-    canvas
-      ..save()
-      ..translate(pivot.dx, pivot.dy + 5.5 * impact)
-      ..rotate(_W.catchTilt(t))
-      ..scale(land * sx, (2 - land) * sy)
-      ..translate(-pivot.dx, -pivot.dy);
-    _glyph(canvas, _W.k, 1, ball: false, flick: _W.flick(t));
-    final glow = _W.seal(t);
-    if (glow > 0.01) {
-      canvas
-        ..save()
-        ..translate(_W.cx - 54 * _W.k, _W.cy - 54 * _W.k)
-        ..scale(_W.k);
-      _edge(canvas, BrandGlyph.body, glow, 1);
-      canvas
-        ..clipPath(BrandGlyph.body)
-        ..drawRect(const Rect.fromLTWH(20, 20, 70, 70), Paint()..color = _innerGlow(glow))
-        ..restore();
-    }
-    canvas.restore();
-  }
-
-  /// The light running round [outline] ([unit] stage px a grid cell).
-  void _edge(Canvas canvas, Path outline, double glow, double unit) {
-    Paint line(Color colour, double alpha, double width) => Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = width * unit
-      ..strokeJoin = StrokeJoin.round
-      ..color = colour.withValues(alpha: alpha);
-    canvas
-      ..drawPath(outline, line(_c.glow, 0.2 * glow, 4.2))
-      ..drawPath(outline, line(_c.glowInner, 0.34 * glow, 1.4));
-  }
-
-  Color _innerGlow(double glow) => _c.glowInner.withValues(alpha: _c.glowPeak * 0.42 * glow);
-
-  // ── The bead: flung from the spout high over the tail, landing in the mark's cradle ──
-
-  void _bead(Canvas canvas, double t) {
-    if (t < _W.bead.$1) return;
-    final ball = _W.ballAt;
-    final p = span(t, _W.bead);
-    Offset at;
-    double size, sy, turn;
-    if (t < _W.bead.$2) {
-      at = _W.beadAt(t);
-      size = lerp(0.42, 1, easeOutCubic(p));
-      final v = _W.beadVelocity(t);
-      final wob = 0.065 * math.sin(t * 0.045) * (1 - p);
-      // A teardrop, drawn out along its way down into the cradle.
-      final approach = smooth(clamp01((p - 0.52) / 0.48));
-      sy = 1 - wob + 0.13 * approach;
-      turn = (math.atan2(v.dy, v.dx) - math.pi / 2) * approach;
-      // A faint wake behind it.
-      final wake = 1 - smooth(clamp01((p - 0.72) / 0.25));
-      if (wake > 0.02) {
-        for (var i = 1; i <= 5; i++) {
-          final tt = t - i * 26;
-          if (tt <= _W.bead.$1) continue;
-          final f = 1 - i / 6;
-          canvas.drawCircle(
-            _W.beadAt(tt),
-            2.4 * f * size,
-            Paint()..color = _c.drop.withValues(alpha: 0.34 * f * f * wake),
-          );
-        }
-      }
-    } else {
-      // From the arriving stretch to a squash against the whale's back, and an elastic rebound.
-      final tau = (t - _W.bead.$2) / 1000;
-      final v = _W.beadVelocity(_W.bead.$2);
-      final squash = math.exp(-tau / 0.14) * math.sin(2 * math.pi * tau / 0.215);
-      final arrive = math.exp(-tau / 0.026);
-      at = ball + Offset(1.6 * _W.impact(t), 6.2 * math.exp(-tau / 0.15) * math.sin(2 * math.pi * tau / 0.255));
-      size = 1;
-      sy = math.max(0.70, 1 + 0.13 * arrive - 0.34 * squash);
-      turn = (math.atan2(v.dy, v.dx) - math.pi / 2) * arrive - 0.18 * squash;
-    }
-    // A clear drop at first, then the mark's colour.
-    final water = 1 - smooth(span(t, _W.beadClear));
-    canvas
-      ..save()
-      ..translate(at.dx, at.dy);
-    if (water > 0.02) {
-      final r = 13 * size;
+  void _paintAmbientAndWaves(Canvas canvas, Offset center, double t) {
+    // 中心能量底晕（在解构至重聚阶段柔和托底，3350ms 前完全收净）
+    final auraIn = Curves.easeInOutCubic.transform(_span(t, 320, 720));
+    final auraOut = 1.0 - Curves.easeInOutCubic.transform(_span(t, 2350, 3250));
+    final aura = auraIn * auraOut;
+    if (aura > 0.005) {
+      const r = 108.0;
       canvas.drawCircle(
-        Offset.zero,
+        center,
         r,
         Paint()
           ..shader = ui.Gradient.radial(
-            Offset.zero,
+            center,
             r,
-            [Color.fromRGBO(255, 255, 255, 0.32 * water), const Color(0x00FFFFFF)],
-            [2 / r, 1],
+            [
+              _c.waveBlue.withValues(alpha: _c.auraPeak * aura),
+              _c.goldTop.withValues(alpha: _c.auraPeak * 0.42 * aura),
+              _c.waveBlue.withValues(alpha: 0),
+            ],
+            const [0.0, 0.48, 1.0],
           ),
       );
     }
-    canvas
-      ..rotate(turn)
-      ..scale(size / sy, size * sy)
-      ..translate(-ball.dx, -ball.dy);
-    _glyph(canvas, _W.k, 1 - water * 0.26, body: false);
-    if (water > 0) {
+
+    // 430ms 节拍 1：首轮柔光脉冲双环
+    _paintWaveRing(canvas, center, t, startMs: 415, durationMs: 620, r0: 54, r1: 124, color: _c.waveBlue, peakAlpha: 0.46, stroke0: 2.8);
+    _paintWaveRing(canvas, center, t, startMs: 455, durationMs: 640, r0: 44, r1: 106, color: _c.goldMid, peakAlpha: 0.38, stroke0: 2.0);
+
+    // 760ms 蓄力 → 1000ms 节拍 3：第二轮双色流光波纹 + 环绕光弧
+    _paintWaveRing(canvas, center, t, startMs: 960, durationMs: 680, r0: 46, r1: 132, color: _c.waveBlue, peakAlpha: 0.42, stroke0: 2.4);
+    _paintWaveRing(canvas, center, t, startMs: 1010, durationMs: 660, r0: 36, r1: 112, color: _c.goldTop, peakAlpha: 0.34, stroke0: 1.8);
+
+    // 520–1620ms 双轨旋转流光弧（呼应双气泡环绕轨迹）
+    final arcIn = Curves.easeInOutCubic.transform(_span(t, 480, 760));
+    final arcOut = 1.0 - Curves.easeInCubic.transform(_span(t, 1260, 1620));
+    final arcAlpha = arcIn * arcOut;
+    if (arcAlpha > 0.01) {
+      final rot = -0.6 + 3.4 * Curves.easeInOutCubic.transform(_span(t, 480, 1620));
+      final r = 64.0 + 10.0 * math.sin(math.pi * _span(t, 480, 1620));
+      final rect = Rect.fromCircle(center: center, radius: r);
       canvas
-        ..drawCircle(ball.translate(-3.6, -4.2), 3.2, Paint()..color = Color.fromRGBO(255, 255, 255, 0.85 * water))
-        ..drawCircle(ball.translate(4.4, 4), 1.4, Paint()..color = Color.fromRGBO(255, 255, 255, 0.45 * water));
+        ..drawArc(
+          rect,
+          rot,
+          1.35,
+          false,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 2.0
+            ..strokeCap = StrokeCap.round
+            ..color = _c.goldMid.withValues(alpha: 0.48 * arcAlpha),
+        )
+        ..drawArc(
+          rect,
+          rot + math.pi,
+          1.35,
+          false,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 2.0
+            ..strokeCap = StrokeCap.round
+            ..color = _c.waveBlue.withValues(alpha: 0.52 * arcAlpha),
+        );
     }
-    canvas.restore();
-    // Motes off its rim as it lands.
-    final tau = (t - _W.bead.$2) / 1000;
-    if (tau > 0 && tau < 0.3) {
-      for (final s in _W.catchSparks) {
-        final tp = (t - _W.bead.$2 - s.delay) / 250;
-        if (tp <= 0 || tp >= 1) continue;
-        final d = s.from + s.reach * easeOutCubic(tp);
-        final m = ball + Offset(math.cos(s.angle) * d, math.sin(s.angle) * d);
-        final alpha = 0.85 * math.pow(1 - tp, 1.35).toDouble() * math.min(1.0, tp / 0.08);
-        final r = s.radius * (1 - 0.4 * tp);
+
+    // 1930ms 节拍 5：双气泡重聚落定光环
+    _paintWaveRing(canvas, center, t, startMs: 1880, durationMs: 560, r0: 54, r1: 102, color: _c.waveBlue, peakAlpha: 0.36, stroke0: 2.2);
+  }
+
+  void _paintWaveRing(
+    Canvas canvas,
+    Offset center,
+    double t, {
+    required double startMs,
+    required double durationMs,
+    required double r0,
+    required double r1,
+    required Color color,
+    required double peakAlpha,
+    required double stroke0,
+  }) {
+    final p = _span(t, startMs, startMs + durationMs);
+    if (p <= 0 || p >= 1) return;
+    final e = Curves.easeOutCubic.transform(p);
+    final r = _lerp(r0, r1, e);
+    final fade = math.min(1.0, p / 0.14) * math.pow(1.0 - p, 1.45).toDouble();
+    canvas.drawCircle(
+      center,
+      r,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = _lerp(stroke0, 0.6, e)
+        ..color = color.withValues(alpha: peakAlpha * fade),
+    );
+  }
+
+  void _paintLogoChoreography(Canvas canvas, Offset center, double t, double coverSide, double tileSide) {
+    final icon = scene.icon;
+    // 首帧交接：若系统传了启动图标位图，0–160ms 100% 像素级原位承接，160–410ms 丝滑过渡至矢量双气泡 Logo；
+    // 若系统无图标（Android 8–12 / iOS / 设置页预览），0–220ms 柔和淡入矢量 Logo。
+    final iconFade = icon != null ? (1.0 - Curves.easeInOutCubic.transform(_span(t, 160, 410))) : 0.0;
+    final vectorAppear = icon != null
+        ? Curves.easeInOutCubic.transform(_span(t, 140, 370))
+        : Curves.easeInOutCubic.transform(_span(t, 0, 210));
+
+    if (vectorAppear > 0.004) {
+      // 交接期（140–430ms）从系统图标尺寸平滑收敛至舞台标准尺寸
+      final handOverMorph = icon != null ? (1.0 - Curves.easeInOutCubic.transform(_span(t, 140, 430))) : 0.0;
+      final effectiveSide = _lerp(tileSide, coverSide * 0.88, handOverMorph);
+      final unit = effectiveSide / 120.0;
+
+      // 圆角蓝底透明度：430–730ms 解构消融为流光波纹，1260–1820ms 凝聚重现
+      final plateDissolve = Curves.easeInOutCubic.transform(_span(t, 430, 730));
+      final plateReform = Curves.easeInOutCubic.transform(_span(t, 1260, 1820));
+      final tileAlpha = vectorAppear * ((1.0 - plateDissolve) + plateDissolve * plateReform);
+      final tileScale = t < 1000
+          ? _lerp(1.0, 0.86, plateDissolve)
+          : _lerp(0.84, 1.0, Curves.easeOutBack.transform(_span(t, 1240, 1880)).clamp(0.0, 1.04));
+
+      canvas
+        ..save()
+        ..translate(center.dx, center.dy)
+        ..scale(unit)
+        ..translate(-60, -60);
+
+      // 2a. 绘制问问蓝圆角底板（#3B66FF → #2F5BFF → #1E40AF）与立体阴影
+      if (tileAlpha > 0.008) {
         canvas
-          ..drawCircle(m, r, Paint()..color = _c.drop.withValues(alpha: alpha))
-          ..drawCircle(
-            m.translate(-0.35, -0.35),
-            r * 0.35,
-            Paint()..color = Color.fromRGBO(255, 255, 255, 0.85 * alpha),
+          ..save()
+          ..translate(60, 60)
+          ..scale(tileScale)
+          ..translate(-60, -60);
+        _paintBlueTile(canvas, t, tileAlpha);
+        canvas.restore();
+      }
+
+      // 2b. 计算双气泡 430–1900ms 的 360° 对称环绕回旋与重聚物理轨迹
+      final (goldOffset, whiteOffset, bubbleTilt, bubbleScale, orbitTrailAlpha) = _bubbleDance(t);
+
+      // 环绕阶段尾迹微光弧
+      if (orbitTrailAlpha > 0.01) {
+        final pivot = const Offset(60, 53);
+        final gPos = const Offset(49, 43) + goldOffset;
+        final wPos = const Offset(71, 63) + whiteOffset;
+        final gAngle = math.atan2(gPos.dy - pivot.dy, gPos.dx - pivot.dx);
+        final wAngle = math.atan2(wPos.dy - pivot.dy, wPos.dx - pivot.dx);
+        final gR = (gPos - pivot).distance;
+        final wR = (wPos - pivot).distance;
+        canvas
+          ..drawArc(
+            Rect.fromCircle(center: pivot, radius: gR),
+            gAngle - 0.68,
+            0.62,
+            false,
+            Paint()
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 3.2
+              ..strokeCap = StrokeCap.round
+              ..color = _c.goldTop.withValues(alpha: 0.42 * orbitTrailAlpha * vectorAppear),
+          )
+          ..drawArc(
+            Rect.fromCircle(center: pivot, radius: wR),
+            wAngle - 0.68,
+            0.62,
+            false,
+            Paint()
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 3.2
+              ..strokeCap = StrokeCap.round
+              ..color = _c.waveBlue.withValues(alpha: 0.42 * orbitTrailAlpha * vectorAppear),
           );
+      }
+
+      // 2c. 绘制左上暖阳金提问气泡 + 两条 #14213D 提问横线
+      _paintGoldBubble(canvas, t, vectorAppear, goldOffset, bubbleTilt, bubbleScale);
+
+      // 2d. 绘制右下纯白解答气泡 + #2F5BFF 问号流光描边
+      _paintWhiteBubble(canvas, t, vectorAppear, whiteOffset, -bubbleTilt, bubbleScale);
+
+      // 2e. 绘制右上深海蓝 #14213D 胶囊 `ai` 小标（1960–2260ms 卡点点亮，定格保留）
+      _paintAiPillBadge(canvas, t, vectorAppear);
+
+      // 2f. 2140–2720ms 斜向镜面高光掠过整个圆角 Logo
+      _paintTileSpecularSweep(canvas, t, tileAlpha);
+
+      canvas.restore();
+    }
+
+    // 首帧系统图标置顶叠化（t=0 时 100% 原样覆盖在 cover 方框内，零跳变）
+    if (icon != null && iconFade > 0.004) {
+      final handScale = 1.0 - 0.036 * (t < 175 ? math.sin(math.pi * (t / 175)) : 0.0);
+      final side = coverSide * handScale * _lerp(0.90, 1.0, iconFade);
+      canvas.drawImageRect(
+        icon,
+        Rect.fromLTWH(0, 0, icon.width.toDouble(), icon.height.toDouble()),
+        Rect.fromCenter(center: center, width: side, height: side),
+        Paint()
+          ..filterQuality = FilterQuality.high
+          ..color = Color.fromRGBO(255, 255, 255, iconFade),
+      );
+    }
+  }
+
+  /// 双气泡围绕中心点 (60, 53) 的 360° 对称环绕与重聚弹性落定。
+  (Offset, Offset, double, double, double) _bubbleDance(double t) {
+    if (t <= 430) return (Offset.zero, Offset.zero, 0.0, 1.0, 0.0);
+    if (t < 1900) {
+      final s = _span(t, 430, 1900);
+      // 430→1000ms 外扩加速起舞，1000→1900ms 沿贝塞尔螺线回旋落回原位（整整一圈 2π 保证零折角）
+      final orbitEase = s < 0.39
+          ? 0.42 * Curves.easeInOutCubic.transform(s / 0.39)
+          : 0.42 + 0.58 * Curves.easeInOutCubic.transform((s - 0.39) / 0.61);
+      final dTheta = 2 * math.pi * orbitEase;
+
+      // sin²(πs)：两端速度为零，消除 s=0 处 pow(s,0.84) 的无穷大导数（气泡瞬间外甩的顿挫）。
+      final se = math.sin(math.pi * s);
+      final radialEnv = se * se;
+      const r0 = 14.8660687; // hypot(11, 10)
+      final r = r0 + 21.5 * radialEnv;
+
+      const pivot = Offset(60, 53);
+      const goldRest = Offset(49, 43);
+      const whiteRest = Offset(71, 63);
+      final baseGoldTheta = math.atan2(goldRest.dy - pivot.dy, goldRest.dx - pivot.dx);
+
+      final gTheta = baseGoldTheta + dTheta;
+      final wTheta = gTheta + math.pi;
+
+      final gNow = pivot + Offset(math.cos(gTheta) * r, math.sin(gTheta) * r);
+      final wNow = pivot + Offset(math.cos(wTheta) * r, math.sin(wTheta) * r);
+
+      final tilt = 0.15 * math.sin(2 * math.pi * orbitEase);
+      final scale = 1.0 + 0.075 * radialEnv;
+      final trail = math.sin(math.pi * s);
+      return (gNow - goldRest, wNow - whiteRest, tilt, scale, trail);
+    }
+
+    // 1900–2300ms 重聚碰撞后的轻微弹性回弹，2300ms 后完全归零静止
+    final kiss = _dampedPulse((t - 1900) / 1000, freq: 4.4, decay: 7.2);
+    if (kiss.abs() < 1e-4) return (Offset.zero, Offset.zero, 0.0, 1.0, 0.0);
+    final push = Offset(-1.8 * kiss, -1.6 * kiss);
+    return (push, -push, 0.025 * kiss, 1.0 + 0.024 * kiss, 0.0);
+  }
+
+  void _paintBlueTile(Canvas canvas, double t, double alpha) {
+    // 柔和底部投影
+    canvas.drawRRect(
+      _tileRRect.shift(const Offset(0, 5.5)),
+      Paint()
+        ..color = _c.tileShadow.withValues(alpha: _c.tileShadow.a * alpha)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8.5),
+    );
+
+    // 经典问问蓝圆角底（#3B66FF → #2F5BFF → #1E40AF）
+    canvas.drawRRect(
+      _tileRRect,
+      Paint()
+        ..shader = ui.Gradient.linear(
+          const Offset(0, 0),
+          const Offset(120, 120),
+          [
+            _c.tileTop.withValues(alpha: alpha),
+            _c.tileMid.withValues(alpha: alpha),
+            _c.tileBottom.withValues(alpha: alpha),
+          ],
+          const [0.0, 0.46, 1.0],
+        ),
+    );
+
+    // 细腻内高光描边（深色底上提升轮廓精致感）
+    canvas.drawRRect(
+      _tileRRect.deflate(0.6),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.1
+        ..shader = ui.Gradient.linear(
+          const Offset(0, 0),
+          const Offset(120, 120),
+          [
+            Colors.white.withValues(alpha: (_c.darkMode ? 0.30 : 0.22) * alpha),
+            Colors.white.withValues(alpha: 0.04 * alpha),
+          ],
+        ),
+    );
+
+    // 1860–2260ms 重聚完成瞬间的流光外框呼吸
+    final sealGlow = math.sin(math.pi * _span(t, 1840, 2280));
+    if (sealGlow > 0.01) {
+      canvas.drawRRect(
+        _tileRRect.inflate(1.2),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.4
+          ..color = _c.goldTop.withValues(alpha: 0.42 * sealGlow * alpha),
+      );
+    }
+  }
+
+  void _paintGoldBubble(
+    Canvas canvas,
+    double t,
+    double masterAlpha,
+    Offset offset,
+    double tilt,
+    double scale,
+  ) {
+    const pivot = Offset(49, 43);
+    canvas
+      ..save()
+      ..translate(pivot.dx + offset.dx, pivot.dy + offset.dy)
+      ..rotate(tilt)
+      ..scale(scale)
+      ..translate(-pivot.dx, -pivot.dy);
+
+    // 气泡柔和投影
+    canvas.drawPath(
+      _goldBubblePath.shift(const Offset(0, 2.4)),
+      Paint()
+        ..color = Color.fromRGBO(12, 24, 68, 0.18 * masterAlpha)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3.2),
+    );
+
+    // 暖阳金渐变主体（#FFD859 → #FFC93C → #F5B118）
+    canvas.drawPath(
+      _goldBubblePath,
+      Paint()
+        ..shader = ui.Gradient.linear(
+          const Offset(24, 24),
+          const Offset(74, 64),
+          [
+            _c.goldTop.withValues(alpha: masterAlpha),
+            _c.goldMid.withValues(alpha: masterAlpha),
+            _c.goldBottom.withValues(alpha: masterAlpha),
+          ],
+          const [0.0, 0.55, 1.0],
+        ),
+    );
+
+    // 两条 #14213D 深海蓝提问胶囊横线：首帧完整显示，环绕后在 1360–1740ms 重新流利书写
+    double line1 = 1.0;
+    double line2 = 1.0;
+    double lineAlpha = masterAlpha;
+    if (t > 430 && t < 1760) {
+      if (t < 1340) {
+        final dim = Curves.easeOutCubic.transform(_span(t, 430, 680));
+        lineAlpha = masterAlpha * _lerp(1.0, 0.32, dim);
+      } else {
+        line1 = Curves.easeOutCubic.transform(_span(t, 1340, 1580));
+        line2 = Curves.easeOutCubic.transform(_span(t, 1480, 1740));
+      }
+    }
+
+    final linePaint = Paint()
+      ..color = const Color(0xFF14213D).withValues(alpha: lineAlpha)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 4.5
+      ..strokeCap = StrokeCap.round;
+
+    if (line1 > 0.01) {
+      canvas.drawLine(const Offset(36, 39), Offset(_lerp(36, 60, line1), 39), linePaint);
+    }
+    if (line2 > 0.01) {
+      canvas.drawLine(const Offset(36, 48.5), Offset(_lerp(36, 50, line2), 48.5), linePaint);
+    }
+
+    canvas.restore();
+  }
+
+  void _paintWhiteBubble(
+    Canvas canvas,
+    double t,
+    double masterAlpha,
+    Offset offset,
+    double tilt,
+    double scale,
+  ) {
+    const pivot = Offset(71, 63);
+    canvas
+      ..save()
+      ..translate(pivot.dx + offset.dx, pivot.dy + offset.dy)
+      ..rotate(tilt)
+      ..scale(scale)
+      ..translate(-pivot.dx, -pivot.dy);
+
+    // 解答气泡叠在金色气泡之上的立体层间阴影
+    canvas.drawPath(
+      _whiteBubblePath.shift(const Offset(0, 3.0)),
+      Paint()
+        ..color = Color.fromRGBO(10, 22, 66, 0.22 * masterAlpha)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4.2),
+    );
+
+    canvas.drawPath(
+      _whiteBubblePath,
+      Paint()..color = const Color(0xFFFFFFFF).withValues(alpha: masterAlpha),
+    );
+
+    // 问号 `?` 描边状态：
+    // - 0–430ms 完整显示（无缝承接系统图标）
+    // - 430–680ms 化为一颗中心蓝光核随气泡轻盈旋转
+    // - 1520–2040ms 问问蓝 #2F5BFF 路径流光描边 + 彗星光头牵引
+    // - 2020–2250ms 底部圆点弹性落定（卡点 2250ms 第 6 拍清脆震动）
+    const qColor = Color(0xFF2F5BFF);
+    if (t <= 680) {
+      final fade = 1.0 - Curves.easeInOutCubic.transform(_span(t, 430, 680));
+      if (fade > 0.01) {
+        canvas
+          ..drawPath(
+            _qCurvePath,
+            Paint()
+              ..color = qColor.withValues(alpha: masterAlpha * fade)
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 5.0
+              ..strokeCap = StrokeCap.round,
+          )
+          ..drawCircle(
+            const Offset(71.0, 75.8),
+            3.1,
+            Paint()..color = qColor.withValues(alpha: masterAlpha * fade),
+          );
+      }
+      if (fade < 0.99) {
+        final core = 1.0 - fade;
+        canvas.drawCircle(
+          const Offset(71, 63),
+          4.2,
+          Paint()..color = qColor.withValues(alpha: 0.45 * core * masterAlpha),
+        );
+      }
+    } else if (t < 1520) {
+      final pulse = 0.38 + 0.18 * math.sin((t - 680) * 0.012);
+      canvas.drawCircle(
+        const Offset(71, 63),
+        4.0,
+        Paint()..color = qColor.withValues(alpha: pulse * masterAlpha),
+      );
+    } else {
+      final strokeP = Curves.easeInOutCubic.transform(_span(t, 1520, 2040));
+      if (strokeP > 0.005) {
+        final sub = strokeP >= 0.999 ? _qCurvePath : _qMetric.extractPath(0, _qMetric.length * strokeP);
+        // 描边期间柔和蓝色辉光衬底
+        final trailGlow = math.sin(math.pi * _span(t, 1520, 2240));
+        if (trailGlow > 0.02) {
+          canvas.drawPath(
+            sub,
+            Paint()
+              ..color = const Color(0xFF6EA0FF).withValues(alpha: 0.45 * trailGlow * masterAlpha)
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 8.5
+              ..strokeCap = StrokeCap.round
+              ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2.6),
+          );
+        }
+        canvas.drawPath(
+          sub,
+          Paint()
+            ..color = qColor.withValues(alpha: masterAlpha)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 5.0
+            ..strokeCap = StrokeCap.round,
+        );
+
+        // 描边行进中的高亮流光笔尖（t=0.42 / 1806ms 正处描边中段高潮）
+        if (strokeP < 0.995) {
+          final tangent = _qMetric.getTangentForOffset(_qMetric.length * strokeP);
+          if (tangent != null) {
+            final tip = tangent.position;
+            canvas
+              ..drawCircle(
+                tip,
+                7.2,
+                Paint()
+                  ..shader = ui.Gradient.radial(
+                    tip,
+                    7.2,
+                    [
+                      _c.goldTop.withValues(alpha: 0.85 * masterAlpha),
+                      qColor.withValues(alpha: 0.35 * masterAlpha),
+                      qColor.withValues(alpha: 0),
+                    ],
+                    const [0.0, 0.48, 1.0],
+                  ),
+              )
+              ..drawCircle(tip, 2.3, Paint()..color = Colors.white.withValues(alpha: masterAlpha));
+          }
+        }
+      }
+
+      // 问号圆点弹性点亮（2020–2250ms）
+      final dotRaw = _span(t, 2010, 2250);
+      if (dotRaw > 0) {
+        final dotScale = Curves.easeOutBack.transform(dotRaw);
+        canvas.drawCircle(
+          const Offset(71.0, 75.8),
+          3.1 * dotScale,
+          Paint()..color = qColor.withValues(alpha: masterAlpha * _clamp01(dotRaw * 2.5)),
+        );
+      }
+    }
+
+    canvas.restore();
+  }
+
+  /// 右上角深海蓝 #14213D 胶囊 `ai` 小标（1960–2260ms 弹性点亮并定格保留）。
+  void _paintAiPillBadge(Canvas canvas, double t, double masterAlpha) {
+    final raw = _span(t, 1960, 2260);
+    if (raw <= 0) return;
+    final pop = Curves.easeOutBack.transform(raw);
+    final alpha = masterAlpha * _clamp01(raw * 2.4);
+    const pillCenter = Offset(89.8, 26.2);
+    final pill = RRect.fromRectAndRadius(
+      Rect.fromCenter(center: pillCenter, width: 24.4, height: 14.4),
+      const Radius.circular(7.2),
+    );
+
+    canvas
+      ..save()
+      ..translate(pillCenter.dx, pillCenter.dy)
+      ..scale(pop)
+      ..translate(-pillCenter.dx, -pillCenter.dy);
+
+    // 胶囊底色 #14213D + 细腻高光边
+    canvas
+      ..drawRRect(pill, Paint()..color = const Color(0xFF14213D).withValues(alpha: alpha))
+      ..drawRRect(
+        pill,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 0.75
+          ..color = const Color(0xFF6B93FF).withValues(alpha: 0.45 * alpha),
+      );
+
+    // 纯矢量绘制精致 `ai` 字样（零字体依赖，任意字号锐利一致）
+    final glyphPaint = Paint()
+      ..color = Colors.white.withValues(alpha: alpha)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.55
+      ..strokeCap = StrokeCap.round;
+
+    // 字母 'a'：圆肚 + 右竖笔
+    canvas
+      ..drawCircle(const Offset(86.6, 27.1), 2.25, glyphPaint)
+      ..drawLine(const Offset(88.85, 24.9), const Offset(88.85, 29.4), glyphPaint);
+
+    // 字母 'i'：竖笔 + 暖阳金圆点
+    canvas
+      ..drawLine(const Offset(93.2, 25.4), const Offset(93.2, 29.4), glyphPaint)
+      ..drawCircle(const Offset(93.2, 22.8), 1.15, Paint()..color = _c.goldTop.withValues(alpha: alpha));
+
+    // 2250ms 点亮瞬间的金色星芒微闪
+    final spark = math.sin(math.pi * _span(t, 2120, 2520));
+    if (spark > 0.02) {
+      canvas
+        ..save()
+        ..translate(93.2, 22.8)
+        ..scale(3.6 * spark)
+        ..drawPath(_diamondStar, Paint()..color = _c.goldTop.withValues(alpha: 0.75 * spark * alpha))
+        ..restore();
+    }
+
+    canvas.restore();
+  }
+
+  /// 斜向镜面高光扫过圆角底板（2140–2740ms）。
+  void _paintTileSpecularSweep(Canvas canvas, double t, double tileAlpha) {
+    final sw = _span(t, 2140, 2740);
+    if (sw <= 0 || sw >= 1 || tileAlpha <= 0.02) return;
+    final x = -28.0 + 176.0 * Curves.easeInOutCubic.transform(sw);
+    final peak = _c.sweepPeak * tileAlpha * math.sin(math.pi * sw);
+
+    Paint band(double from, double to, double a) => Paint()
+      ..shader = ui.Gradient.linear(
+        Offset(from, 0),
+        Offset(to, 0),
+        [const Color(0x00FFFFFF), Color.fromRGBO(255, 255, 255, a), const Color(0x00FFFFFF)],
+        const [0.0, 0.5, 1.0],
+      );
+
+    canvas
+      ..save()
+      ..clipPath(_tilePath)
+      ..translate(x, 60)
+      ..rotate(0.36)
+      ..drawRect(const Rect.fromLTWH(-14, -90, 28, 180), band(-14, 14, peak))
+      ..drawRect(const Rect.fromLTWH(-24, -90, 7, 180), band(-24, -17, peak * 0.48))
+      ..restore();
+  }
+
+  /// 1740–2380ms 重聚时刻散发的克制双色星光粒子。
+  void _paintStarlightMotes(Canvas canvas, Offset center, double t) {
+    if (t < 1740 || t >= 2420) return;
+    for (final (angle, r0, reach, delay, size, isStar, isGold) in _motes) {
+      final p = _span(t, 1740 + delay, 2320 + delay);
+      if (p <= 0 || p >= 1) continue;
+      final e = Curves.easeOutCubic.transform(p);
+      final dist = r0 + reach * e;
+      final pos = center + Offset(math.cos(angle) * dist, math.sin(angle) * dist);
+      final alpha = math.min(1.0, p / 0.15) * math.pow(1.0 - p, 1.5).toDouble();
+      final color = (isGold ? _c.goldTop : _c.waveBlue).withValues(alpha: 0.85 * alpha);
+      final curSize = size * (1.0 - 0.35 * e);
+      if (isStar) {
+        canvas
+          ..save()
+          ..translate(pos.dx, pos.dy)
+          ..rotate(0.4 * e)
+          ..scale(curSize * 1.45)
+          ..drawPath(_diamondStar, Paint()..color = color)
+          ..restore();
+      } else {
+        canvas.drawCircle(pos, curSize, Paint()..color = color);
       }
     }
   }
 
-  // ── The light crossing the mark once, a fainter glint trailing it ──
-
-  void _sweep(Canvas canvas, double t) {
-    final sw = span(t, _W.sweep);
-    if (sw <= 0 || sw >= 1) return;
-    final x = 22 + _W.sweepCurve.transform(sw) * 82 - 10;
-    Paint band(double from, double to, double alpha) => Paint()
-      ..shader = ui.Gradient.linear(
-        Offset(from, 0),
-        Offset(to, 0),
-        [const Color(0x00FFFFFF), Color.fromRGBO(255, 255, 255, alpha), const Color(0x00FFFFFF)],
-        const [0, 0.5, 1],
+  /// 2320–4300ms 底部流光托线、品牌字标 `遇事不决，问问 Ai` 逐字上浮与 2900–3380ms 镜面流光。
+  void _paintWordmarkLockup(Canvas canvas, double t) {
+    // 柔和流光基线（2320ms 浮现，托举文字升起后于 3340ms 静谧隐去）
+    final lineIn = Curves.easeInOutCubic.transform(_span(t, 2320, 2620));
+    final lineOut = 1.0 - Curves.easeInOutCubic.transform(_span(t, 2980, 3360));
+    final lineAlpha = lineIn * lineOut;
+    if (lineAlpha > 0.01) {
+      final half = 54.0 * lineIn;
+      final c = _c.waveBlue.withValues(alpha: 0.45 * lineAlpha);
+      canvas.drawLine(
+        Offset(_cx - half, _wordmarkBaseline + 8),
+        Offset(_cx + half, _wordmarkBaseline + 8),
+        Paint()
+          ..strokeWidth = 1.25
+          ..strokeCap = StrokeCap.round
+          ..shader = ui.Gradient.linear(
+            Offset(_cx - half, 0),
+            Offset(_cx + half, 0),
+            [c.withValues(alpha: 0), c, c, c.withValues(alpha: 0)],
+            const [0.0, 0.28, 0.72, 1.0],
+          ),
       );
-    canvas
-      ..save()
-      ..translate(_W.cx - 54 * _W.k, _W.cy - 54 * _W.k)
-      ..scale(_W.k)
-      ..clipPath(_markInk)
-      ..translate(x, 54)
-      ..rotate(0.32)
-      ..drawRect(const Rect.fromLTWH(-10, -60, 20, 120), band(-10, 10, _c.sweep))
-      ..drawRect(const Rect.fromLTWH(-17, -60, 6, 120), band(-17, -11, _c.sweep * 0.45))
-      ..restore();
-  }
-
-  static final _markInk = Path()
-    ..addPath(BrandGlyph.body, Offset.zero)
-    ..addPath(BrandGlyph.bubble, Offset.zero);
-
-  // ── The water's surface: on the water, then rising with the lockup as the wordmark's line ──
-
-  void _waterline(Canvas canvas, double t, WaterState w, ({double y, double half, double alpha}) line) {
-    if (line.alpha <= 0 || line.half <= 0.5) return;
-    final path = Path();
-    var first = true;
-    for (var x = _W.cx - line.half; x <= _W.cx + line.half; x += 2.5) {
-      final y = _W.surfaceY(x, t, w.amp, line.y);
-      first ? path.moveTo(x, y) : path.lineTo(x, y);
-      first = false;
     }
-    final c = _c.water.withValues(alpha: _c.waterLine * line.alpha);
-    canvas.drawPath(
-      path,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = lerp(1.45, 1.05, w.narrow)
-        ..strokeCap = StrokeCap.round
-        ..shader = ui.Gradient.linear(
-          Offset(_W.cx - line.half, 0),
-          Offset(_W.cx + line.half, 0),
-          [c.withValues(alpha: 0), c, c, c.withValues(alpha: 0)],
-          const [0, 1 / 3, 2 / 3, 1],
-        ),
-    );
-  }
 
-  // ── The wordmark's letters coming up through the line, one by one ──
-
-  void _wordmark(Canvas canvas, double t, double lineAlpha) {
-    if (t < _W.letters) return;
+    if (t < 2260) return;
     final letters = scene._letters;
-    final total = letters.fold<double>(0, (sum, l) => sum + l.width);
-    final sh = span(t, _W.sheen);
-    final sheen = sh > 0 && sh < 1 ? _W.cx - total * 0.78 + _W.sweepCurve.transform(sh) * total * 1.56 : null;
-    final rings = <(double, double)>[];
-    canvas
-      ..save()
-      ..clipRect(Rect.fromLTRB(-1e4, -1e4, 1e4, _W.baseline + 5.2));
-    var x = _W.cx - total / 2;
+    final totalWidth = letters.fold<double>(0, (sum, l) => sum + l.width);
+    final sh = _span(t, 2900, 3700);
+    final sheenX = sh > 0 && sh < 1
+        ? _cx - totalWidth * 0.75 + Curves.easeInOutCubic.transform(sh) * totalWidth * 1.5
+        : null;
+
+    var x = _cx - totalWidth / 2;
     for (var i = 0; i < letters.length; i++) {
       final letter = letters[i];
-      final at = _W.letters + i * _W.letterGap;
-      if (AppInfo.name[i] != ' ') {
-        rings.add((x + letter.width / 2, at));
-        final p = span(t, (at, at + 460));
+      final startAt = 2280.0 + i * 72.0;
+      if (_wordmarkText[i] != ' ') {
+        final p = _span(t, startAt, startAt + 430.0);
         if (p > 0) {
+          final ease = Curves.easeOutCubic.transform(p);
+          final riseOffset = 14.0 * (1.0 - ease);
           final top =
-              _W.baseline +
-              30 * (1 - easeOutBack(p, 2.15)) -
-              letter.computeDistanceToActualBaseline(TextBaseline.alphabetic);
-          final alpha = clamp01(p * 3.2);
-          if (alpha < 1) {
+              _wordmarkBaseline + riseOffset - letter.computeDistanceToActualBaseline(TextBaseline.alphabetic);
+          final alpha = _clamp01(p * 2.2) * ease + (1 - ease) * _clamp01(p * 1.6);
+          final clampedAlpha = _clamp01(alpha);
+
+          if (clampedAlpha < 0.999) {
             canvas.saveLayer(
-              Rect.fromLTWH(x - 2, top - 2, letter.width + 4, letter.height + 4),
-              Paint()..color = Color.fromRGBO(0, 0, 0, alpha),
+              Rect.fromLTWH(x - 3, top - 3, letter.width + 6, letter.height + 6),
+              Paint()..color = Color.fromRGBO(0, 0, 0, clampedAlpha),
             );
           }
-          if (sheen != null) {
+          if (sheenX != null) {
             canvas
               ..save()
               ..translate(x, top);
-            scene._sheen(i, sheen - x).paint(canvas, Offset.zero);
+            scene._sheen(i, sheenX - x).paint(canvas, Offset.zero);
             canvas.restore();
           } else {
             letter.paint(canvas, Offset(x, top));
           }
-          if (alpha < 1) canvas.restore();
+          if (clampedAlpha < 0.999) canvas.restore();
         }
       }
       x += letter.width;
-    }
-    canvas.restore();
-    // A small ring on the line where each letter breaks through.
-    if (lineAlpha <= 0.02) return;
-    for (final (rx, at) in rings) {
-      final tp = (t - at) / 280;
-      if (tp <= 0 || tp >= 1) continue;
-      final r = 2 + 12 * easeOutCubic(tp);
-      canvas.drawOval(
-        Rect.fromCenter(center: Offset(rx, _W.baseline + 5), width: 2 * r, height: 2 * r * 0.22),
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.1
-          ..color = _c.water.withValues(alpha: 0.55 * math.pow(1 - tp, 1.5).toDouble() * lineAlpha),
-      );
-    }
-  }
-
-  // ── The mark (in the launcher's 108 grid, centred on the stage at [unit] a cell) ──
-
-  void _glyph(Canvas canvas, double unit, double alpha, {bool body = true, bool ball = true, double flick = 0}) {
-    if (alpha <= 0) return;
-    final dark = scene.dark;
-    Paint fill(Shader shader) => Paint()
-      ..shader = shader
-      ..color = Color.fromRGBO(0, 0, 0, alpha);
-    canvas
-      ..save()
-      ..translate(_W.cx - 54 * unit, _W.cy - 54 * unit)
-      ..scale(unit);
-    if (body) {
-      final wags = flick.abs() > 0.002;
-      if (wags) {
-        canvas
-          ..save()
-          ..clipPath(_notFin)
-          ..drawPath(BrandGlyph.body, fill(dark ? BrandGlyph.tailDark : BrandGlyph.tailLight))
-          ..restore()
-          // A soft fillet at the joint: no hairline gap while the fin wags.
-          ..drawCircle(
-            WhaleMotion.finJoint.translate(0, -0.2),
-            1.9,
-            Paint()..color = _c.finJoint.withValues(alpha: alpha),
-          );
-      } else {
-        canvas.drawPath(BrandGlyph.body, fill(dark ? BrandGlyph.tailDark : BrandGlyph.tailLight));
-      }
-      const j = WhaleMotion.finJoint;
-      canvas
-        ..save()
-        ..translate(j.dx, j.dy)
-        ..rotate(flick)
-        ..translate(-j.dx, -j.dy)
-        ..drawPath(BrandGlyph.fin, fill(dark ? BrandGlyph.finDark : BrandGlyph.finLight))
-        ..restore()
-        ..drawPath(BrandGlyph.belly, fill(dark ? BrandGlyph.bellyDark : BrandGlyph.bellyLight));
-    }
-    if (ball) canvas.drawPath(BrandGlyph.bubble, fill(dark ? BrandGlyph.bubbleDark : BrandGlyph.bubbleLight));
-    canvas.restore();
-  }
-
-  static final _notFin = Path()
-    ..fillType = PathFillType.evenOdd
-    ..addRect(const Rect.fromLTWH(0, 0, 108, 108))
-    ..addPath(BrandGlyph.fin, Offset.zero);
-
-  // ── Water ──
-
-  /// Above ([down] false) or below the surface, across the whole visible stage.
-  Path _surface(double t, WaterState w, Rect view, {required bool down}) {
-    final path = Path()..moveTo(view.left - 4, down ? view.bottom : view.top);
-    for (var x = view.left - 4; x <= view.right + 4; x += 3) {
-      path.lineTo(x, WhaleMotion.surfaceY(x, t, w.amp));
-    }
-    return path
-      ..lineTo(view.right + 4, down ? view.bottom : view.top)
-      ..close();
-  }
-
-  /// The body of water: deepening downward from the surface, fading out to both sides, and a few
-  /// faint bright ribbons just under the surface.
-  void _water(Canvas canvas, double t, WaterState w) {
-    final alpha = w.grow * w.fill;
-    if (alpha <= 0 || w.half <= 0) return;
-    final path = Path()..moveTo(_W.cx - w.half, _W.surfaceY(_W.cx - w.half, t, w.amp));
-    for (var x = _W.cx - w.half + 3; x <= _W.cx + w.half; x += 3) {
-      path.lineTo(x, _W.surfaceY(x, t, w.amp));
-    }
-    path
-      ..lineTo(_W.cx + w.half, _W.waterY + 90)
-      ..lineTo(_W.cx - w.half, _W.waterY + 90)
-      ..close();
-    canvas
-      ..save()
-      ..clipPath(path);
-    // Fading out to both sides over the outer thirds (the shader), and downward (thin bands, each
-    // as strong as its depth): 94 deep from just over the surface.
-    final c = _c.water;
-    final sides = ui.Gradient.linear(
-      Offset(_W.cx - w.half, 0),
-      Offset(_W.cx + w.half, 0),
-      [c.withValues(alpha: 0), c, c, c.withValues(alpha: 0)],
-      const [0, 1 / 3, 2 / 3, 1],
-    );
-    const top = _W.waterY - 4, depth = 94.0, bands = 32;
-    for (var i = 0; i < bands; i++) {
-      final v = (i + 0.5) / bands;
-      final down = v < 0.5 ? lerp(1, 0.38, v * 2) : lerp(0.38, 0, v * 2 - 1);
-      canvas.drawRect(
-        Rect.fromLTRB(_W.cx - w.half, top + depth * i / bands, _W.cx + w.half, top + depth * (i + 1) / bands),
-        Paint()
-          ..isAntiAlias = false
-          ..shader = sides
-          ..color = Color.fromRGBO(0, 0, 0, _c.waterFill * down * alpha),
-      );
-    }
-    for (var i = 0; i < 3; i++) {
-      final y = _W.waterY + 12 + i * 13;
-      final x = _W.cx + (i - 1) * 48 + math.sin(t * 0.0022 + i * 2.1) * 18;
-      final half = (36 - i * 7) * (w.half / (1.32 * _W.icon));
-      canvas.drawPath(
-        Path()
-          ..moveTo(x - half, y)
-          ..quadraticBezierTo(x, y + math.sin(t * 0.004 + i) * 2.2, x + half, y),
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.1
-          ..color = c.withValues(alpha: (0.11 - i * 0.025) * alpha * alpha),
-      );
-    }
-    canvas.restore();
-  }
-
-  /// A ring spreading on the surface, thinning as it goes.
-  void _ripple(Canvas canvas, double t, double at, double x, double maxR, double life, double a0) {
-    final tau = (t - at) / life;
-    if (tau <= 0 || tau >= 1) return;
-    final r = maxR * easeOutCubic(tau);
-    canvas.drawOval(
-      Rect.fromCenter(center: Offset(x, WhaleMotion.waterY), width: 2 * r, height: 2 * r * 0.18),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = lerp(1.35, 0.45, tau)
-        ..color = _c.water.withValues(alpha: a0 * math.pow(1 - tau, 1.65).toDouble()),
-    );
-  }
-
-  /// White water: soft puffs that swell along the surface where it broke, and melt away.
-  void _foam(Canvas canvas, double t, double at, double x0, double spread, double size, double life, double a0) {
-    final tau = (t - at) / life;
-    if (tau <= 0 || tau >= 1) return;
-    for (var i = 0; i < 6; i++) {
-      final off = (i - 2.5) / 2.5;
-      final local = clamp01(tau * (1 + off.abs() * 0.38));
-      if (local >= 1) continue;
-      final rx = size * (0.52 + 0.48 * easeOutCubic(local)) * (1 - 0.22 * off.abs());
-      final alpha = a0 * math.pow(1 - local, 1.38).toDouble() * math.min(1.0, local / 0.08);
-      final x = x0 + off * spread * (0.55 + 0.45 * easeOutCubic(local));
-      canvas
-        ..save()
-        ..translate(x, WhaleMotion.waterY)
-        ..scale(1, 0.44)
-        ..drawCircle(Offset.zero, rx, _puff(Offset.zero, rx, alpha))
-        ..restore();
-    }
-  }
-
-  Paint _puff(Offset centre, double r, double alpha) => Paint()
-    ..shader = ui.Gradient.radial(
-      centre,
-      r,
-      [_c.mist.withValues(alpha: alpha), _c.mist.withValues(alpha: alpha * 0.52), _c.mist.withValues(alpha: 0)],
-      const [0, 0.45, 1],
-    );
-
-  /// Under the surface: the whale's soft shadow diving and turning up toward the breach, and
-  /// bubbles rising from where it passed.
-  void _underwater(Canvas canvas, double t, Path below) {
-    final un = span(t, _W.under);
-    if (un <= 0 || un >= 1) return;
-    canvas
-      ..save()
-      ..clipPath(below);
-    // The shadow: the whale's silhouette alone, upside down along its way, blurred.
-    final sh = _W.shadowAt(t);
-    final phase = t * 0.0175;
-    final c = _c.back;
-    canvas
-      ..save()
-      ..translate(sh.at.dx, sh.at.dy)
-      ..rotate(sh.angle)
-      ..scale(0.44 * sh.scale, -0.44 * sh.scale)
-      ..translate(-WhaleBody.pivot, 0)
-      ..drawPath(
-        _silhouette(Spine(0, 0.009, phase), 0.3 * math.sin(phase - 0.9)),
-        Paint()
-          ..shader = ui.Gradient.linear(const Offset(0, -36), const Offset(0, 30), c, const [0, 0.5, 1])
-          ..color = Color.fromRGBO(0, 0, 0, 0.25 * math.pow(math.sin(math.pi * un), 0.85).toDouble())
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.7 / 0.44),
-      )
-      ..restore();
-    for (final b in _W.underBubbles) {
-      final p = (t - _W.under.$1 - b.delay) / b.life;
-      if (p <= 0 || p >= 1) continue;
-      final centre = Offset(
-        b.from.dx + b.sway * math.sin(p * b.wobble + b.phase),
-        b.from.dy - (b.from.dy - _W.waterY + 4) * easeOutCubic(p),
-      );
-      final r = b.radius * (0.75 + 0.35 * p);
-      final a = math.min(1.0, p / 0.12) * (1 - p);
-      canvas
-        ..drawCircle(centre, r, Paint()..color = _c.water.withValues(alpha: 0.16 * a))
-        ..drawCircle(
-          centre,
-          r,
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 0.85
-            ..color = _c.water.withValues(alpha: 0.65 * a),
-        );
-      if (r > 1.7) {
-        canvas.drawCircle(
-          centre.translate(-r * 0.32, -r * 0.32),
-          r * 0.28,
-          Paint()..color = Color.fromRGBO(255, 255, 255, 0.55 * a),
-        );
-      }
-    }
-    canvas.restore();
-  }
-
-  /// Body, fin, fluke and flipper as one outline (one paint: no darker overlaps).
-  static Path _silhouette(Spine sp, double flap) {
-    Float64List hinge(Offset at, double extra) {
-      final a = sp.map(at.dx, at.dy);
-      final r = sp.angle(at.dx) + extra, c = math.cos(r), s = math.sin(r);
-      return Float64List.fromList([c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, a.dx, a.dy, 0, 1]);
-    }
-
-    return Path()
-      ..addPath(WhaleBody.body.path(sp.map), Offset.zero)
-      ..addPath(_dorsalTurned.path(sp.map), Offset.zero)
-      ..addPath(WhaleBody.fluke, Offset.zero, matrix4: hinge(WhaleBody.flukeAt, flap))
-      ..addPath(_flipperTurned, Offset.zero, matrix4: hinge(WhaleBody.flipperAt, 0));
-  }
-
-  // The dorsal nub and the flipper are drawn the other way round from the body and the fluke:
-  // reversed here, so where they overlap the body the silhouette's windings add up, not cancel.
-  static final _dorsalTurned = PathCommands.parse('M44 -21 L64 -22 C60 -24 59 -26 60 -29 C54 -31 49 -27 44 -21 Z');
-  static final _flipperTurned = PathCommands.parse(
-    'M6 -3 L-4 -6 C-12 1 -22 9 -35 19 C-39 22 -43 24 -44 27 C-45 31 -38 31 -32 28 C-14 20 -2 9 6 -3 Z',
-  ).path();
-
-  // ── Splashes ──
-
-  /// Drops thrown up from the surface; each is gone the moment it falls back in.
-  void _splash(Canvas canvas, double t, double at, double x0, List<Drop> drops) {
-    const g = 1480.0;
-    for (final d in drops) {
-      final tau = (t - at - d.delay) / 1000;
-      if (tau <= 0) continue;
-      final x = x0 + d.vx * tau, y = WhaleMotion.waterY - 2 + d.vy * tau + 0.5 * g * tau * tau;
-      final vy = d.vy + g * tau;
-      if (vy > 0 && y > WhaleMotion.waterY - 1) continue;
-      _drop(canvas, Offset(x, y), d.vx, vy, d.radius, math.min(1.0, tau / 0.028) * (1 - clamp01((tau - 0.32) / 0.26)));
-    }
-  }
-
-  /// A drop in flight: a bead with a tail tapering back along its path, longer the faster it goes;
-  /// a big one catches the light.
-  void _drop(Canvas canvas, Offset at, double vx, double vy, double r, double alpha) {
-    if (alpha <= 0) return;
-    final v = math.max(math.sqrt(vx * vx + vy * vy), 1e-6);
-    final len = math.min(r * 3.4, v * 0.0115);
-    final paint = Paint()..color = _c.drop.withValues(alpha: alpha);
-    if (len <= r * 1.15) {
-      canvas.drawCircle(at, r, paint);
-    } else {
-      final ux = vx / v, uy = vy / v, a = math.atan2(uy, ux);
-      final x = at.dx, y = at.dy;
-      final path = Path()
-        ..moveTo(x + uy * r, y - ux * r)
-        ..arcTo(Rect.fromCircle(center: at, radius: r), a - math.pi / 2, math.pi, false)
-        ..quadraticBezierTo(
-          x - ux * len * 0.45 - uy * r * 0.5,
-          y - uy * len * 0.45 + ux * r * 0.5,
-          x - ux * len,
-          y - uy * len,
-        )
-        ..quadraticBezierTo(
-          x - ux * len * 0.45 + uy * r * 0.5,
-          y - uy * len * 0.45 - ux * r * 0.5,
-          x + uy * r,
-          y - ux * r,
-        )
-        ..close();
-      canvas.drawPath(path, paint);
-    }
-    if (r >= 1.45) {
-      canvas.drawCircle(
-        at.translate(-r * 0.25, -r * 0.28),
-        r * 0.32,
-        Paint()..color = Color.fromRGBO(255, 255, 255, 0.55 * alpha),
-      );
-    }
-  }
-
-  // ── The whale in the air, and as it becomes the mark ──
-
-  void _whaleInAir(Canvas canvas, double t, Path above) {
-    if (t < _W.breach - 60 || t >= _W.morph.$2) return;
-    // Water streaming off it as it breaks out, falling back into the sea.
-    const g = 1280.0;
-    for (final d in _W.shedDrops) {
-      final tau = (t - d.at) / 1000;
-      if (tau <= 0 || tau > d.life || d.from.dy > _W.waterY + 4) continue;
-      final y = d.from.dy + d.vy * tau + 0.5 * g * tau * tau;
-      if (y > _W.waterY) continue;
-      _drop(
-        canvas,
-        Offset(d.from.dx + d.vx * tau, y),
-        d.vx,
-        d.vy + g * tau,
-        d.radius,
-        math.min(1.0, tau / 0.03) * (1 - tau / d.life),
-      );
-    }
-    final pose = _W.pose(t);
-    final detail = 1 - smooth(span(t, _W.detailFade));
-    canvas.save();
-    if (pose.u < 0.4) canvas.clipPath(above);
-    if (t < _W.morph.$1) {
-      _whale(
-        canvas,
-        pose,
-        detail: detail,
-        dorsal: 1 - smooth(span(t, _W.dorsalHide)),
-        flukeUnder: 1 - smooth(span(t, _W.flukeUnder)),
-        wet: 1 - smooth(span(t, _W.wet)),
-      );
-    } else {
-      if (t > _W.rest) {
-        final land = _W.landScale(t), pivot = _W.bellyPivot;
-        canvas
-          ..translate(pivot.dx, pivot.dy)
-          ..scale(land, 2 - land)
-          ..translate(-pivot.dx, -pivot.dy);
-      }
-      _morph(
-        canvas,
-        pose,
-        shape: _W.morphCurve.transform(span(t, _W.morph)),
-        centre: smoother(span(t, _W.morphCentre)),
-        detail: detail,
-        glow: _W.seal(t),
-      );
-    }
-    canvas.restore();
-  }
-
-  void _whale(
-    Canvas canvas,
-    WhalePose pose, {
-    required double detail,
-    required double dorsal,
-    required double flukeUnder,
-    required double wet,
-  }) {
-    final sp = pose.spine;
-    final c = _c.toward(0, detail);
-    void attach(Offset at, double extra, void Function() draw) {
-      final a = sp.map(at.dx, at.dy);
-      canvas
-        ..save()
-        ..translate(a.dx, a.dy)
-        ..rotate(sp.angle(at.dx) + extra);
-      draw();
-      canvas.restore();
-    }
-
-    canvas
-      ..save()
-      ..translate(pose.at.dx, pose.at.dy)
-      ..rotate(pose.angle)
-      ..scale(pose.scale)
-      ..translate(-WhaleBody.pivot, 0);
-    attach(WhaleBody.flukeAt, pose.flap, () {
-      canvas.drawPath(WhaleBody.fluke, _fill(_linear(0, -36, 0, 36, [c.back[0], c.back[1], c.back[0]])));
-      if (flukeUnder > 0.01) {
-        canvas.drawPath(WhaleBody.flukeUnder, _fill(_linear(-30, 0, -14, 0, c.under), 0.9 * flukeUnder));
-      }
-    });
-    final back = _linear(0, -36, 0, 30, c.back);
-    // The dorsal nub smooths down into the back.
-    if (dorsal > 0.01) canvas.drawPath(WhaleBody.dorsal.path((x, y) => sp.map(x, lerp(-20, y, dorsal))), _fill(back));
-    final body = WhaleBody.body.path(sp.map);
-    canvas
-      ..drawPath(body, _fill(back))
-      ..save()
-      ..clipPath(body)
-      ..drawPath(WhaleBody.belly.path(sp.map), _fill(_linear(0, 14, 0, 34, c.belly)));
-    if (detail > 0.01) {
-      _markings(canvas, sp, c);
-      if (wet > 0.01) {
-        canvas.drawPath(WhaleBody.rim.path(sp.map), _stroke(Color.fromRGBO(255, 255, 255, 0.32 * wet), 3.2));
-      }
-      _knobs(canvas, sp, c);
-    }
-    canvas.restore();
-    if (detail > 0.01) _face(canvas, sp, c);
-    // The flipper folds back along the belly and is gone before the outline turns.
-    if (pose.tuck < 0.99) {
-      attach(WhaleBody.flipperAt, pose.row, () {
-        final a = 1 - smooth(clamp01((pose.tuck - 0.35) / 0.65));
-        if (pose.tuck > 0) canvas.scale(1 - smoother(pose.tuck));
-        canvas
-          ..drawPath(WhaleBody.flipper, _fill(_linear(0, 0, -40, 26, [c.back[1], c.back[2]]), a))
-          ..drawPath(WhaleBody.flipperUnder, _fill(_linear(0, 0, -40, 26, c.under), a));
-      });
-    }
-    canvas.restore();
-  }
-
-  /// The whale's outline turning into the mark's ([shape] of the way), its centre gliding onto the
-  /// mark's ([centre] of the way): the whale's colours under the mark's, which come up through it,
-  /// its markings fading inside the blend, and the light along the edge as the chord sounds.
-  void _morph(
-    Canvas canvas,
-    WhalePose pose, {
-    required double shape,
-    required double centre,
-    required double detail,
-    required double glow,
-  }) {
-    final whale = [for (final (fluke, p) in _W.whaleLoop) fluke ? pose.fluke(p.dx, p.dy) : pose.point(p.dx, p.dy)];
-    final wc = WhaleMotion.centre(whale), gc = _W.glyphCentre;
-    final ac = Offset.lerp(wc, gc, centre)!;
-    // Blended around the moving centre, so the shape opens out on the whale's own glide.
-    Offset blend(Offset w, Offset g) => ac + Offset.lerp(w - wc, g - gc, shape)!;
-    final points = [for (var i = 0; i < whale.length; i++) blend(whale[i], _W.glyphLoop[i])];
-    final outline = Path()..addPolygon(points, true);
-    final belly = Path()
-      ..addPolygon([
-        for (var i = 0; i < _W.whaleBelly.length; i++)
-          blend(pose.point(_W.whaleBelly[i].dx, _W.whaleBelly[i].dy), _W.glyphBelly[i]),
-      ], true);
-    final fin = Path()..addPolygon([...points.skip(_W.finFrom), points.first], true);
-    final c = _c.toward(shape * 0.5, detail);
-    final markIn = smooth(shape), finIn = smooth(clamp01((shape - 0.12) / 0.88));
-    final dark = scene.dark;
-    final drift = ac - wc, shift = ac - gc;
-    void inWhale() => canvas
-      ..translate(pose.at.dx + drift.dx, pose.at.dy + drift.dy)
-      ..rotate(pose.angle)
-      ..scale(pose.scale)
-      ..translate(-WhaleBody.pivot, 0);
-    void inGrid() => canvas
-      ..translate(shift.dx + _W.cx - 54 * _W.k, shift.dy + _W.cy - 54 * _W.k)
-      ..scale(_W.k);
-
-    canvas
-      ..save()
-      ..clipPath(outline)
-      ..save();
-    inWhale();
-    canvas
-      ..drawPaint(_fill(_linear(0, -36, 0, 30, c.back)))
-      ..restore();
-    if (markIn > 0.005) {
-      canvas.save();
-      inGrid();
-      canvas
-        ..drawRect(_grid, _fill(dark ? BrandGlyph.tailDark : BrandGlyph.tailLight, markIn))
-        ..restore();
-    }
-    // The left fluke flushes with the small fin's colours.
-    if (finIn > 0.005) {
-      canvas
-        ..save()
-        ..clipPath(fin);
-      inGrid();
-      canvas
-        ..drawRect(_grid, _fill(dark ? BrandGlyph.finDark : BrandGlyph.finLight, finIn))
-        ..restore();
-    }
-    canvas
-      ..save()
-      ..clipPath(belly)
-      ..save();
-    inWhale();
-    canvas
-      ..drawPaint(_fill(_linear(0, 14, 0, 34, c.belly)))
-      ..restore();
-    if (markIn > 0.005) {
-      canvas.save();
-      inGrid();
-      canvas
-        ..drawPaint(_fill(dark ? BrandGlyph.bellyDark : BrandGlyph.bellyLight, markIn))
-        ..restore();
-    }
-    canvas.restore();
-    if (detail > 0.01) {
-      canvas.save();
-      inWhale();
-      final sp = pose.spine;
-      _markings(canvas, sp, c);
-      _knobs(canvas, sp, c);
-      _face(canvas, sp, c);
-      canvas.restore();
-    }
-    if (glow > 0.01) canvas.drawPaint(Paint()..color = _innerGlow(glow));
-    canvas.restore();
-    if (glow > 0.01) _edge(canvas, outline, glow, _W.k);
-  }
-
-  static const _grid = Rect.fromLTWH(0, 0, 108, 108);
-
-  /// The throat grooves and the pale rim along the back.
-  void _markings(Canvas canvas, Spine sp, WhaleColours c) {
-    for (final groove in WhaleBody.grooves) {
-      canvas.drawPath(groove.path(sp.map), _stroke(c.groove, 0.9));
-    }
-    canvas.drawPath(WhaleBody.rim.path(sp.map), _stroke(c.rim, 4.5));
-  }
-
-  void _knobs(Canvas canvas, Spine sp, WhaleColours c) {
-    for (final (x, y, r) in WhaleBody.knobs) {
-      canvas.drawCircle(sp.map(x, y), r, Paint()..color = c.knob);
-    }
-  }
-
-  /// The mouth, the lid, the eye and its glint, as strong as the markings.
-  void _face(Canvas canvas, Spine sp, WhaleColours c) {
-    canvas
-      ..drawPath(WhaleBody.mouth.path(sp.map), _stroke(c.mouth, 1.5))
-      ..drawPath(WhaleBody.lid.path(sp.map), _stroke(c.mouth, 1.1));
-    final eye = sp.map(WhaleBody.eye.dx, WhaleBody.eye.dy);
-    canvas
-      ..drawCircle(eye, 3.1, Paint()..color = c.eye.withValues(alpha: c.eye.a * c.eyeAlpha))
-      ..drawCircle(eye.translate(1, -1.1), 1.1, Paint()..color = Color.fromRGBO(255, 255, 255, 0.92 * c.eyeAlpha));
-  }
-
-  static Paint _fill(Shader shader, [double alpha = 1]) => Paint()
-    ..shader = shader
-    ..color = Color.fromRGBO(0, 0, 0, alpha);
-
-  static Paint _stroke(Color colour, double width) => Paint()
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = width
-    ..strokeCap = StrokeCap.round
-    ..color = colour;
-
-  static Shader _linear(double x0, double y0, double x1, double y1, List<Color> colours) => ui.Gradient.linear(
-    Offset(x0, y0),
-    Offset(x1, y1),
-    colours,
-    [for (var i = 0; i < colours.length; i++) i / (colours.length - 1)],
-  );
-
-  // ── The blow: two plumes of mist shot up out of the blowhole, slowed by the air; fine spray ──
-
-  void _blow(Canvas canvas, double t) {
-    final since = (t - _W.spout) / 1000;
-    if (since <= 0 || since >= 0.98) return;
-    final b = _W.spoutAt;
-    for (final puff in _W.mist) {
-      final tm = (t - _W.spout - puff.delay) / 1000, life = puff.life / 1000;
-      if (tm <= 0 || tm > life) continue;
-      final a = b.up + puff.angle, reach = puff.speed * 0.21 * (1 - math.exp(-tm / 0.21));
-      final centre = Offset(b.at.dx + math.cos(a) * reach + 10 * tm, b.at.dy + math.sin(a) * reach + 8 * tm * tm);
-      final r = puff.size * (0.62 + puff.grow * math.sqrt(tm / life));
-      final alpha = 0.62 * math.pow(1 - tm / life, 1.55).toDouble() * math.min(1.0, tm / 0.03);
-      canvas.drawCircle(centre, r, _puff(centre, r, alpha));
-    }
-    for (final d in _W.spray) {
-      final tm = (t - _W.spout - d.delay) / 1000;
-      if (tm <= 0 || tm > 0.62) continue;
-      final a = b.up + d.angle, vx = math.cos(a) * d.speed, vy = math.sin(a) * d.speed;
-      _drop(
-        canvas,
-        Offset(b.at.dx + vx * tm, b.at.dy + vy * tm + 0.5 * 520 * tm * tm),
-        vx,
-        vy + 520 * tm,
-        d.radius,
-        0.85 * (1 - tm / 0.62),
-      );
     }
   }
 
@@ -1010,148 +890,67 @@ class WhalePainter extends CustomPainter {
   bool shouldRepaint(WhalePainter old) => old.scene != scene || old.cover != cover || old.progress != progress;
 }
 
-/// The whale launch's colours, for the system's light or dark launch window.
+/// 问问Ai 开机动画浅色与深色主题调色板（保持 `WhaleColours.light` / `WhaleColours.dark` 常量契约）。
 class WhaleColours {
   const WhaleColours({
-    required this.back,
-    required this.belly,
-    required this.under,
-    required this.groove,
-    required this.mouth,
-    required this.eye,
-    required this.rim,
-    required this.knob,
-    required this.markBack,
-    required this.markBelly,
-    required this.finJoint,
-    required this.water,
-    required this.waterLine,
-    required this.waterFill,
-    required this.drop,
-    required this.mist,
-    required this.sweep,
+    required this.darkMode,
+    required this.tileTop,
+    required this.tileMid,
+    required this.tileBottom,
+    required this.tileShadow,
+    required this.goldTop,
+    required this.goldMid,
+    required this.goldBottom,
+    required this.waveBlue,
+    required this.auraPeak,
+    required this.sweepPeak,
     required this.sheen,
     required this.sheenMix,
-    required this.glow,
-    required this.glowInner,
-    required this.glowPeak,
-    this.eyeAlpha = 1,
   });
 
-  /// The whale: its back (top → flank), belly, the undersides of fluke and flipper, its markings.
-  final List<Color> back;
-  final List<Color> belly;
-  final List<Color> under;
-  final Color groove;
-  final Color mouth;
-  final Color eye;
-  final Color rim;
-  final Color knob;
-  final double eyeAlpha;
-
-  /// The mark's own tail and belly colours (brand_glyph.g.dart), which the whale's go halfway to
-  /// as its outline becomes the mark's; the small fin's, where it joins the tail.
-  final List<Color> markBack;
-  final List<Color> markBelly;
-  final Color finJoint;
-
-  final Color water;
-  final double waterLine;
-  final double waterFill;
-  final Color drop;
-  final Color mist;
-  final double sweep;
-
-  /// The wordmark's ink under the light: [sheenMix] of the way to [sheen].
+  final bool darkMode;
+  final Color tileTop;
+  final Color tileMid;
+  final Color tileBottom;
+  final Color tileShadow;
+  final Color goldTop;
+  final Color goldMid;
+  final Color goldBottom;
+  final Color waveBlue;
+  final double auraPeak;
+  final double sweepPeak;
   final Color sheen;
   final double sheenMix;
 
-  /// The light along the mark's edge (outer, inner) and inside it at its brightest.
-  final Color glow;
-  final Color glowInner;
-  final double glowPeak;
-
-  /// [flat] of the way to the mark's colours, the markings at [keep] (by default, as much as the
-  /// colours are left).
-  WhaleColours toward(double flat, [double? keep]) {
-    final k = keep ?? 1 - flat;
-    if (flat <= 0 && k >= 1) return this;
-    Color mix(Color a, Color b) => Color.lerp(a, b, flat)!;
-    Color fade(Color c) => c.withValues(alpha: c.a * k);
-    return WhaleColours(
-      back: [mix(back[0], markBack[0]), mix(back[1], markBack[1]), mix(back[2], markBack[1])],
-      belly: [mix(belly[0], markBelly[0]), mix(belly[1], markBelly[1])],
-      under: [mix(under[0], markBack[1]), mix(under[1], markBack[1])],
-      groove: fade(groove),
-      mouth: fade(mouth),
-      rim: fade(rim),
-      knob: fade(knob),
-      eye: eye,
-      eyeAlpha: k,
-      markBack: markBack,
-      markBelly: markBelly,
-      finJoint: finJoint,
-      water: water,
-      waterLine: waterLine,
-      waterFill: waterFill,
-      drop: drop,
-      mist: mist,
-      sweep: sweep,
-      sheen: sheen,
-      sheenMix: sheenMix,
-      glow: glow,
-      glowInner: glowInner,
-      glowPeak: glowPeak,
-    );
-  }
-
   static const light = WhaleColours(
-    back: [Color(0xFF2F4BB5), Color(0xFF4A72D4), Color(0xFF6A97E5)],
-    belly: [Color(0xFFE4E9FB), Color(0xFFC3CEF4)],
-    under: [Color(0xFFC9D4F6), Color(0xFFEEF1FD)],
-    groove: Color.fromRGBO(118, 136, 212, 0.55),
-    mouth: Color.fromRGBO(34, 46, 112, 0.5),
-    eye: Color(0xFF141C52),
-    rim: Color.fromRGBO(255, 255, 255, 0.48),
-    knob: Color.fromRGBO(255, 255, 255, 0.55),
-    markBack: [Color(0xFF4261CD), Color(0xFF5E93E1)],
-    markBelly: [Color(0xFF7B8DE0), Color(0xFF7075D2)],
-    finJoint: Color(0xFF4E68CE),
-    water: Color.fromRGBO(123, 141, 224, 1),
-    waterLine: 0.58,
-    waterFill: 0.22,
-    drop: Color(0xFF6B8EE0),
-    mist: Color.fromRGBO(155, 180, 242, 1),
-    sweep: 0.38,
-    sheen: Color(0xFF6C84D8),
-    sheenMix: 0.42,
-    glow: Color.fromRGBO(112, 145, 232, 1),
-    glowInner: Color(0xFFFFFFFF),
-    glowPeak: 0.42,
+    darkMode: false,
+    tileTop: Color(0xFF3B66FF),
+    tileMid: Color(0xFF2F5BFF),
+    tileBottom: Color(0xFF1E40AF),
+    tileShadow: Color(0x2E1D43C8),
+    goldTop: Color(0xFFFFD859),
+    goldMid: Color(0xFFFFC93C),
+    goldBottom: Color(0xFFF5B118),
+    waveBlue: Color(0xFF2F5BFF),
+    auraPeak: 0.16,
+    sweepPeak: 0.38,
+    sheen: Color(0xFF2F5BFF),
+    sheenMix: 0.52,
   );
 
   static const dark = WhaleColours(
-    back: [Color(0xFF7895EE), Color(0xFFA0BBF7), Color(0xFFCFE0FC)],
-    belly: [Color(0xFFF5F6FF), Color(0xFFDCE3FB)],
-    under: [Color(0xFFE6ECFD), Color(0xFFFFFFFF)],
-    groove: Color.fromRGBO(140, 160, 230, 0.58),
-    mouth: Color.fromRGBO(30, 42, 100, 0.52),
-    eye: Color(0xFF1B2560),
-    rim: Color.fromRGBO(255, 255, 255, 0.58),
-    knob: Color.fromRGBO(255, 255, 255, 0.62),
-    markBack: [Color(0xFF8FAFFA), Color(0xFFDDEEFD)],
-    markBelly: [Color(0xFFCCD8FB), Color(0xFFECEAFE)],
-    finJoint: Color(0xFF8EADFB),
-    water: Color.fromRGBO(166, 195, 250, 1),
-    waterLine: 0.54,
-    waterFill: 0.16,
-    drop: Color(0xFFB9CEFA),
-    mist: Color.fromRGBO(205, 220, 255, 1),
-    sweep: 0.48,
-    sheen: Color(0xFFFFFFFF),
-    sheenMix: 0.65,
-    glow: Color.fromRGBO(175, 204, 255, 1),
-    glowInner: Color.fromRGBO(235, 244, 255, 1),
-    glowPeak: 0.30,
+    darkMode: true,
+    tileTop: Color(0xFF4772FF),
+    tileMid: Color(0xFF2F5BFF),
+    tileBottom: Color(0xFF1E40AF),
+    tileShadow: Color(0x66060B19),
+    goldTop: Color(0xFFFFDF70),
+    goldMid: Color(0xFFFFC93C),
+    goldBottom: Color(0xFFF5B118),
+    waveBlue: Color(0xFF6B93FF),
+    auraPeak: 0.22,
+    sweepPeak: 0.44,
+    sheen: Color(0xFF9BB8FF),
+    sheenMix: 0.72,
   );
 }

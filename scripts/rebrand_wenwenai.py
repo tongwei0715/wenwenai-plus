@@ -616,10 +616,40 @@ ICON_VARIANTS = {
 }
 
 
-def render_scheme_c(size: int, with_bg: bool = True, circle_mask: bool = False, variant: str = "") -> Image.Image:
-    """4x 超采样渲染方案 C 图标（支持 4 款差异化桌面图标皮肤）。"""
+def _make_diagonal_gradient(w: int, c1_rgb: tuple[int, int, int], c2_rgb: tuple[int, int, int]) -> Image.Image:
+    """生成对角线性渐变底图；大尺寸使用 256px 线性基图双线性插值加速，保持色值精度。"""
+    base_w = w if w <= 512 else 256
+    bg = Image.new("RGBA", (base_w, base_w), (0, 0, 0, 255))
+    bg_px = bg.load()
+    denom = 2.0 * base_w
+    for y in range(base_w):
+        for x in range(base_w):
+            t = (x + y) / denom
+            r = int(round(c1_rgb[0] * (1 - t) + c2_rgb[0] * t))
+            g = int(round(c1_rgb[1] * (1 - t) + c2_rgb[1] * t))
+            b = int(round(c1_rgb[2] * (1 - t) + c2_rgb[2] * t))
+            bg_px[x, y] = (r, g, b, 255)
+    if base_w != w:
+        bg = bg.resize((w, w), Image.Resampling.BILINEAR)
+    return bg
+
+
+def render_gradient_bg(size: int, variant: str = "") -> Image.Image:
+    """生成无透明通道的满铺纯渐变背景（供鸿蒙分层图标 background 层使用）。"""
     pal = ICON_VARIANTS.get(variant, ICON_VARIANTS[""])
-    SS = 4
+    return _make_diagonal_gradient(size, pal["bg1"], pal["bg2"]).convert("RGB")
+
+
+def render_scheme_c(
+    size: int,
+    with_bg: bool = True,
+    circle_mask: bool = False,
+    variant: str = "",
+    full_bleed: bool = False,
+) -> Image.Image:
+    """4x 超采样渲染方案 C 图标（支持 4 款差异化桌面图标皮肤；full_bleed 输出无透明满铺 RGB）。"""
+    pal = ICON_VARIANTS.get(variant, ICON_VARIANTS[""])
+    SS = 4 if size <= 540 else 2
     W = size * SS
     if not with_bg:
         scale = (W * 0.72) / 120.0
@@ -639,22 +669,17 @@ def render_scheme_c(size: int, with_bg: bool = True, circle_mask: bool = False, 
 
     if with_bg:
         c1_rgb, c2_rgb = pal["bg1"], pal["bg2"]
-        bg = Image.new("RGBA", (W, W), (0, 0, 0, 0))
-        bg_px = bg.load()
-        for y in range(W):
-            for x in range(W):
-                t = (x + y) / (2.0 * W)
-                r = int(round(c1_rgb[0] * (1 - t) + c2_rgb[0] * t))
-                g = int(round(c1_rgb[1] * (1 - t) + c2_rgb[1] * t))
-                b = int(round(c1_rgb[2] * (1 - t) + c2_rgb[2] * t))
-                bg_px[x, y] = (r, g, b, 255)
-        mask = Image.new("L", (W, W), 0)
-        mdraw = ImageDraw.Draw(mask)
-        if circle_mask:
-            mdraw.ellipse([0, 0, W - 1, W - 1], fill=255)
+        bg = _make_diagonal_gradient(W, c1_rgb, c2_rgb)
+        if full_bleed:
+            img.paste(bg, (0, 0))
         else:
-            mdraw.rounded_rectangle([0, 0, W - 1, W - 1], radius=int(round(tr(26))), fill=255)
-        img.paste(bg, (0, 0), mask)
+            mask = Image.new("L", (W, W), 0)
+            mdraw = ImageDraw.Draw(mask)
+            if circle_mask:
+                mdraw.ellipse([0, 0, W - 1, W - 1], fill=255)
+            else:
+                mdraw.rounded_rectangle([0, 0, W - 1, W - 1], radius=int(round(tr(26))), fill=255)
+            img.paste(bg, (0, 0), mask)
         draw = ImageDraw.Draw(img)
 
     left_b = pal["left_bubble"]
@@ -680,7 +705,8 @@ def render_scheme_c(size: int, with_bg: bool = True, circle_mask: bool = False, 
     dr = tr(3.2)
     draw.ellipse([tx(71) - dr, ty(75.8) - dr, tx(71) + dr, ty(75.8) + dr], fill=qm_c)
 
-    return img.resize((size, size), Image.Resampling.LANCZOS)
+    out = img.resize((size, size), Image.Resampling.LANCZOS)
+    return out.convert("RGB") if full_bleed else out
 
 
 WENWEN_TILE_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
@@ -974,6 +1000,1040 @@ def replace_android_icons(repo_root: Path) -> None:
     (drawable_dir / "ic_stat_dsh.xml").write_text(IC_STAT_XML, encoding="utf-8")
 
 
+WENWEN_LAUNCH_PAINTER_DART = """// WENWEN_LAUNCH_LOGO_ANIMATION
+// 问问Ai (wenwenai.cn) 4.3 秒纯 Canvas 品牌开机动画（1:1 兼容 WhaleScene / WhalePainter / WhaleColours 契约）。
+import 'dart:math' as math;
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+
+import '../../launch/custom_launch.dart';
+import '../../launch/whale_motion.dart';
+import '../theme/theme.dart';
+
+double _clamp01(double v) => v <= 0 ? 0 : (v >= 1 ? 1 : v);
+
+double _span(double t, double a, double b) => _clamp01((t - a) / (b - a));
+
+double _lerp(double a, double b, double t) => a + (b - a) * t;
+
+/// 阻尼弹簧微振（tau >= 0，单位秒，t=0 与稳态均为 0）。
+double _dampedPulse(double tau, {double freq = 4.2, double decay = 6.8}) {
+  if (tau <= 0 || tau >= 1.2) return 0;
+  return math.exp(-tau * decay) * math.sin(2 * math.pi * freq * tau);
+}
+
+/// 开机动画浮现的品牌字标（固定文案，独立于 AppInfo.name）。
+const _wordmarkText = '遇事不决，问问 Ai';
+
+/// 字标在 390 逻辑舞台上的最大宽度（左右各留约 24px 安全边距）。
+const _wordmarkMaxWidth = 342.0;
+
+/// 保持与上游调用方及单元测试完全一致的场景句柄签名。
+class WhaleScene {
+  WhaleScene({required this.dark, this.icon, TextStyle? text})
+    : colours = dark ? WhaleColours.dark : WhaleColours.light,
+      _style = _wordmarkStyle(dark, text) {
+    _letters = [for (final ch in _wordmarkText.split('')) _letter(ch, _style)..layout()];
+    _sheened = List.filled(_letters.length, null);
+  }
+
+  /// 以 [WhaleMotion.wordmarkSize] 为基准，超宽时按比例缩小字号与字距，保证单行居中不溢出。
+  static TextStyle _wordmarkStyle(bool dark, TextStyle? text) {
+    final base = (text ?? const TextStyle()).merge(
+      AppType.wordmark(size: WhaleMotion.wordmarkSize, color: dark ? LaunchColors.paper : LaunchColors.ink),
+    );
+    final probe = _letter(_wordmarkText, base)..layout();
+    final width = probe.width;
+    probe.dispose();
+    if (width <= _wordmarkMaxWidth) return base;
+    final k = _wordmarkMaxWidth / width;
+    return base.copyWith(fontSize: base.fontSize! * k, letterSpacing: base.letterSpacing! * k);
+  }
+
+  final bool dark;
+  final ui.Image? icon;
+  final WhaleColours colours;
+  final TextStyle _style;
+  late final List<TextPainter> _letters;
+  late final List<TextPainter?> _sheened;
+
+  static TextPainter _letter(String ch, TextStyle style) => TextPainter(
+    text: TextSpan(text: ch, style: style),
+    textDirection: TextDirection.ltr,
+    textScaler: TextScaler.noScaling,
+  );
+
+  TextPainter _sheen(int i, double at) {
+    final word = _style.color!;
+    final light = Color.lerp(word, colours.sheen, colours.sheenMix)!;
+    final style = _style.copyWith(
+      foreground: Paint()
+        ..shader = ui.Gradient.linear(Offset(at - 28, 0), Offset(at + 28, 0), [word, light, word], const [0, 0.5, 1]),
+    );
+    final letter = _sheened[i] ??= _letter(_wordmarkText[i], style);
+    return letter
+      ..text = TextSpan(text: _wordmarkText[i], style: style)
+      ..layout();
+  }
+
+  void dispose() {
+    for (final letter in [..._letters, ..._sheened]) {
+      letter?.dispose();
+    }
+  }
+}
+
+/// 4.3 秒（4300ms）「问问Ai 双气泡 Logo」旗舰开机动画绘制器。
+class WhalePainter extends CustomPainter {
+  WhalePainter({required this.scene, required this.cover, required this.progress}) : super(repaint: progress);
+
+  final WhaleScene scene;
+  final Rect cover;
+  final Animation<double> progress;
+
+  WhaleColours get _c => scene.colours;
+
+  static const _cx = WhaleMotion.cx;
+  static const _cy = WhaleMotion.cy;
+  static const _danceTileSide = 124.0;
+  static const _finalTileSide = 112.0;
+  static const _lockupRise = 26.0;
+  static const _wordmarkBaseline = _cy + 64.0;
+
+  // ── 120×120 方案 C 标准矢量轮廓（与 brand_mark.dart / wenwen-icon.svg 1:1 对齐） ──
+
+  static final _tileRRect = RRect.fromRectAndRadius(Rect.fromLTWH(0, 0, 120, 120), Radius.circular(28));
+
+  static final Path _tilePath = Path()..addRRect(_tileRRect);
+
+  static final Path _goldBubblePath = Path()
+    ..moveTo(24, 37)
+    ..cubicTo(24, 29.82, 29.82, 24, 37, 24)
+    ..lineTo(61, 24)
+    ..cubicTo(68.18, 24, 74, 29.82, 74, 37)
+    ..lineTo(74, 49)
+    ..cubicTo(74, 56.18, 68.18, 62, 61, 62)
+    ..lineTo(37, 62)
+    ..lineTo(26.5, 70)
+    ..cubicTo(25.2, 71, 24, 70, 24, 68.4)
+    ..close();
+
+  static final Path _whiteBubblePath = Path()
+    ..moveTo(46, 56)
+    ..cubicTo(46, 48.82, 51.82, 43, 59, 43)
+    ..lineTo(83, 43)
+    ..cubicTo(90.18, 43, 96, 48.82, 96, 56)
+    ..lineTo(96, 70)
+    ..cubicTo(96, 77.18, 90.18, 83, 83, 83)
+    ..lineTo(82, 83)
+    ..lineTo(91, 91.5)
+    ..cubicTo(92.2, 92.6, 90.5, 94.2, 89, 93.4)
+    ..lineTo(74, 83)
+    ..lineTo(59, 83)
+    ..cubicTo(51.82, 83, 46, 77.18, 46, 70)
+    ..close();
+
+  static final Path _qCurvePath = Path()
+    ..moveTo(64.5, 57.5)
+    ..cubicTo(64.5, 51.5, 77.5, 51.5, 77.5, 58.5)
+    ..cubicTo(77.5, 63.2, 71.0, 63.5, 71.0, 68.5);
+
+  static final ui.PathMetric _qMetric = _qCurvePath.computeMetrics().first;
+
+  static final Path _diamondStar = Path()
+    ..moveTo(0, -1)
+    ..quadraticBezierTo(0.18, -0.18, 1, 0)
+    ..quadraticBezierTo(0.18, 0.18, 0, 1)
+    ..quadraticBezierTo(-0.18, 0.18, -1, 0)
+    ..quadraticBezierTo(-0.18, -0.18, 0, -1)
+    ..close();
+
+  // 10 颗克制定向星光粒子：(角度 rad, 起始半径, 飞行距离, 延迟 ms, 大小, 是否星芒, 是否金色)
+  static const List<(double, double, double, double, double, bool, bool)> _motes = [
+    (-2.45, 48, 36, 0, 3.8, true, true),
+    (-1.72, 52, 30, 45, 2.5, false, false),
+    (-0.92, 50, 38, 20, 4.0, true, false),
+    (-0.24, 54, 32, 70, 2.6, false, true),
+    (0.42, 50, 36, 35, 3.6, true, true),
+    (1.08, 52, 30, 85, 2.4, false, false),
+    (1.75, 48, 34, 50, 3.4, true, false),
+    (2.42, 52, 32, 65, 2.6, false, true),
+    (-2.95, 50, 28, 95, 2.3, false, false),
+    (0.05, 44, 40, 15, 3.2, true, true),
+  ];
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final t = WhaleMotion.total.inMilliseconds * _clamp01(progress.value);
+    final sc = math.min(cover.width / WhaleMotion.icon, size.height / 620);
+    final coverSide = cover.width / sc;
+
+    canvas
+      ..save()
+      ..translate(cover.center.dx, cover.center.dy)
+      ..scale(sc)
+      ..translate(-_cx, -_cy);
+
+    _paintScene(canvas, t, coverSide);
+    canvas.restore();
+  }
+
+  void _paintScene(Canvas canvas, double t, double coverSide) {
+    // ── 整体舞台纵轴与尺寸演进 ──
+    final crouch = t < 175 ? math.sin(math.pi * (t / 175)) : 0.0;
+    final lift = Curves.easeInOutCubic.transform(_span(t, 165, 430));
+    final settleLockup = Curves.easeInOutCubic.transform(_span(t, 2250, 2900));
+
+    final stageY = _cy + 2.5 * crouch - 8.0 * lift - (_lockupRise - 8.0) * settleLockup;
+    final center = Offset(_cx, stageY);
+
+    // 1930ms 重聚落定时的弹性呼吸
+    final mergePulse = _dampedPulse((t - 1890) / 1000, freq: 3.8, decay: 6.2);
+    final breathScale = 1.0 - 0.036 * crouch + 0.038 * lift * (1 - _span(t, 430, 760)) + 0.032 * mergePulse;
+    final tileSide = _lerp(_danceTileSide, _finalTileSide, settleLockup) * breathScale;
+
+    // 1. 背景柔光晕与流光波纹（430ms 节拍环 + 430–1520ms 双色电光蓝/暖阳金扩散波纹）
+    _paintAmbientAndWaves(canvas, center, t);
+
+    // 2. 首帧系统图标无缝交接 + 双气泡解构环绕与重聚绘制
+    _paintLogoChoreography(canvas, center, t, coverSide, tileSide);
+
+    // 3. 1740–2380ms 重聚时刻的克制星光粒子
+    _paintStarlightMotes(canvas, center, t);
+
+    // 4. 2350–4300ms 底部流光水线与「问问Ai」字标柔和上浮 + 镜面高光扫过
+    _paintWordmarkLockup(canvas, t);
+  }
+
+  void _paintAmbientAndWaves(Canvas canvas, Offset center, double t) {
+    // 中心能量底晕（在解构至重聚阶段柔和托底，3350ms 前完全收净）
+    final auraIn = Curves.easeInOutCubic.transform(_span(t, 320, 720));
+    final auraOut = 1.0 - Curves.easeInOutCubic.transform(_span(t, 2350, 3250));
+    final aura = auraIn * auraOut;
+    if (aura > 0.005) {
+      const r = 108.0;
+      canvas.drawCircle(
+        center,
+        r,
+        Paint()
+          ..shader = ui.Gradient.radial(
+            center,
+            r,
+            [
+              _c.waveBlue.withValues(alpha: _c.auraPeak * aura),
+              _c.goldTop.withValues(alpha: _c.auraPeak * 0.42 * aura),
+              _c.waveBlue.withValues(alpha: 0),
+            ],
+            const [0.0, 0.48, 1.0],
+          ),
+      );
+    }
+
+    // 430ms 节拍 1：首轮柔光脉冲双环
+    _paintWaveRing(canvas, center, t, startMs: 415, durationMs: 620, r0: 54, r1: 124, color: _c.waveBlue, peakAlpha: 0.46, stroke0: 2.8);
+    _paintWaveRing(canvas, center, t, startMs: 455, durationMs: 640, r0: 44, r1: 106, color: _c.goldMid, peakAlpha: 0.38, stroke0: 2.0);
+
+    // 760ms 蓄力 → 1000ms 节拍 3：第二轮双色流光波纹 + 环绕光弧
+    _paintWaveRing(canvas, center, t, startMs: 960, durationMs: 680, r0: 46, r1: 132, color: _c.waveBlue, peakAlpha: 0.42, stroke0: 2.4);
+    _paintWaveRing(canvas, center, t, startMs: 1010, durationMs: 660, r0: 36, r1: 112, color: _c.goldTop, peakAlpha: 0.34, stroke0: 1.8);
+
+    // 520–1620ms 双轨旋转流光弧（呼应双气泡环绕轨迹）
+    final arcIn = Curves.easeInOutCubic.transform(_span(t, 480, 760));
+    final arcOut = 1.0 - Curves.easeInCubic.transform(_span(t, 1260, 1620));
+    final arcAlpha = arcIn * arcOut;
+    if (arcAlpha > 0.01) {
+      final rot = -0.6 + 3.4 * Curves.easeInOutCubic.transform(_span(t, 480, 1620));
+      final r = 64.0 + 10.0 * math.sin(math.pi * _span(t, 480, 1620));
+      final rect = Rect.fromCircle(center: center, radius: r);
+      canvas
+        ..drawArc(
+          rect,
+          rot,
+          1.35,
+          false,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 2.0
+            ..strokeCap = StrokeCap.round
+            ..color = _c.goldMid.withValues(alpha: 0.48 * arcAlpha),
+        )
+        ..drawArc(
+          rect,
+          rot + math.pi,
+          1.35,
+          false,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 2.0
+            ..strokeCap = StrokeCap.round
+            ..color = _c.waveBlue.withValues(alpha: 0.52 * arcAlpha),
+        );
+    }
+
+    // 1930ms 节拍 5：双气泡重聚落定光环
+    _paintWaveRing(canvas, center, t, startMs: 1880, durationMs: 560, r0: 54, r1: 102, color: _c.waveBlue, peakAlpha: 0.36, stroke0: 2.2);
+  }
+
+  void _paintWaveRing(
+    Canvas canvas,
+    Offset center,
+    double t, {
+    required double startMs,
+    required double durationMs,
+    required double r0,
+    required double r1,
+    required Color color,
+    required double peakAlpha,
+    required double stroke0,
+  }) {
+    final p = _span(t, startMs, startMs + durationMs);
+    if (p <= 0 || p >= 1) return;
+    final e = Curves.easeOutCubic.transform(p);
+    final r = _lerp(r0, r1, e);
+    final fade = math.min(1.0, p / 0.14) * math.pow(1.0 - p, 1.45).toDouble();
+    canvas.drawCircle(
+      center,
+      r,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = _lerp(stroke0, 0.6, e)
+        ..color = color.withValues(alpha: peakAlpha * fade),
+    );
+  }
+
+  void _paintLogoChoreography(Canvas canvas, Offset center, double t, double coverSide, double tileSide) {
+    final icon = scene.icon;
+    // 首帧交接：若系统传了启动图标位图，0–160ms 100% 像素级原位承接，160–410ms 丝滑过渡至矢量双气泡 Logo；
+    // 若系统无图标（Android 8–12 / iOS / 设置页预览），0–220ms 柔和淡入矢量 Logo。
+    final iconFade = icon != null ? (1.0 - Curves.easeInOutCubic.transform(_span(t, 160, 410))) : 0.0;
+    final vectorAppear = icon != null
+        ? Curves.easeInOutCubic.transform(_span(t, 140, 370))
+        : Curves.easeInOutCubic.transform(_span(t, 0, 210));
+
+    if (vectorAppear > 0.004) {
+      // 交接期（140–430ms）从系统图标尺寸平滑收敛至舞台标准尺寸
+      final handOverMorph = icon != null ? (1.0 - Curves.easeInOutCubic.transform(_span(t, 140, 430))) : 0.0;
+      final effectiveSide = _lerp(tileSide, coverSide * 0.88, handOverMorph);
+      final unit = effectiveSide / 120.0;
+
+      // 圆角蓝底透明度：430–730ms 解构消融为流光波纹，1260–1820ms 凝聚重现
+      final plateDissolve = Curves.easeInOutCubic.transform(_span(t, 430, 730));
+      final plateReform = Curves.easeInOutCubic.transform(_span(t, 1260, 1820));
+      final tileAlpha = vectorAppear * ((1.0 - plateDissolve) + plateDissolve * plateReform);
+      final tileScale = t < 1000
+          ? _lerp(1.0, 0.86, plateDissolve)
+          : _lerp(0.84, 1.0, Curves.easeOutBack.transform(_span(t, 1240, 1880)).clamp(0.0, 1.04));
+
+      canvas
+        ..save()
+        ..translate(center.dx, center.dy)
+        ..scale(unit)
+        ..translate(-60, -60);
+
+      // 2a. 绘制问问蓝圆角底板（#3B66FF → #2F5BFF → #1E40AF）与立体阴影
+      if (tileAlpha > 0.008) {
+        canvas
+          ..save()
+          ..translate(60, 60)
+          ..scale(tileScale)
+          ..translate(-60, -60);
+        _paintBlueTile(canvas, t, tileAlpha);
+        canvas.restore();
+      }
+
+      // 2b. 计算双气泡 430–1900ms 的 360° 对称环绕回旋与重聚物理轨迹
+      final (goldOffset, whiteOffset, bubbleTilt, bubbleScale, orbitTrailAlpha) = _bubbleDance(t);
+
+      // 环绕阶段尾迹微光弧
+      if (orbitTrailAlpha > 0.01) {
+        final pivot = const Offset(60, 53);
+        final gPos = const Offset(49, 43) + goldOffset;
+        final wPos = const Offset(71, 63) + whiteOffset;
+        final gAngle = math.atan2(gPos.dy - pivot.dy, gPos.dx - pivot.dx);
+        final wAngle = math.atan2(wPos.dy - pivot.dy, wPos.dx - pivot.dx);
+        final gR = (gPos - pivot).distance;
+        final wR = (wPos - pivot).distance;
+        canvas
+          ..drawArc(
+            Rect.fromCircle(center: pivot, radius: gR),
+            gAngle - 0.68,
+            0.62,
+            false,
+            Paint()
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 3.2
+              ..strokeCap = StrokeCap.round
+              ..color = _c.goldTop.withValues(alpha: 0.42 * orbitTrailAlpha * vectorAppear),
+          )
+          ..drawArc(
+            Rect.fromCircle(center: pivot, radius: wR),
+            wAngle - 0.68,
+            0.62,
+            false,
+            Paint()
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 3.2
+              ..strokeCap = StrokeCap.round
+              ..color = _c.waveBlue.withValues(alpha: 0.42 * orbitTrailAlpha * vectorAppear),
+          );
+      }
+
+      // 2c. 绘制左上暖阳金提问气泡 + 两条 #14213D 提问横线
+      _paintGoldBubble(canvas, t, vectorAppear, goldOffset, bubbleTilt, bubbleScale);
+
+      // 2d. 绘制右下纯白解答气泡 + #2F5BFF 问号流光描边
+      _paintWhiteBubble(canvas, t, vectorAppear, whiteOffset, -bubbleTilt, bubbleScale);
+
+      // 2e. 绘制右上深海蓝 #14213D 胶囊 `ai` 小标（1960–2260ms 卡点点亮，定格保留）
+      _paintAiPillBadge(canvas, t, vectorAppear);
+
+      // 2f. 2140–2720ms 斜向镜面高光掠过整个圆角 Logo
+      _paintTileSpecularSweep(canvas, t, tileAlpha);
+
+      canvas.restore();
+    }
+
+    // 首帧系统图标置顶叠化（t=0 时 100% 原样覆盖在 cover 方框内，零跳变）
+    if (icon != null && iconFade > 0.004) {
+      final handScale = 1.0 - 0.036 * (t < 175 ? math.sin(math.pi * (t / 175)) : 0.0);
+      final side = coverSide * handScale * _lerp(0.90, 1.0, iconFade);
+      canvas.drawImageRect(
+        icon,
+        Rect.fromLTWH(0, 0, icon.width.toDouble(), icon.height.toDouble()),
+        Rect.fromCenter(center: center, width: side, height: side),
+        Paint()
+          ..filterQuality = FilterQuality.high
+          ..color = Color.fromRGBO(255, 255, 255, iconFade),
+      );
+    }
+  }
+
+  /// 双气泡围绕中心点 (60, 53) 的 360° 对称环绕与重聚弹性落定。
+  (Offset, Offset, double, double, double) _bubbleDance(double t) {
+    if (t <= 430) return (Offset.zero, Offset.zero, 0.0, 1.0, 0.0);
+    if (t < 1900) {
+      final s = _span(t, 430, 1900);
+      // 430→1000ms 外扩加速起舞，1000→1900ms 沿贝塞尔螺线回旋落回原位（整整一圈 2π 保证零折角）
+      final orbitEase = s < 0.39
+          ? 0.42 * Curves.easeInOutCubic.transform(s / 0.39)
+          : 0.42 + 0.58 * Curves.easeInOutCubic.transform((s - 0.39) / 0.61);
+      final dTheta = 2 * math.pi * orbitEase;
+
+      // sin²(πs)：两端速度为零，消除 s=0 处 pow(s,0.84) 的无穷大导数（气泡瞬间外甩的顿挫）。
+      final se = math.sin(math.pi * s);
+      final radialEnv = se * se;
+      const r0 = 14.8660687; // hypot(11, 10)
+      final r = r0 + 21.5 * radialEnv;
+
+      const pivot = Offset(60, 53);
+      const goldRest = Offset(49, 43);
+      const whiteRest = Offset(71, 63);
+      final baseGoldTheta = math.atan2(goldRest.dy - pivot.dy, goldRest.dx - pivot.dx);
+
+      final gTheta = baseGoldTheta + dTheta;
+      final wTheta = gTheta + math.pi;
+
+      final gNow = pivot + Offset(math.cos(gTheta) * r, math.sin(gTheta) * r);
+      final wNow = pivot + Offset(math.cos(wTheta) * r, math.sin(wTheta) * r);
+
+      final tilt = 0.15 * math.sin(2 * math.pi * orbitEase);
+      final scale = 1.0 + 0.075 * radialEnv;
+      final trail = math.sin(math.pi * s);
+      return (gNow - goldRest, wNow - whiteRest, tilt, scale, trail);
+    }
+
+    // 1900–2300ms 重聚碰撞后的轻微弹性回弹，2300ms 后完全归零静止
+    final kiss = _dampedPulse((t - 1900) / 1000, freq: 4.4, decay: 7.2);
+    if (kiss.abs() < 1e-4) return (Offset.zero, Offset.zero, 0.0, 1.0, 0.0);
+    final push = Offset(-1.8 * kiss, -1.6 * kiss);
+    return (push, -push, 0.025 * kiss, 1.0 + 0.024 * kiss, 0.0);
+  }
+
+  void _paintBlueTile(Canvas canvas, double t, double alpha) {
+    // 柔和底部投影
+    canvas.drawRRect(
+      _tileRRect.shift(const Offset(0, 5.5)),
+      Paint()
+        ..color = _c.tileShadow.withValues(alpha: _c.tileShadow.a * alpha)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8.5),
+    );
+
+    // 经典问问蓝圆角底（#3B66FF → #2F5BFF → #1E40AF）
+    canvas.drawRRect(
+      _tileRRect,
+      Paint()
+        ..shader = ui.Gradient.linear(
+          const Offset(0, 0),
+          const Offset(120, 120),
+          [
+            _c.tileTop.withValues(alpha: alpha),
+            _c.tileMid.withValues(alpha: alpha),
+            _c.tileBottom.withValues(alpha: alpha),
+          ],
+          const [0.0, 0.46, 1.0],
+        ),
+    );
+
+    // 细腻内高光描边（深色底上提升轮廓精致感）
+    canvas.drawRRect(
+      _tileRRect.deflate(0.6),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.1
+        ..shader = ui.Gradient.linear(
+          const Offset(0, 0),
+          const Offset(120, 120),
+          [
+            Colors.white.withValues(alpha: (_c.darkMode ? 0.30 : 0.22) * alpha),
+            Colors.white.withValues(alpha: 0.04 * alpha),
+          ],
+        ),
+    );
+
+    // 1860–2260ms 重聚完成瞬间的流光外框呼吸
+    final sealGlow = math.sin(math.pi * _span(t, 1840, 2280));
+    if (sealGlow > 0.01) {
+      canvas.drawRRect(
+        _tileRRect.inflate(1.2),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.4
+          ..color = _c.goldTop.withValues(alpha: 0.42 * sealGlow * alpha),
+      );
+    }
+  }
+
+  void _paintGoldBubble(
+    Canvas canvas,
+    double t,
+    double masterAlpha,
+    Offset offset,
+    double tilt,
+    double scale,
+  ) {
+    const pivot = Offset(49, 43);
+    canvas
+      ..save()
+      ..translate(pivot.dx + offset.dx, pivot.dy + offset.dy)
+      ..rotate(tilt)
+      ..scale(scale)
+      ..translate(-pivot.dx, -pivot.dy);
+
+    // 气泡柔和投影
+    canvas.drawPath(
+      _goldBubblePath.shift(const Offset(0, 2.4)),
+      Paint()
+        ..color = Color.fromRGBO(12, 24, 68, 0.18 * masterAlpha)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3.2),
+    );
+
+    // 暖阳金渐变主体（#FFD859 → #FFC93C → #F5B118）
+    canvas.drawPath(
+      _goldBubblePath,
+      Paint()
+        ..shader = ui.Gradient.linear(
+          const Offset(24, 24),
+          const Offset(74, 64),
+          [
+            _c.goldTop.withValues(alpha: masterAlpha),
+            _c.goldMid.withValues(alpha: masterAlpha),
+            _c.goldBottom.withValues(alpha: masterAlpha),
+          ],
+          const [0.0, 0.55, 1.0],
+        ),
+    );
+
+    // 两条 #14213D 深海蓝提问胶囊横线：首帧完整显示，环绕后在 1360–1740ms 重新流利书写
+    double line1 = 1.0;
+    double line2 = 1.0;
+    double lineAlpha = masterAlpha;
+    if (t > 430 && t < 1760) {
+      if (t < 1340) {
+        final dim = Curves.easeOutCubic.transform(_span(t, 430, 680));
+        lineAlpha = masterAlpha * _lerp(1.0, 0.32, dim);
+      } else {
+        line1 = Curves.easeOutCubic.transform(_span(t, 1340, 1580));
+        line2 = Curves.easeOutCubic.transform(_span(t, 1480, 1740));
+      }
+    }
+
+    final linePaint = Paint()
+      ..color = const Color(0xFF14213D).withValues(alpha: lineAlpha)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 4.5
+      ..strokeCap = StrokeCap.round;
+
+    if (line1 > 0.01) {
+      canvas.drawLine(const Offset(36, 39), Offset(_lerp(36, 60, line1), 39), linePaint);
+    }
+    if (line2 > 0.01) {
+      canvas.drawLine(const Offset(36, 48.5), Offset(_lerp(36, 50, line2), 48.5), linePaint);
+    }
+
+    canvas.restore();
+  }
+
+  void _paintWhiteBubble(
+    Canvas canvas,
+    double t,
+    double masterAlpha,
+    Offset offset,
+    double tilt,
+    double scale,
+  ) {
+    const pivot = Offset(71, 63);
+    canvas
+      ..save()
+      ..translate(pivot.dx + offset.dx, pivot.dy + offset.dy)
+      ..rotate(tilt)
+      ..scale(scale)
+      ..translate(-pivot.dx, -pivot.dy);
+
+    // 解答气泡叠在金色气泡之上的立体层间阴影
+    canvas.drawPath(
+      _whiteBubblePath.shift(const Offset(0, 3.0)),
+      Paint()
+        ..color = Color.fromRGBO(10, 22, 66, 0.22 * masterAlpha)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4.2),
+    );
+
+    canvas.drawPath(
+      _whiteBubblePath,
+      Paint()..color = const Color(0xFFFFFFFF).withValues(alpha: masterAlpha),
+    );
+
+    // 问号 `?` 描边状态：
+    // - 0–430ms 完整显示（无缝承接系统图标）
+    // - 430–680ms 化为一颗中心蓝光核随气泡轻盈旋转
+    // - 1520–2040ms 问问蓝 #2F5BFF 路径流光描边 + 彗星光头牵引
+    // - 2020–2250ms 底部圆点弹性落定（卡点 2250ms 第 6 拍清脆震动）
+    const qColor = Color(0xFF2F5BFF);
+    if (t <= 680) {
+      final fade = 1.0 - Curves.easeInOutCubic.transform(_span(t, 430, 680));
+      if (fade > 0.01) {
+        canvas
+          ..drawPath(
+            _qCurvePath,
+            Paint()
+              ..color = qColor.withValues(alpha: masterAlpha * fade)
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 5.0
+              ..strokeCap = StrokeCap.round,
+          )
+          ..drawCircle(
+            const Offset(71.0, 75.8),
+            3.1,
+            Paint()..color = qColor.withValues(alpha: masterAlpha * fade),
+          );
+      }
+      if (fade < 0.99) {
+        final core = 1.0 - fade;
+        canvas.drawCircle(
+          const Offset(71, 63),
+          4.2,
+          Paint()..color = qColor.withValues(alpha: 0.45 * core * masterAlpha),
+        );
+      }
+    } else if (t < 1520) {
+      final pulse = 0.38 + 0.18 * math.sin((t - 680) * 0.012);
+      canvas.drawCircle(
+        const Offset(71, 63),
+        4.0,
+        Paint()..color = qColor.withValues(alpha: pulse * masterAlpha),
+      );
+    } else {
+      final strokeP = Curves.easeInOutCubic.transform(_span(t, 1520, 2040));
+      if (strokeP > 0.005) {
+        final sub = strokeP >= 0.999 ? _qCurvePath : _qMetric.extractPath(0, _qMetric.length * strokeP);
+        // 描边期间柔和蓝色辉光衬底
+        final trailGlow = math.sin(math.pi * _span(t, 1520, 2240));
+        if (trailGlow > 0.02) {
+          canvas.drawPath(
+            sub,
+            Paint()
+              ..color = const Color(0xFF6EA0FF).withValues(alpha: 0.45 * trailGlow * masterAlpha)
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 8.5
+              ..strokeCap = StrokeCap.round
+              ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2.6),
+          );
+        }
+        canvas.drawPath(
+          sub,
+          Paint()
+            ..color = qColor.withValues(alpha: masterAlpha)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 5.0
+            ..strokeCap = StrokeCap.round,
+        );
+
+        // 描边行进中的高亮流光笔尖（t=0.42 / 1806ms 正处描边中段高潮）
+        if (strokeP < 0.995) {
+          final tangent = _qMetric.getTangentForOffset(_qMetric.length * strokeP);
+          if (tangent != null) {
+            final tip = tangent.position;
+            canvas
+              ..drawCircle(
+                tip,
+                7.2,
+                Paint()
+                  ..shader = ui.Gradient.radial(
+                    tip,
+                    7.2,
+                    [
+                      _c.goldTop.withValues(alpha: 0.85 * masterAlpha),
+                      qColor.withValues(alpha: 0.35 * masterAlpha),
+                      qColor.withValues(alpha: 0),
+                    ],
+                    const [0.0, 0.48, 1.0],
+                  ),
+              )
+              ..drawCircle(tip, 2.3, Paint()..color = Colors.white.withValues(alpha: masterAlpha));
+          }
+        }
+      }
+
+      // 问号圆点弹性点亮（2020–2250ms）
+      final dotRaw = _span(t, 2010, 2250);
+      if (dotRaw > 0) {
+        final dotScale = Curves.easeOutBack.transform(dotRaw);
+        canvas.drawCircle(
+          const Offset(71.0, 75.8),
+          3.1 * dotScale,
+          Paint()..color = qColor.withValues(alpha: masterAlpha * _clamp01(dotRaw * 2.5)),
+        );
+      }
+    }
+
+    canvas.restore();
+  }
+
+  /// 右上角深海蓝 #14213D 胶囊 `ai` 小标（1960–2260ms 弹性点亮并定格保留）。
+  void _paintAiPillBadge(Canvas canvas, double t, double masterAlpha) {
+    final raw = _span(t, 1960, 2260);
+    if (raw <= 0) return;
+    final pop = Curves.easeOutBack.transform(raw);
+    final alpha = masterAlpha * _clamp01(raw * 2.4);
+    const pillCenter = Offset(89.8, 26.2);
+    final pill = RRect.fromRectAndRadius(
+      Rect.fromCenter(center: pillCenter, width: 24.4, height: 14.4),
+      const Radius.circular(7.2),
+    );
+
+    canvas
+      ..save()
+      ..translate(pillCenter.dx, pillCenter.dy)
+      ..scale(pop)
+      ..translate(-pillCenter.dx, -pillCenter.dy);
+
+    // 胶囊底色 #14213D + 细腻高光边
+    canvas
+      ..drawRRect(pill, Paint()..color = const Color(0xFF14213D).withValues(alpha: alpha))
+      ..drawRRect(
+        pill,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 0.75
+          ..color = const Color(0xFF6B93FF).withValues(alpha: 0.45 * alpha),
+      );
+
+    // 纯矢量绘制精致 `ai` 字样（零字体依赖，任意字号锐利一致）
+    final glyphPaint = Paint()
+      ..color = Colors.white.withValues(alpha: alpha)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.55
+      ..strokeCap = StrokeCap.round;
+
+    // 字母 'a'：圆肚 + 右竖笔
+    canvas
+      ..drawCircle(const Offset(86.6, 27.1), 2.25, glyphPaint)
+      ..drawLine(const Offset(88.85, 24.9), const Offset(88.85, 29.4), glyphPaint);
+
+    // 字母 'i'：竖笔 + 暖阳金圆点
+    canvas
+      ..drawLine(const Offset(93.2, 25.4), const Offset(93.2, 29.4), glyphPaint)
+      ..drawCircle(const Offset(93.2, 22.8), 1.15, Paint()..color = _c.goldTop.withValues(alpha: alpha));
+
+    // 2250ms 点亮瞬间的金色星芒微闪
+    final spark = math.sin(math.pi * _span(t, 2120, 2520));
+    if (spark > 0.02) {
+      canvas
+        ..save()
+        ..translate(93.2, 22.8)
+        ..scale(3.6 * spark)
+        ..drawPath(_diamondStar, Paint()..color = _c.goldTop.withValues(alpha: 0.75 * spark * alpha))
+        ..restore();
+    }
+
+    canvas.restore();
+  }
+
+  /// 斜向镜面高光扫过圆角底板（2140–2740ms）。
+  void _paintTileSpecularSweep(Canvas canvas, double t, double tileAlpha) {
+    final sw = _span(t, 2140, 2740);
+    if (sw <= 0 || sw >= 1 || tileAlpha <= 0.02) return;
+    final x = -28.0 + 176.0 * Curves.easeInOutCubic.transform(sw);
+    final peak = _c.sweepPeak * tileAlpha * math.sin(math.pi * sw);
+
+    Paint band(double from, double to, double a) => Paint()
+      ..shader = ui.Gradient.linear(
+        Offset(from, 0),
+        Offset(to, 0),
+        [const Color(0x00FFFFFF), Color.fromRGBO(255, 255, 255, a), const Color(0x00FFFFFF)],
+        const [0.0, 0.5, 1.0],
+      );
+
+    canvas
+      ..save()
+      ..clipPath(_tilePath)
+      ..translate(x, 60)
+      ..rotate(0.36)
+      ..drawRect(const Rect.fromLTWH(-14, -90, 28, 180), band(-14, 14, peak))
+      ..drawRect(const Rect.fromLTWH(-24, -90, 7, 180), band(-24, -17, peak * 0.48))
+      ..restore();
+  }
+
+  /// 1740–2380ms 重聚时刻散发的克制双色星光粒子。
+  void _paintStarlightMotes(Canvas canvas, Offset center, double t) {
+    if (t < 1740 || t >= 2420) return;
+    for (final (angle, r0, reach, delay, size, isStar, isGold) in _motes) {
+      final p = _span(t, 1740 + delay, 2320 + delay);
+      if (p <= 0 || p >= 1) continue;
+      final e = Curves.easeOutCubic.transform(p);
+      final dist = r0 + reach * e;
+      final pos = center + Offset(math.cos(angle) * dist, math.sin(angle) * dist);
+      final alpha = math.min(1.0, p / 0.15) * math.pow(1.0 - p, 1.5).toDouble();
+      final color = (isGold ? _c.goldTop : _c.waveBlue).withValues(alpha: 0.85 * alpha);
+      final curSize = size * (1.0 - 0.35 * e);
+      if (isStar) {
+        canvas
+          ..save()
+          ..translate(pos.dx, pos.dy)
+          ..rotate(0.4 * e)
+          ..scale(curSize * 1.45)
+          ..drawPath(_diamondStar, Paint()..color = color)
+          ..restore();
+      } else {
+        canvas.drawCircle(pos, curSize, Paint()..color = color);
+      }
+    }
+  }
+
+  /// 2320–4300ms 底部流光托线、品牌字标 `遇事不决，问问 Ai` 逐字上浮与 2900–3380ms 镜面流光。
+  void _paintWordmarkLockup(Canvas canvas, double t) {
+    // 柔和流光基线（2320ms 浮现，托举文字升起后于 3340ms 静谧隐去）
+    final lineIn = Curves.easeInOutCubic.transform(_span(t, 2320, 2620));
+    final lineOut = 1.0 - Curves.easeInOutCubic.transform(_span(t, 2980, 3360));
+    final lineAlpha = lineIn * lineOut;
+    if (lineAlpha > 0.01) {
+      final half = 54.0 * lineIn;
+      final c = _c.waveBlue.withValues(alpha: 0.45 * lineAlpha);
+      canvas.drawLine(
+        Offset(_cx - half, _wordmarkBaseline + 8),
+        Offset(_cx + half, _wordmarkBaseline + 8),
+        Paint()
+          ..strokeWidth = 1.25
+          ..strokeCap = StrokeCap.round
+          ..shader = ui.Gradient.linear(
+            Offset(_cx - half, 0),
+            Offset(_cx + half, 0),
+            [c.withValues(alpha: 0), c, c, c.withValues(alpha: 0)],
+            const [0.0, 0.28, 0.72, 1.0],
+          ),
+      );
+    }
+
+    if (t < 2260) return;
+    final letters = scene._letters;
+    final totalWidth = letters.fold<double>(0, (sum, l) => sum + l.width);
+    final sh = _span(t, 2900, 3700);
+    final sheenX = sh > 0 && sh < 1
+        ? _cx - totalWidth * 0.75 + Curves.easeInOutCubic.transform(sh) * totalWidth * 1.5
+        : null;
+
+    var x = _cx - totalWidth / 2;
+    for (var i = 0; i < letters.length; i++) {
+      final letter = letters[i];
+      final startAt = 2280.0 + i * 72.0;
+      if (_wordmarkText[i] != ' ') {
+        final p = _span(t, startAt, startAt + 430.0);
+        if (p > 0) {
+          final ease = Curves.easeOutCubic.transform(p);
+          final riseOffset = 14.0 * (1.0 - ease);
+          final top =
+              _wordmarkBaseline + riseOffset - letter.computeDistanceToActualBaseline(TextBaseline.alphabetic);
+          final alpha = _clamp01(p * 2.2) * ease + (1 - ease) * _clamp01(p * 1.6);
+          final clampedAlpha = _clamp01(alpha);
+
+          if (clampedAlpha < 0.999) {
+            canvas.saveLayer(
+              Rect.fromLTWH(x - 3, top - 3, letter.width + 6, letter.height + 6),
+              Paint()..color = Color.fromRGBO(0, 0, 0, clampedAlpha),
+            );
+          }
+          if (sheenX != null) {
+            canvas
+              ..save()
+              ..translate(x, top);
+            scene._sheen(i, sheenX - x).paint(canvas, Offset.zero);
+            canvas.restore();
+          } else {
+            letter.paint(canvas, Offset(x, top));
+          }
+          if (clampedAlpha < 0.999) canvas.restore();
+        }
+      }
+      x += letter.width;
+    }
+  }
+
+  @override
+  bool shouldRepaint(WhalePainter old) => old.scene != scene || old.cover != cover || old.progress != progress;
+}
+
+/// 问问Ai 开机动画浅色与深色主题调色板（保持 `WhaleColours.light` / `WhaleColours.dark` 常量契约）。
+class WhaleColours {
+  const WhaleColours({
+    required this.darkMode,
+    required this.tileTop,
+    required this.tileMid,
+    required this.tileBottom,
+    required this.tileShadow,
+    required this.goldTop,
+    required this.goldMid,
+    required this.goldBottom,
+    required this.waveBlue,
+    required this.auraPeak,
+    required this.sweepPeak,
+    required this.sheen,
+    required this.sheenMix,
+  });
+
+  final bool darkMode;
+  final Color tileTop;
+  final Color tileMid;
+  final Color tileBottom;
+  final Color tileShadow;
+  final Color goldTop;
+  final Color goldMid;
+  final Color goldBottom;
+  final Color waveBlue;
+  final double auraPeak;
+  final double sweepPeak;
+  final Color sheen;
+  final double sheenMix;
+
+  static const light = WhaleColours(
+    darkMode: false,
+    tileTop: Color(0xFF3B66FF),
+    tileMid: Color(0xFF2F5BFF),
+    tileBottom: Color(0xFF1E40AF),
+    tileShadow: Color(0x2E1D43C8),
+    goldTop: Color(0xFFFFD859),
+    goldMid: Color(0xFFFFC93C),
+    goldBottom: Color(0xFFF5B118),
+    waveBlue: Color(0xFF2F5BFF),
+    auraPeak: 0.16,
+    sweepPeak: 0.38,
+    sheen: Color(0xFF2F5BFF),
+    sheenMix: 0.52,
+  );
+
+  static const dark = WhaleColours(
+    darkMode: true,
+    tileTop: Color(0xFF4772FF),
+    tileMid: Color(0xFF2F5BFF),
+    tileBottom: Color(0xFF1E40AF),
+    tileShadow: Color(0x66060B19),
+    goldTop: Color(0xFFFFDF70),
+    goldMid: Color(0xFFFFC93C),
+    goldBottom: Color(0xFFF5B118),
+    waveBlue: Color(0xFF6B93FF),
+    auraPeak: 0.22,
+    sweepPeak: 0.44,
+    sheen: Color(0xFF9BB8FF),
+    sheenMix: 0.72,
+  );
+}
+"""
+
+
+def patch_launch_logo_animation(repo_root: Path) -> None:
+    """将默认 4.3s 开机动画幂等重塑为「问问Ai 双气泡 Logo 版」（保持 4300ms 与 WhalePainter 签名兼容）。"""
+    wp_dart = repo_root / "app" / "lib" / "ui" / "launch" / "whale_painter.dart"
+    if wp_dart.is_file():
+        wp_dart.write_text(WENWEN_LAUNCH_PAINTER_DART, encoding="utf-8")
+
+
+def replace_ohos_and_ios_icons(repo_root: Path, muse_bank: dict[str, list[Image.Image]]) -> None:
+    """同步生成鸿蒙 start_icon/分层桌面图标/桌宠小组件图与 iOS LaunchIcon*/AppIcon*，消除上游鲸鱼残留。"""
+    # 1) 鸿蒙 entry/src/main/resources/base/media/
+    ohos_media = repo_root / "app" / "ohos" / "entry" / "src" / "main" / "resources" / "base" / "media"
+    if ohos_media.is_dir():
+        # start_icon.png: 648×648 RGBA 画布居中放置 540×540 圆角方案 C 图块（与 LaunchPlugin.ets 160vp 几何严格对齐）
+        start_icon_path = ohos_media / "start_icon.png"
+        if start_icon_path.is_file():
+            canvas_648 = Image.new("RGBA", (648, 648), (0, 0, 0, 0))
+            tile_540 = render_scheme_c(540, with_bg=True, circle_mask=False, variant="")
+            canvas_648.alpha_composite(tile_540, (54, 54))
+            canvas_648.save(start_icon_path, format="PNG", optimize=True)
+
+        icon_192 = ohos_media / "icon.png"
+        if icon_192.is_file():
+            render_scheme_c(192, with_bg=True, circle_mask=False, variant="").save(icon_192, format="PNG", optimize=True)
+
+        fg_1024 = ohos_media / "foreground.png"
+        if fg_1024.is_file():
+            render_scheme_c(1024, with_bg=False, variant="").save(fg_1024, format="PNG", optimize=True)
+
+        bg_1024 = ohos_media / "background.png"
+        if bg_1024.is_file():
+            render_gradient_bg(1024, variant="").save(bg_1024, format="PNG", optimize=True)
+
+        widget_map = {
+            "companion_widget_idle.png": muse_bank["idle"][0],
+            "companion_widget_happy.png": muse_bank["happy"][2],
+            "companion_widget_sleeping.png": muse_bank["sleep"][2],
+        }
+        for dst_name, frame_img in widget_map.items():
+            dst = ohos_media / dst_name
+            if dst.is_file():
+                render_muse_cell(frame_img, 240, 240).save(dst, format="PNG", optimize=True)
+
+    # 2) 鸿蒙 AppScope/resources/base/media/ 四套分层桌面图标
+    ohos_scope_media = repo_root / "app" / "ohos" / "AppScope" / "resources" / "base" / "media"
+    if ohos_scope_media.is_dir():
+        for prefix, variant in [("", ""), ("night_", "_night"), ("frost_", "_frost"), ("ink_", "_ink")]:
+            bg_file = ohos_scope_media / f"{prefix}background.png"
+            fg_file = ohos_scope_media / f"{prefix}foreground.png"
+            if bg_file.is_file():
+                render_gradient_bg(1024, variant=variant).save(bg_file, format="PNG", optimize=True)
+            if fg_file.is_file():
+                render_scheme_c(1024, with_bg=False, variant=variant).save(fg_file, format="PNG", optimize=True)
+
+    # 3) iOS Runner/Assets.xcassets 启动图标（512×512 满铺无透明 RGB）与桌面图标（1024×1024 满铺无透明 RGB）
+    xcassets = repo_root / "app" / "ios" / "Runner" / "Assets.xcassets"
+    if xcassets.is_dir():
+        ios_variants = [
+            ("Mist", "", "AppIcon.appiconset/AppIcon-1024.png"),
+            ("Night", "_night", "AppIconNight.appiconset/AppIconNight-1024.png"),
+            ("Frost", "_frost", "AppIconFrost.appiconset/AppIconFrost-1024.png"),
+            ("Ink", "_ink", "AppIconInk.appiconset/AppIconInk-1024.png"),
+        ]
+        for label, variant, app_icon_rel in ios_variants:
+            launch_png = xcassets / f"LaunchIcon{label}.imageset" / f"LaunchIcon{label}.png"
+            if launch_png.is_file():
+                render_scheme_c(512, with_bg=True, variant=variant, full_bleed=True).save(
+                    launch_png, format="PNG", optimize=True
+                )
+            app_png = xcassets / app_icon_rel
+            if app_png.is_file():
+                render_scheme_c(1024, with_bg=True, variant=variant, full_bleed=True).save(
+                    app_png, format="PNG", optimize=True
+                )
+
+
 def patch_app_icon_picker(repo_root: Path) -> None:
     """将设置 -> 外观 -> 桌面图标选择器中的预览图同步支持 4 款差异化配色。"""
     picker = repo_root / "app" / "lib" / "ui" / "settings" / "appearance" / "app_icon_picker.dart"
@@ -1193,11 +2253,12 @@ def apply_deep_cleanups_and_1_to_6_enhancements(root: Path, args) -> None:
     si_dart = root / "app/lib/links/share_intake.dart"
     if si_dart.is_file():
         sitxt = si_dart.read_text(encoding="utf-8")
-        sitxt = sitxt.replace(
-            "name.toLowerCase().endsWith('.$shareFileExtension')",
-            "(name.toLowerCase().endsWith('.$shareFileExtension') || name.toLowerCase().endsWith('.dshgo'))",
-        )
-        si_dart.write_text(sitxt, encoding="utf-8")
+        if "endsWith('.dshgo')" not in sitxt:
+            sitxt = sitxt.replace(
+                "name.toLowerCase().endsWith('.$shareFileExtension')",
+                "(name.toLowerCase().endsWith('.$shareFileExtension') || name.toLowerCase().endsWith('.dshgo'))",
+            )
+            si_dart.write_text(sitxt, encoding="utf-8")
 
     sch_dart = root / "app/lib/ui/share_code/share_code_host.dart"
     if sch_dart.is_file():
@@ -1580,13 +2641,13 @@ def patch_guide_sync_for_brand(root: Path, brand_en: str) -> bool:
     if not p.is_file():
         return False
     src = p.read_text(encoding="utf-8")
+    patched = f"VERSION_LINE = re.compile(r'^> (?:dsh-go|{re.escape(brand_en)}) (\\S+)$', re.MULTILINE)"
+    if patched in src:
+        return True
     anchor = "VERSION_LINE = re.compile(r'^> dsh-go (\\S+)$', re.MULTILINE)"
     if anchor not in src:
         return False
-    src = src.replace(
-        anchor,
-        f"VERSION_LINE = re.compile(r'^> (?:dsh-go|{re.escape(brand_en)}) (\\S+)$', re.MULTILINE)",
-    )
+    src = src.replace(anchor, patched)
     src = src.replace(
         "want one line `> dsh-go {version}`",
         f"want one line `> {brand_en} {{version}}`",
@@ -1960,7 +3021,8 @@ def main():
     c2 = rebuild_pet_pack_sheets(root / "app" / "assets" / "pets" / "whale-girl", muse_bank, "Muse · 灵动版")
     c3 = rebuild_pet_pack_sheets(root / "app" / "assets" / "pets" / "pink-fish", muse_bank, "Muse · 甜心版")
     rebuild_whale_and_widgets(root, muse_bank)
-    print(f"[2/6] 已生成 4 款方案 C 桌面图标，装载 9 表 wenwen-muse 原生动态桌宠并重绘全部序列帧 ({c1}+{c2}+{c3} 张)")
+    replace_ohos_and_ios_icons(root, muse_bank)
+    print(f"[2/6] 已生成三端方案 C 桌面/启动图标，装载 9 表 wenwen-muse 原生动态桌宠并重绘全部序列帧 ({c1}+{c2}+{c3} 张)")
 
     # 3. 更新 AppInfo、BrandMark、AppIconPreview 与 1～6 项深水区升级
     app_info = root / "app" / "lib" / "state" / "app_info.dart"
@@ -1973,6 +3035,7 @@ def main():
         app_info.write_text(itxt, encoding="utf-8")
 
     (root / "app" / "lib" / "ui" / "shell" / "brand_mark.dart").write_text(BRAND_MARK_DART, encoding="utf-8")
+    patch_launch_logo_animation(root)
     patch_app_icon_picker(root)
     apply_deep_cleanups_and_1_to_6_enhancements(root, args)
     patch_platform_brand_consistency(root, args)
@@ -2146,8 +3209,18 @@ def main():
                     .replace("雾蓝、夜幕、霜白、墨", "问问蓝、暗夜金、凝霜白、水墨黑")
                     .replace("雾蓝、黛青", "问问蓝、黛青")
                 )
+                new_mtxt = re.sub(
+                    r"默认是一段约 4 秒的(?:小|品牌)动画：[^；]+；",
+                    "默认是一段约 4 秒的品牌动画：问问蓝底板化作双色流光波纹，暖阳金提问气泡与纯白解答气泡灵动回旋重聚，问号流光描边后浮现品牌字标；",
+                    new_mtxt,
+                )
             else:
                 new_mtxt = new_mtxt.replace("**Mist**", "**WenWen Blue**")
+                new_mtxt = re.sub(
+                    r"The default is a (?:short animation of about 4 seconds|4-second brand animation): [^;]+;",
+                    "The default is a 4-second brand animation: the WenWen Blue tile ripples into dual light waves while the warm-gold question bubble and white answer bubble orbit back together, tracing the glowing question mark as the wordmark rises;",
+                    new_mtxt,
+                )
             if new_mtxt != mtxt:
                 md.write_text(new_mtxt, encoding="utf-8")
         # 版本行前缀与 guide_sync.py 对齐；技能名 / 托管标记等技术标识保持上游原样

@@ -92,10 +92,15 @@ jobs:
           grep -q '"release": "问问Ai"' tooling/release_assets.py
           grep -q "WENWEN_WEB_BRAND_PATCH" app/assets/web/dsh_web_sidebar.js
           grep -q "WENWEN_WEB_BRAND_PATCH" app/assets/web/dsh_web_phone.js
+          grep -q "WENWEN_LAUNCH_LOGO_ANIMATION" app/lib/ui/launch/whale_painter.dart
+          ! grep -q "BrandGlyph.body" app/lib/ui/launch/whale_painter.dart
+          ! grep -rq "一头问问仔跃出来\|a Muse leaps out" docs/guide/ app/assets/skills/dsh-go-guide/
           ! grep -rq "想怎么用 dsh-Go" app/lib/l10n/parts/ app/lib/l10n/app_zh.arb app/lib/l10n/app_en.arb
           for v in "" "_night" "_frost" "_ink"; do
             test -s "app/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher${v}.png"
           done
+          test -s "app/ohos/entry/src/main/resources/base/media/start_icon.png"
+          test -s "app/ios/Runner/Assets.xcassets/LaunchIconMist.imageset/LaunchIconMist.png"
           echo "✅ 品牌防覆盖门禁自检全部通过！"
 
       - name: 3b. 释放云端 Runner 冗余空间保障大体积 APK 构建
