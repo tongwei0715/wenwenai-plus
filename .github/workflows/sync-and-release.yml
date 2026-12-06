@@ -230,17 +230,20 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO_SLUG: ${{ github.repository }}
         run: |
-          UPSTREAM_TAG="${{ steps.upstream_sync.outputs.upstream_tag }}"
-          UPSTREAM_VER="${{ steps.upstream_sync.outputs.upstream_ver }}"
-          RELEASE_TAG="${{ steps.upstream_sync.outputs.release_tag }}"
-          RELEASE_VER="${{ steps.upstream_sync.outputs.release_ver }}"
+          export UPSTREAM_TAG="${{ steps.upstream_sync.outputs.upstream_tag }}"
+          export UPSTREAM_VER="${{ steps.upstream_sync.outputs.upstream_ver }}"
+          export RELEASE_TAG="${{ steps.upstream_sync.outputs.release_tag }}"
+          export RELEASE_VER="${{ steps.upstream_sync.outputs.release_ver }}"
           PRE_SHA="${{ steps.upstream_sync.outputs.pre_merge_sha }}"
 
           # 1) 动态拉取上游真实 Release 更新日志并品牌化脱敏（含 chimneys.ai 新域名与 DSH Run）
-          python3 - <<PYEOF
-          import re, subprocess
+          python3 - <<'PYEOF'
+          import os, re, subprocess
+          upstream_tag = os.environ["UPSTREAM_TAG"]
+          upstream_ver = os.environ["UPSTREAM_VER"]
+          release_ver = os.environ["RELEASE_VER"]
           raw = subprocess.check_output(
-              ["gh", "release", "view", "${UPSTREAM_TAG}", "--repo", "ccch1mneyyy/dsh-Go", "--json", "body", "-q", ".body"],
+              ["gh", "release", "view", upstream_tag, "--repo", "ccch1mneyyy/dsh-Go", "--json", "body", "-q", ".body"],
               text=True,
           ).strip()
           if "### 中文" in raw:
@@ -264,8 +267,6 @@ jobs:
           )
           raw = re.sub(r'(?<![A-Za-z0-9_$/-])DSH(?!\s*Remote)(?![A-Za-z0-9_/-])', "问问Ai", raw)
           raw = re.sub(r"`?wenwenai\.cn`?\s*(?:与|和|and)\s*`?wenwenai\.cn`?", "`wenwenai.cn`", raw)
-          upstream_ver = "${UPSTREAM_VER}"
-          release_ver = "${RELEASE_VER}"
           if release_ver != upstream_ver:
               zh_highlights = (
                   "#### 问问Ai v" + release_ver + " 专属升级\n\n"
@@ -285,7 +286,7 @@ jobs:
                   raw = "### 中文\n\n" + zh_highlights + "\n" + raw
               if "### English" in raw:
                   raw = raw.replace("### English", "### English\n\n" + en_highlights, 1)
-          header = "### 问问Ai v${RELEASE_VER} 更新内容（官方网站 https://wenwenai.cn）\n\n"
+          header = f"### 问问Ai v{release_ver} 更新内容（官方网站 https://wenwenai.cn）\n\n"
           with open("/tmp/notes.md", "w", encoding="utf-8") as f:
               f.write(header + raw.strip() + "\n")
           PYEOF
@@ -298,12 +299,15 @@ jobs:
             --delta-from 0 \
             --out dist
 
-          python3 - <<PYEOF
-          import json
+          python3 - <<'PYEOF'
+          import json, os
           from pathlib import Path
+          repo_slug = os.environ["REPO_SLUG"]
+          release_tag = os.environ["RELEASE_TAG"]
+          release_ver = os.environ["RELEASE_VER"]
           p = Path("dist/update.json")
           d = json.loads(p.read_text(encoding="utf-8"))
-          d["assets"]["arm64"]["url"] = "https://github.com/${REPO_SLUG}/releases/download/${RELEASE_TAG}/dsh-go-${RELEASE_VER}-arm64.apk"
+          d["assets"]["arm64"]["url"] = f"https://github.com/{repo_slug}/releases/download/{release_tag}/dsh-go-{release_ver}-arm64.apk"
           p.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           PYEOF
 
@@ -355,34 +359,37 @@ jobs:
           printf 'wenwenai.cn\n' > /tmp/wenwen_site/CNAME
           touch /tmp/wenwen_site/.nojekyll
 
-          python3 - <<PYEOF
-          import json, re
+          python3 - <<'PYEOF'
+          import json, os, re
           from pathlib import Path
+          repo_slug = os.environ["REPO_SLUG"]
+          release_tag = os.environ["RELEASE_TAG"]
+          release_ver = os.environ["RELEASE_VER"]
           u_data = json.loads(Path("/tmp/wenwen_dist/update.json").read_text(encoding="utf-8"))
           idx = Path("/tmp/wenwen_site/index.html")
           if idx.is_file():
               html = idx.read_text(encoding="utf-8")
-              html = html.replace("tongwei0715/dsh-Go", "${REPO_SLUG}")
+              html = html.replace("tongwei0715/dsh-Go", repo_slug)
               html = re.sub(
                   r'releases/download/v[0-9.]+/wenwen-ai-[0-9.]+-arm64\.apk',
-                  'releases/download/${RELEASE_TAG}/wenwen-ai-${RELEASE_VER}-arm64.apk',
+                  f'releases/download/{release_tag}/wenwen-ai-{release_ver}-arm64.apk',
                   html,
               )
               html = re.sub(
                   r'releases/download/v[0-9.]+/dsh-go-[0-9.]+-arm64\.apk',
-                  'releases/download/${RELEASE_TAG}/dsh-go-${RELEASE_VER}-arm64.apk',
+                  f'releases/download/{release_tag}/dsh-go-{release_ver}-arm64.apk',
                   html,
               )
-              html = re.sub(r'wenwen-ai-[0-9.]+-arm64\.apk', 'wenwen-ai-${RELEASE_VER}-arm64.apk', html)
-              html = re.sub(r'dsh-go-[0-9.]+-arm64\.apk', 'dsh-go-${RELEASE_VER}-arm64.apk', html)
-              html = re.sub(r'id="hero-tagline-ver">\[v[0-9.]+\]', 'id="hero-tagline-ver">[${RELEASE_TAG}]', html)
-              html = re.sub(r'id="hero-dl-full-ver">\s*v[0-9.]+', 'id="hero-dl-full-ver"> ${RELEASE_TAG}', html)
-              html = re.sub(r'下载全能工作站版 v[0-9.]+', '下载全能工作站版 v${RELEASE_VER}', html)
-              html = re.sub(r'Download Full Workstation v[0-9.]+', 'Download Full Workstation v${RELEASE_VER}', html)
+              html = re.sub(r'wenwen-ai-[0-9.]+-arm64\.apk', f'wenwen-ai-{release_ver}-arm64.apk', html)
+              html = re.sub(r'dsh-go-[0-9.]+-arm64\.apk', f'dsh-go-{release_ver}-arm64.apk', html)
+              html = re.sub(r'id="hero-tagline-ver">\[v[0-9.]+\]', f'id="hero-tagline-ver">[{release_tag}]', html)
+              html = re.sub(r'id="hero-dl-full-ver">\s*v[0-9.]+', f'id="hero-dl-full-ver"> {release_tag}', html)
+              html = re.sub(r'下载全能工作站版 v[0-9.]+', f'下载全能工作站版 v{release_ver}', html)
+              html = re.sub(r'Download Full Workstation v[0-9.]+', f'Download Full Workstation v{release_ver}', html)
               pub_date = (u_data.get("publishedAt") or "")[:10]
-              badge_txt = f"v${RELEASE_VER} ({pub_date})" if pub_date else "v${RELEASE_VER}"
+              badge_txt = f"v{release_ver} ({pub_date})" if pub_date else f"v{release_ver}"
               html = re.sub(r'id="version-badge">v[0-9.]+(?:\s*\([0-9-]+\))?', f'id="version-badge">{badge_txt}', html)
-              html = re.sub(r'id="dl-full-tag">v[0-9.]+', 'id="dl-full-tag">v${RELEASE_VER}', html)
+              html = re.sub(r'id="dl-full-tag">v[0-9.]+', f'id="dl-full-tag">v{release_ver}', html)
               size_mb = f"{u_data['assets']['arm64']['size'] / (1024 * 1024):.1f} MB"
               html = re.sub(r'id="dl-full-size">[0-9.]+ MB · \.apk', f'id="dl-full-size">{size_mb} · .apk', html)
               rel_js = "            // AUTO_RELEASE_INFO_START\n            let RELEASE_INFO = " + json.dumps({
